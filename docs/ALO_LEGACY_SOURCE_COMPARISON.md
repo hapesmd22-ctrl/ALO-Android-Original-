@@ -1,46 +1,39 @@
-# ALO Legacy Source Comparison — Pass 4
+# ALO Legacy Source Comparison — Pass 5
 
 Date: 2026-12-27
 Branch: alo-preservation-audit
 
-## Pass 3 carry-forward
-- Earlier root AloV6.kt requests six runtime permissions together at startup and resumes torch after a permission grant.
-- Active source has a separate Permission Center and a torch state-verification callback. Keep the active path; do not restore the old implementation.
-- Active launcher manifest is app/src/main/AndroidManifest.xml. The similarly named file under app/src/main/java is not the standard merged manifest path.
-- Active torch helper returns observed state after a CameraManager callback; old helper only reported command success.
+## Voice and Wake Word lifecycle — source review
 
-## Authentication path — source trace
+- WakeWordService starts a foreground notification titled “Hey Alo সক্রিয়” and uses Android SpeechRecognizer for the wake phrase. It checks localSession, the user's wakeword toggle and RECORD_AUDIO permission before listening.
+- Wake Word is opt-in through the Settings row. The row turns the stored preference off and calls stopService; it also refuses to enable the feature without microphone permission and a local session.
+- When ALO returns to the foreground, MainActivity restarts WakeWordService only if the saved opt-in flag and microphone permission are still present.
+- On insufficient microphone permission, WakeWordService clears the opt-in flag and stops itself. On ordinary recognition errors it retries after a delay.
+- The Wake Word notification currently has no explicit Stop action and is not marked ongoing. The user can stop it from ALO Settings, but a direct notification stop control would make microphone use more transparent and easier to end.
+- LiveService checks the login/session marker, microphone permission and Gemini key before starting microphone foreground work. It acquires a bounded partial WakeLock and restores audio mode/focus during shutdown.
+- LiveService stopAll releases AudioRecord, AudioTrack, audio effects, WebSocket, screen capture resources, wake lock/audio focus, floating bubble service and foreground notification.
+- The Live Voice foreground notification currently has no direct Stop action. Add a visible stop affordance in a future minimal UI/service patch; do not rely only on returning to the app.
 
-### Launcher flow
-- app/src/main/AndroidManifest.xml declares EntryActivity as the exported MAIN/LAUNCHER activity. MainActivity is declared exported=false.
-- EntryActivity uses Supabase email/password sign-up and password sign-in. It stores access_token, refresh_token, user_id and email in the alo_auth preferences.
-- EntryActivity saveSession also sets localSession=true and copies the Supabase user ID, email and server-derived role into the alo preferences before starting MainActivity.
-- EntryActivity syncRole reads alo_profiles.role using the authenticated bearer token and accepts only admin or user. Missing profile or failed role lookup prevents a successful saveSession call from completing.
-- Existing sessions are checked against Supabase /auth/v1/user and refreshed through the refresh_token endpoint when needed.
+## Screen-share lifecycle — source review
 
-### Legacy local-account flow still compiled in MainActivity
-- MainActivity still contains localAccounts(), localPasswordHash(), authView() and authFlow().
-- This path stores accounts in local SharedPreferences and uses salted SHA-256 for password verification; it is not a server-backed account or a cross-device identity.
-- Its first locally created account receives role=admin. This must not be treated as authoritative owner/admin identity for server-side privileges.
-- The normal launcher path sets localSession before entering MainActivity, so the local auth screen appears to be a legacy fallback rather than the intended primary login. However, it remains compiled and must be traced through every internal navigation/service entry before removal.
-- Logout clears both localSession identity fields and alo_auth preferences, then returns to EntryActivity.
-- Do not merge or trust local role values for privileged server operations. Server authorization must remain enforced by Supabase RLS/verified claims.
+- Screen sharing starts only after the activity launches Android's MediaProjection consent UI. The result is passed to LiveService, which checks the live session before starting capture.
+- LiveService registers MediaProjection.Callback and releases VirtualDisplay, ImageReader and MediaProjection in stopScreen; stopAll also calls stopScreen.
+- The Permission Center entry starts a new share request when live is active; it does not provide a dedicated in-app Stop Screen Share control. The Android system's projection controls remain available, but ALO should expose an explicit stop control too.
+- startScreen catches setup exceptions but does not call stopScreen in the catch path. If setup partially allocates resources before failing, a cleanup path should be added.
+- Frame capture sends downscaled JPEG frames over the active Live connection. This must remain explicit, session-bound and user-revocable; do not add silent/background capture.
 
-## Secret storage — source trace
+## Android foreground-service notes
 
-- AloSecretStore uses AndroidKeyStore AES/GCM/NoPadding with a non-exportable AES key and a random 12-byte IV. This is a sound baseline for locally stored provider credentials.
-- Existing plaintext values in the alo preferences are lazily migrated to the alo_secrets preferences on first read. The old plaintext preference is removed only after encrypted storage succeeds; if migration fails, the legacy value is retained.
-- Blank values remove both encrypted and legacy copies.
-- If an encrypted value exists but decryption fails, get() currently returns an empty string without distinguishing key invalidation, corrupt ciphertext or other crypto failure. This can make a saved API key appear missing with no actionable explanation.
-- Recommended next change: return a typed result (available / missing / recovery-required), preserve ciphertext until explicit user replacement, show a clear recovery prompt and never silently downgrade to plaintext. Test key invalidation and corrupted ciphertext before implementing.
-- Never put actual user API keys or tokens in repository code, logs or audit docs. The Supabase publishable key is client configuration, not a substitute for server-side authorization.
+- Manifest declares LiveService as microphone|mediaProjection, WakeWordService as microphone and AloBubbleOverlayService as specialUse, with the corresponding foreground-service permissions in the authoritative manifest.
+- The source calls startForeground with microphone type for Live Voice and microphone|mediaProjection types for screen share on Android 10+.
+- These source declarations look aligned at a high level, but target Android 14+ runtime behavior still needs device/API-level verification; source inspection is not proof of policy compliance or successful service startup.
 
-## Findings requiring follow-up
-1. Verify all internal callers that can open MainActivity without passing through EntryActivity; decide whether the local auth route is dead code or an unintended alternate login.
-2. Check every use of role=admin and confirm privileged actions are authorized server-side, not from locally editable SharedPreferences.
-3. Improve secret decryption failure reporting and recovery without exposing or logging credential contents.
-4. Inspect session refresh, logout, password recovery and profile-role sync with a configured Supabase project.
-5. Run a fresh branch build and device tests; source inspection is not runtime proof.
+## Priority follow-up before code changes
+1. Add Stop actions to Wake Word and Live Voice foreground notifications, with explicit PendingIntent handling and safe service shutdown.
+2. Add a dedicated Stop Screen Share control and invoke the same cleanup path used by MediaProjection.Callback.
+3. Ensure startScreen failure always releases any partially allocated projection/display/reader resources.
+4. Test wake word on/off, app background, screen lock, microphone revocation, notification dismissal, network loss, Live stop and logout.
+5. Test screen-share consent, user stop from Android system UI, app Live stop, activity recreation, rotation and partial setup failure.
 
 ## Change boundary
-This pass was read-only. No application Kotlin, manifest, Gradle, resource, database or workflow file was changed. Only this documentation file is being updated on alo-preservation-audit. The main branch remains untouched.
+This pass was read-only. No application Kotlin, manifest, Gradle, resource, database or workflow file was changed. Only this audit document is being updated on alo-preservation-audit. Main remains untouched.
