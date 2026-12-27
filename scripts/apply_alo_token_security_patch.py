@@ -57,13 +57,18 @@ object AloAuthTokenStore {
     @Synchronized fun get(context: Context, legacy: SharedPreferences, name: String): String? {
         val secure = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val cipherText = secure.getString(PREFIX + name, null)
-        if (!cipherText.isNullOrBlank()) return try {
-            val result = decrypt(cipherText)
-            legacy.edit().remove("token_status_" + name).commit()
-            result
-        } catch (_: Exception) {
-            legacy.edit().putString("token_status_" + name, "unreadable").commit()
-            null
+        if (!cipherText.isNullOrBlank()) {
+            val result = try {
+                decrypt(cipherText)
+            } catch (_: Exception) {
+                legacy.edit().putString("token_status_" + name, "unreadable").commit()
+                return null
+            }
+            if (!legacy.edit().remove(name).remove("token_status_" + name).commit()) {
+                legacy.edit().putString("token_status_" + name, "cleanup_failed").commit()
+                return null
+            }
+            return result
         }
         val old = legacy.getString(name, null)
         if (old.isNullOrBlank()) return null
