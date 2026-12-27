@@ -355,5 +355,105 @@ replace_once(
     "GitHub token recovery status label",
 )
 
+
+replace_once(
+'''    private fun isAdminAccount(): Boolean = p.getString("role", "user") == "admin" &&
+        p.getString("email", "").equals("mdhapes60@gmail.com", ignoreCase = true)
+''',
+'''    private fun isAdminAccount(): Boolean {
+        val auth = getSharedPreferences("alo_auth", MODE_PRIVATE)
+        val uid = p.getString("uid", "").orEmpty()
+        val appEmail = p.getString("email", "").orEmpty()
+        val authUid = auth.getString("user_id", "").orEmpty()
+        val authEmail = auth.getString("email", "").orEmpty()
+        val accessToken = auth.getString("access_token", "").orEmpty()
+        return p.getBoolean("localSession", false) &&
+            p.getString("role", "user") == "admin" &&
+            appEmail.equals("mdhapes60@gmail.com", ignoreCase = true) &&
+            authEmail.equals("mdhapes60@gmail.com", ignoreCase = true) &&
+            uid.isNotBlank() && uid == authUid && accessToken.isNotBlank()
+    }
+''',
+    "Require matching Supabase-authenticated session for Admin access",
+)
+
+replace_once(
+'''if (p.getString("role", "user") == "admin") arrayOf(''',
+'''if (isAdminAccount()) arrayOf(''',
+    "Gate Admin settings with the centralized Admin guard",
+)
+
+replace_once(
+'''if (p.getString("role", "user") != "admin") {''',
+'''if (!isAdminAccount()) {''',
+    "Gate Admin-only dialog with the centralized Admin guard",
+)
+
+replace_once(
+'''if (p.getString("role", "user") == "admin") "Admin" else "User"''',
+'''if (isAdminAccount()) "Admin" else "User"''',
+    "Display Admin label only for verified Admin session",
+)
+
+# EntryActivity cross-checks the signed-in Supabase identity against the server profile.
+ENTRY_TARGET = Path("app/src/main/java/com/alo/app/EntryActivity.kt")
+if not ENTRY_TARGET.is_file():
+    raise SystemExit(f"Expected Supabase entry activity not found: {ENTRY_TARGET}")
+entry_source = ENTRY_TARGET.read_text(encoding="utf-8")
+
+def replace_entry_once(old: str, new: str, label: str) -> None:
+    global entry_source
+    count = entry_source.count(old)
+    if count != 1:
+        raise SystemExit(f"{label}: expected exactly one match, found {count}; refusing partial patch")
+    entry_source = entry_source.replace(old, new, 1)
+
+replace_entry_once(
+'''        val userId = user.optString("id")
+        val access = session.optString("access_token").ifBlank { prefs.getString("access_token", "").orEmpty() }
+''',
+'''        val userId = user.optString("id")
+        val authEmail = user.optString("email").trim()
+        if (authEmail.isBlank()) throw Exception("Supabase account email যাচাই করা যায়নি।")
+        val access = session.optString("access_token").ifBlank { prefs.getString("access_token", "").orEmpty() }
+''',
+    "Read verified Auth email for Admin identity check",
+)
+
+replace_entry_once(
+'''            Uri.encode(userId) + "&select=role"
+''',
+'''            Uri.encode(userId) + "&select=email,role"
+''',
+    "Fetch server profile email with role",
+)
+
+replace_entry_once(
+'''        val role = rows.optJSONObject(0)?.optString("role").orEmpty()
+        if (role != "admin" && role != "user") throw Exception("অ্যাকাউন্টের Role সঠিক নয়।")
+        getSharedPreferences("alo", MODE_PRIVATE).edit().putString("role", role).apply()
+''',
+'''        val profile = rows.optJSONObject(0) ?: throw Exception("অ্যাকাউন্টের Profile পাওয়া যায়নি।")
+        val profileEmail = profile.optString("email").trim()
+        if (!profileEmail.equals(authEmail, ignoreCase = true)) {
+            throw Exception("Supabase Auth ও Profile ইমেইল মেলেনি; নিরাপত্তার জন্য Admin বন্ধ রাখা হয়েছে।")
+        }
+        val serverRole = profile.optString("role").orEmpty()
+        if (serverRole != "admin" && serverRole != "user") throw Exception("অ্যাকাউন্টের Role সঠিক নয়।")
+        val isFixedAdmin = authEmail.equals("mdhapes60@gmail.com", ignoreCase = true)
+        if (serverRole == "admin" && !isFixedAdmin) {
+            throw Exception("এই ইমেইলটি নির্ধারিত Admin নয়; Admin access প্রত্যাখ্যান করা হয়েছে।")
+        }
+        if (isFixedAdmin && serverRole != "admin") {
+            throw Exception("নির্ধারিত Admin অ্যাকাউন্টের সার্ভার Role মেলেনি।")
+        }
+        val trustedRole = if (isFixedAdmin && serverRole == "admin") "admin" else "user"
+        getSharedPreferences("alo", MODE_PRIVATE).edit().putString("role", trustedRole).apply()
+''',
+    "Allow Admin only when Auth email and server profile both match the fixed Admin",
+)
+
+ENTRY_TARGET.write_text(entry_source, encoding="utf-8")
+
 TARGET.write_text(source, encoding="utf-8")
 print("ALO notification controls patch applied successfully")
