@@ -5,6 +5,7 @@ on:
     paths:
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-debug-apk.yml"
+      - "scripts/apply_alo_safety_patch.py"
   workflow_dispatch:
 
 permissions:
@@ -39,7 +40,12 @@ jobs:
           unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
           test -d /tmp/alo-source/Alo-android-alo-unified-703
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
-          rm -rf .github
+
+      - name: Apply reviewed ALO safety patch
+        run: python3 scripts/apply_alo_safety_patch.py
+
+      - name: Remove bundled GitHub metadata
+        run: rm -rf .github
 
       - name: Build Debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
