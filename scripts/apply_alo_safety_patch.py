@@ -249,5 +249,50 @@ replace_once(
     "Show Secret Store recovery status in API keys settings",
 )
 
+
+replace_once(
+'''                if (payload.size <= IV_BYTES) return ""
+''',
+'''                if (payload.size <= IV_BYTES) throw IllegalStateException("Encrypted secret payload is incomplete")
+''',
+    "Treat truncated encrypted secrets as a recovery error",
+)
+
+replace_once(
+'''        return page(
+            tv("🌸 আলো অ্যাকাউন্ট", 26f, TX, true),
+            tv("Gmail ও Password দিয়ে এই ফোনে Login অথবা নতুন Account তৈরি করো।", 14f, MUT),
+            email, password,
+            btn("লগইন", AC) { authFlow(email.text.toString().trim(), password.text.toString(), false) },
+            btn("নতুন অ্যাকাউন্ট তৈরি", CARD) { authFlow(email.text.toString().trim(), password.text.toString(), true) },
+            tv("প্রথম Account Admin হবে; পরের Account-গুলো সাধারণ User হবে।", 12f, MUT),
+            tv("অ্যাকাউন্ট এই ফোনেই সংরক্ষিত থাকবে। অন্য ফোনে Sync হবে না।", 11f, MUT)
+        )
+''',
+'''        return page(
+            tv("🌸 ALO নিরাপদ লগইন", 26f, TX, true),
+            tv("অ্যাকাউন্ট ও Admin পরিচয় Supabase সার্ভার থেকে যাচাই হয়। এই পুরোনো Local Login আর ব্যবহার করা যাবে না।", 14f, MUT),
+            btn("সুরক্ষিত লগইনে যাও", AC) {
+                startActivity(Intent(this, EntryActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                finish()
+            }
+        )
+''',
+    "Disable legacy local account signup and redirect to Supabase authentication",
+)
+
+replace_once(
+'''    private fun authFlow(email: String, password: String, register: Boolean) {
+        if (!email.matches(Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) || !email.endsWith("@gmail.com", true)) { toast("সঠিক Gmail ঠিকানা দাও"); return }
+''',
+'''    private fun authFlow(email: String, password: String, register: Boolean) {
+        startActivity(Intent(this, EntryActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+        finish()
+        return
+        if (!email.matches(Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) || !email.endsWith("@gmail.com", true)) { toast("সঠিক Gmail ঠিকানা দাও"); return }
+''',
+    "Block legacy local authentication fallback",
+)
+
 TARGET.write_text(source, encoding="utf-8")
 print("ALO notification controls patch applied successfully")
