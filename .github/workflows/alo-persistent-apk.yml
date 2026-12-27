@@ -1,0 +1,113 @@
+name: ALO Persistent-Signed APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - alo-preservation-audit
+    paths:
+      - "Alo-android-alo-unified-703.zip"
+      - ".github/workflows/alo-persistent-apk.yml"
+      - "scripts/apply_alo_safety_patch.py"
+      - "scripts/apply_alo_token_security_patch.py"
+      - "scripts/verify_alo_security_patch.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check persistent signing secrets
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required repository Actions secret: ${name/KEYSTORE_B64/ALO_KEYSTORE_BASE64}"
+              echo "Configure ALO_KEYSTORE_BASE64, ALO_KEYSTORE_PASSWORD, ALO_KEY_ALIAS and ALO_KEY_PASSWORD before running this workflow."
+              exit 1
+            fi
+          done
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Verify source archive
+        run: |
+          test -s Alo-android-alo-unified-703.zip
+          unzip -t Alo-android-alo-unified-703.zip
+
+      - name: Extract Android project
+        run: |
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+
+      - name: Apply reviewed ALO safety and identity patch
+        run: python3 scripts/apply_alo_safety_patch.py
+
+      - name: Apply encrypted Supabase session token patch
+        run: python3 scripts/apply_alo_token_security_patch.py
+
+      - name: Verify security patch invariants
+        run: python3 scripts/verify_alo_security_patch.py
+
+      - name: Remove bundled GitHub metadata
+        run: rm -rf .github
+
+      - name: Build Android APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Sign APK with persistent development key
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-package
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > /tmp/alo-development-signing.jks
+          test -s /tmp/alo-development-signing.jks
+          APK_IN="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK_IN"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" sign \
+            --ks /tmp/alo-development-signing.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$STORE_PASSWORD" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --out release-package/ALO-development-signed.apk \
+            "$APK_IN"
+          "$APKSIGNER" verify --verbose release-package/ALO-development-signed.apk
+          sha256sum release-package/ALO-development-signed.apk > release-package/SHA256SUMS.txt
+          rm -f /tmp/alo-development-signing.jks
+
+      - name: Upload persistent-signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-persistent-signed-apk
+          path: release-package/*
+          if-no-files-found: error
+          retention-days: 30
