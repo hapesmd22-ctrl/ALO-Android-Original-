@@ -158,5 +158,96 @@ replace_once(
     "Screen-share idempotent cleanup and notification refresh",
 )
 
+
+replace_once(
+'''            } catch (_: Exception) { "" }
+        }
+        val legacy = prefs.getString(name, "") ?: ""
+        if (legacy.isNotBlank()) {
+            try { put(context, prefs, name, legacy); prefs.edit().remove(name).apply() }
+            catch (_: Exception) { /* Preserve legacy data if Keystore is temporarily unavailable. */ }
+        }
+        return legacy
+    }
+
+    @Synchronized
+    fun put(context: Context, prefs: SharedPreferences, name: String, value: String) {
+        val securePrefs = context.getSharedPreferences("alo_secrets", Context.MODE_PRIVATE)
+        if (value.isBlank()) { securePrefs.edit().remove(PREFIX + name).apply(); prefs.edit().remove(name).apply(); return }
+''',
+'''            } catch (_: Exception) {
+                prefs.edit().putString("alo_secret_status_" + name, "unreadable").apply()
+                return ""
+            }
+        }
+        val legacy = prefs.getString(name, "") ?: ""
+        if (legacy.isNotBlank()) {
+            return try {
+                put(context, prefs, name, legacy)
+                prefs.edit().remove("alo_secret_status_" + name).apply()
+                legacy
+            } catch (_: Exception) {
+                // Preserve legacy bytes for recovery, but never use plaintext when migration fails.
+                prefs.edit().putString("alo_secret_status_" + name, "migration_failed").apply()
+                ""
+            }
+        }
+        prefs.edit().remove("alo_secret_status_" + name).apply()
+        return ""
+    }
+
+    fun status(prefs: SharedPreferences, name: String): String =
+        prefs.getString("alo_secret_status_" + name, "") ?: ""
+
+    @Synchronized
+    fun put(context: Context, prefs: SharedPreferences, name: String, value: String) {
+        val securePrefs = context.getSharedPreferences("alo_secrets", Context.MODE_PRIVATE)
+        if (value.isBlank()) {
+            securePrefs.edit().remove(PREFIX + name).apply()
+            prefs.edit().remove(name).remove("alo_secret_status_" + name).apply()
+            return
+        }
+''',
+    "Secret Store typed recovery status and fail-closed legacy migration",
+)
+
+replace_once(
+'''        securePrefs.edit().putString(PREFIX + name, Base64.encodeToString(payload, Base64.NO_WRAP)).apply()
+        prefs.edit().remove(name).apply()
+    }
+''',
+'''        securePrefs.edit().putString(PREFIX + name, Base64.encodeToString(payload, Base64.NO_WRAP)).apply()
+        prefs.edit().remove(name).remove("alo_secret_status_" + name).apply()
+    }
+''',
+    "Clear Secret Store recovery state after successful encryption",
+)
+
+replace_once(
+'''        val items = arrayOf(
+            "Groq API Key · " + if ((AloSecretStore.get(this, p, "groq")).isBlank()) "সেট করা নেই" else "সেভ করা আছে",
+            "Gemini API Key · " + if ((AloSecretStore.get(this, p, "key")).isBlank()) "সেট করা নেই" else "সেভ করা আছে",
+            "GitHub Personal Access Token · " + if ((AloSecretStore.get(this, p, "github")).isBlank()) "সেট করা নেই" else "সেভ করা আছে",
+            "GitHub Token পরীক্ষা"
+        )
+''',
+'''        fun secretLabel(name: String): String {
+            val value = AloSecretStore.get(this, p, name)
+            return when (AloSecretStore.status(p, name)) {
+                "unreadable" -> "এনক্রিপ্ট করা তথ্য খোলা যাচ্ছে না · নতুন করে সেট করো"
+                "migration_failed" -> "পুরোনো তথ্য নিরাপদে রূপান্তর হয়নি · আবার সেট করো"
+                else -> if (value.isBlank()) "সেট করা নেই" else "এনক্রিপ্টেড সেভ"
+            }
+        }
+        val items = arrayOf(
+            "Groq API Key · " + secretLabel("groq"),
+            "Gemini API Key · " + secretLabel("key"),
+            "GitHub Personal Access Token · " + secretLabel("github"),
+            "GitHub Token পরীক্ষা"
+        )
+''',
+    "Show Secret Store recovery status in API keys settings",
+)
+
 TARGET.write_text(source, encoding="utf-8")
 print("ALO notification controls patch applied successfully")
