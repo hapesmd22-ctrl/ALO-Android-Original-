@@ -1,0 +1,53 @@
+name: ALO Debug APK
+
+on:
+  push:
+    paths:
+      - "Alo-android-alo-unified-703.zip"
+      - ".github/workflows/alo-debug-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Verify source archive
+        run: |
+          test -s Alo-android-alo-unified-703.zip
+          unzip -t Alo-android-alo-unified-703.zip
+
+      - name: Extract Android project
+        run: |
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+          rm -rf .github
+
+      - name: Build Debug APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
