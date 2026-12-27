@@ -1,77 +1,46 @@
-# ALO Legacy Source Comparison — Pass 3
+# ALO Legacy Source Comparison — Pass 4
 
 Date: 2026-12-27
 Branch: alo-preservation-audit
-Compared files:
-- Archive root: AloV6.kt (1,058 lines)
-- Legacy nested: app/src/main/MainActivity (4).kt (606 lines)
-- Active Gradle source: app/src/main/java/com/alo/app/AloV6.kt (5,542 lines)
-- Active manifest: app/src/main/AndroidManifest.xml
-- Secondary manifest-like file: app/src/main/java/com/alo/app/AndroidManifest.xml
 
-## Kotlin declaration comparison
+## Pass 3 carry-forward
+- Earlier root AloV6.kt requests six runtime permissions together at startup and resumes torch after a permission grant.
+- Active source has a separate Permission Center and a torch state-verification callback. Keep the active path; do not restore the old implementation.
+- Active launcher manifest is app/src/main/AndroidManifest.xml. The similarly named file under app/src/main/java is not the standard merged manifest path.
+- Active torch helper returns observed state after a CameraManager callback; old helper only reported command success.
 
-Approximate declaration scan:
-- Archive-root AloV6.kt: 115 declarations, 110 unique names.
-- Legacy MainActivity (4).kt: 77 declarations, 76 unique names.
-- Active AloV6.kt: 279 declarations, 244 unique names.
+## Authentication path — source trace
 
-The legacy nested file's scanned function names are all represented in the active source by name. This is not proof of behavioral equivalence.
+### Launcher flow
+- app/src/main/AndroidManifest.xml declares EntryActivity as the exported MAIN/LAUNCHER activity. MainActivity is declared exported=false.
+- EntryActivity uses Supabase email/password sign-up and password sign-in. It stores access_token, refresh_token, user_id and email in the alo_auth preferences.
+- EntryActivity saveSession also sets localSession=true and copies the Supabase user ID, email and server-derived role into the alo preferences before starting MainActivity.
+- EntryActivity syncRole reads alo_profiles.role using the authenticated bearer token and accepts only admin or user. Missing profile or failed role lookup prevents a successful saveSession call from completing.
+- Existing sessions are checked against Supabase /auth/v1/user and refreshed through the refresh_token endpoint when needed.
 
-## Permission-flow comparison — verified from source
+### Legacy local-account flow still compiled in MainActivity
+- MainActivity still contains localAccounts(), localPasswordHash(), authView() and authFlow().
+- This path stores accounts in local SharedPreferences and uses salted SHA-256 for password verification; it is not a server-backed account or a cross-device identity.
+- Its first locally created account receives role=admin. This must not be treated as authoritative owner/admin identity for server-side privileges.
+- The normal launcher path sets localSession before entering MainActivity, so the local auth screen appears to be a legacy fallback rather than the intended primary login. However, it remains compiled and must be traced through every internal navigation/service entry before removal.
+- Logout clears both localSession identity fields and alo_auth preferences, then returns to EntryActivity.
+- Do not merge or trust local role values for privileged server operations. Server authorization must remain enforced by Supabase RLS/verified claims.
 
-### Earlier archive-root implementation
-- Requests RECORD_AUDIO, CAMERA, SEND_SMS, CALL_PHONE, READ_CONTACTS and POST_NOTIFICATIONS together during MainActivity.onCreate.
-- setFlashlight requests CAMERA when missing, stores the requested torch state in pendingTorch, then resumes the flashlight operation from onRequestPermissionsResult after a grant.
-- This is a broad, front-loaded permission request. Do not restore it as-is.
+## Secret storage — source trace
 
-### Active Gradle implementation
-- The launcher is EntryActivity; MainActivity is non-exported and is entered after the auth gate.
-- The active permissionHubView presents separate entries for Accessibility, overlay, microphone, camera, contacts, SMS, calls, notifications and per-session screen share.
-- Its local requestRuntime helper requests one permission at a time. If already granted or the OS version does not require a runtime prompt, it opens App Details rather than pretending to grant it.
-- There is no onRequestPermissionsResult override in the active 5,542-line source. After a permission prompt, the user may need to repeat the original action. This is a UX gap, not a reason to bring back the old all-at-once permission prompt.
-- The active AI torch command explicitly checks CAMERA permission, asks the user to grant it, and instructs them to repeat the torch command afterward.
+- AloSecretStore uses AndroidKeyStore AES/GCM/NoPadding with a non-exportable AES key and a random 12-byte IV. This is a sound baseline for locally stored provider credentials.
+- Existing plaintext values in the alo preferences are lazily migrated to the alo_secrets preferences on first read. The old plaintext preference is removed only after encrypted storage succeeds; if migration fails, the legacy value is retained.
+- Blank values remove both encrypted and legacy copies.
+- If an encrypted value exists but decryption fails, get() currently returns an empty string without distinguishing key invalidation, corrupt ciphertext or other crypto failure. This can make a saved API key appear missing with no actionable explanation.
+- Recommended next change: return a typed result (available / missing / recovery-required), preserve ciphertext until explicit user replacement, show a clear recovery prompt and never silently downgrade to plaintext. Test key invalidation and corrupted ciphertext before implementing.
+- Never put actual user API keys or tokens in repository code, logs or audit docs. The Supabase publishable key is client configuration, not a substitute for server-side authorization.
 
-## Flashlight behavior — verified from source
+## Findings requiring follow-up
+1. Verify all internal callers that can open MainActivity without passing through EntryActivity; decide whether the local auth route is dead code or an unintended alternate login.
+2. Check every use of role=admin and confirm privileged actions are authorized server-side, not from locally editable SharedPreferences.
+3. Improve secret decryption failure reporting and recovery without exposing or logging credential contents.
+4. Inspect session refresh, logout, password recovery and profile-role sync with a configured Supabase project.
+5. Run a fresh branch build and device tests; source inspection is not runtime proof.
 
-- Old setFlashlight selects the first camera with flash and calls setTorchMode; it then reports success through a Toast if no exception occurs. It does not verify the resulting torch state.
-- Active AI torch flow calls AloAccess.setTorchAndVerify.
-- The active helper prefers a rear-facing flash camera, registers a CameraManager.TorchCallback, sends the command, waits up to 2.2 seconds for the requested state, unregisters the callback and returns true/false/null. This is materially stronger state verification.
-- Preserve the active helper. Future improvement: handle callback registration cleanup if early return occurs after starting the HandlerThread, and test concurrent camera use/no-flash hardware on devices.
-
-## Manifest and source-set findings
-
-- Gradle uses the standard Android application plugin and does not declare custom Kotlin/Java source sets. Therefore the active source is under app/src/main/java.
-- The authoritative manifest is app/src/main/AndroidManifest.xml; it declares EntryActivity as launcher and MainActivity as non-exported.
-- app/src/main/java/com/alo/app/AndroidManifest.xml is nested under the Java source directory and is not the normal manifest path. It should be treated as a stale/stray file, not a second merged manifest. Do not delete it until repository cleanup is explicitly approved.
-- The authoritative manifest currently declares microphone, camera, SMS, phone-call, contacts, notification, overlay, foreground-service, wake-lock and alarm permissions. Each must be justified by a feature and requested only when needed.
-- Accessibility service can read visible window content and perform gestures. This requires explicit user opt-in in Android Settings and must remain transparent, revocable and limited to user-directed actions.
-
-## Authentication and sensitive-data review still pending
-
-- EntryActivity is the launcher and uses Supabase email/password authentication with locally stored access/refresh tokens in the alo_auth preferences.
-- It then enters MainActivity. A second local account/session path exists in the active source and must be traced before deciding whether it is redundant, legacy compatibility or a security bypass.
-- Supabase profile-role verification and API secret storage/migration need a separate pass. Never publish private API keys or user secrets in source or audit documentation.
-
-## Material differences and preservation
-
-- Root-level AloV6.kt and app/src/main/MainActivity (4).kt are alternate historical candidates, not active Gradle source.
-- Keep the active source and both historical candidates unchanged until behavior comparison is complete.
-- The active source includes substantial additional Live Voice, screen capture, accessibility, project tools, Media3, photo, theme and encrypted-secret features.
-
-## No application-source changes
-
-This pass was read-only. No app Kotlin, manifest, Gradle, resource, database or workflow file was changed. Only this audit document is being updated on the preservation branch.
-
-## Validation limitation
-
-No local Gradle executable is installed in the audit container. The earlier successful GitHub Actions run proves only that the workflow built that earlier commit; it does not prove this branch or physical-device behavior. A fresh build and device tests remain required.
-
-## Next work
-
-1. Trace both auth/session paths and ensure there is no login bypass.
-2. Inspect AloSecretStore migration, encryption and failure recovery.
-3. Review Live Voice/Wake Word service lifecycle and user-visible stop controls.
-4. Review MediaProjection consent and foreground-service compliance.
-5. Add targeted tests, then make only minimal reviewed changes and run a fresh Actions build.
-6. Keep the preservation branch separate; do not merge without explicit user approval and test evidence.
+## Change boundary
+This pass was read-only. No application Kotlin, manifest, Gradle, resource, database or workflow file was changed. Only this documentation file is being updated on alo-preservation-audit. The main branch remains untouched.
