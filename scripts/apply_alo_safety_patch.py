@@ -284,14 +284,74 @@ replace_once(
 replace_once(
 '''    private fun authFlow(email: String, password: String, register: Boolean) {
         if (!email.matches(Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) || !email.endsWith("@gmail.com", true)) { toast("সঠিক Gmail ঠিকানা দাও"); return }
+        if (password.length < 6) { toast("Password কমপক্ষে ৬ অক্ষরের হতে হবে"); return }
+        thread {
+            try {
+                val accounts = localAccounts()
+                val found = (0 until accounts.length()).mapNotNull { accounts.optJSONObject(it) }.firstOrNull { it.optString("email").equals(email, true) }
+                if (register && found != null) throw Exception("এই Gmail দিয়ে Account আছে। Login করো।")
+                if (!register && found == null) throw Exception("এই Gmail দিয়ে কোনো Account নেই। আগে নতুন Account তৈরি করো।")
+                val account = if (register) {
+                    val salt = Base64.encodeToString(ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }, Base64.NO_WRAP)
+                    val role = if (accounts.length() == 0) "admin" else "user"
+                    JSONObject().put("uid", java.util.UUID.randomUUID().toString()).put("email", email)
+                        .put("salt", salt).put("hash", localPasswordHash(salt, password)).put("role", role)
+                        .also { accounts.put(it); p.edit().putString("localAccounts", accounts.toString()).apply() }
+                } else {
+                    val salt = found!!.optString("salt")
+                    val expected = found.optString("hash")
+                    val actual = localPasswordHash(salt, password)
+                    if (!java.security.MessageDigest.isEqual(expected.toByteArray(Charsets.UTF_8), actual.toByteArray(Charsets.UTF_8))) throw Exception("Gmail অথবা Password সঠিক নয়।")
+                    found!!
+                }
+                val uid = account.optString("uid")
+                val role = account.optString("role", "user")
+                p.edit().putBoolean("localSession", true).putString("uid", uid).putString("email", email).putString("role", role)
+                    .putString("name", p.getString("name", "").takeUnless { it.isNullOrBlank() } ?: email.substringBefore("@"))
+                    .putBoolean("owner_verified", false).apply()
+                ui.post {
+                    toast(if (role == "admin") "স্বাগতম Admin 🌸" else if (register) "Account তৈরি হয়েছে 🌸" else "Login সফল হয়েছে 🌸")
+                    show("home")
+                }
+            } catch (e: Exception) { ui.post { toast((e.message ?: "Login সম্পন্ন হয়নি").take(150)) } }
+        }
+    }
 ''',
 '''    private fun authFlow(email: String, password: String, register: Boolean) {
         startActivity(Intent(this, EntryActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
         finish()
-        return
-        if (!email.matches(Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) || !email.endsWith("@gmail.com", true)) { toast("সঠিক Gmail ঠিকানা দাও"); return }
+    }
 ''',
-    "Block legacy local authentication fallback",
+    "Remove local admin creation and require Supabase authentication",
+)
+
+replace_once(
+'''        val gk = AloSecretStore.get(this, p, "key"); val qk = AloSecretStore.get(this, p, "groq"); val github = AloSecretStore.get(this, p, "github")
+''',
+'''        val gk = AloSecretStore.get(this, p, "key"); val qk = AloSecretStore.get(this, p, "groq"); val github = AloSecretStore.get(this, p, "github")
+        fun credentialStatus(name: String, value: String): String = when (AloSecretStore.status(p, name)) {
+            "unreadable" -> "সুরক্ষা ত্রুটি · নতুন key সেট করো"
+            "migration_failed" -> "পুরোনো key নিরাপদে রূপান্তর হয়নি"
+            else -> if (value.isNotBlank()) "সংরক্ষিত ✓" else "এখনো সংরক্ষণ করা হয়নি"
+        }
+''',
+    "Expose encryption recovery state in the main settings screen",
+)
+
+replace_once(
+'''credentialCard("Gemini API Key", if(gk.isNotBlank()) "সংরক্ষিত ✓" else "এখনো সংরক্ষণ করা হয়নি",''',
+'''credentialCard("Gemini API Key", credentialStatus("key", gk),''',
+    "Gemini key recovery status label",
+)
+replace_once(
+'''credentialCard("Groq API Key", if(qk.isNotBlank()) "সংরক্ষিত ✓" else "এখনো সংরক্ষণ করা হয়নি",''',
+'''credentialCard("Groq API Key", credentialStatus("groq", qk),''',
+    "Groq key recovery status label",
+)
+replace_once(
+'''credentialCard("GitHub Personal Access Token", if(github.isNotBlank()) "সংরক্ষিত ✓" else "এখনো সংরক্ষণ করা হয়নি",''',
+'''credentialCard("GitHub Personal Access Token", credentialStatus("github", github),''',
+    "GitHub token recovery status label",
 )
 
 TARGET.write_text(source, encoding="utf-8")
