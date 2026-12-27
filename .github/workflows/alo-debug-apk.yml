@@ -7,6 +7,7 @@ on:
       - ".github/workflows/alo-debug-apk.yml"
       - "scripts/apply_alo_safety_patch.py"
       - "scripts/apply_alo_token_security_patch.py"
+      - "scripts/verify_alo_security_patch.py"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,9 @@ jobs:
 
       - name: Apply encrypted Supabase session token patch
         run: python3 scripts/apply_alo_token_security_patch.py
+
+      - name: Verify security patch invariants
+        run: python3 scripts/verify_alo_security_patch.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
