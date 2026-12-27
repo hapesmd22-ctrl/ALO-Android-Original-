@@ -105,7 +105,7 @@ patch(entry, '''        val access = prefs.getString("access_token", null)
         val refresh = prefs.getString("refresh_token", null)
 ''', '''        val access = AloAuthTokenStore.get(this, prefs, "access_token")
         val refresh = AloAuthTokenStore.get(this, prefs, "refresh_token")
-        if (access.isNullOrBlank() && (AloAuthTokenStore.status(prefs, "access_token").isNotBlank() || AloAuthTokenStore.status(prefs, "refresh_token").isNotBlank())) {
+        if (AloAuthTokenStore.status(prefs, "access_token").isNotBlank() || AloAuthTokenStore.status(prefs, "refresh_token").isNotBlank()) {
             showLogin("সুরক্ষিত Session Token খোলা যাচ্ছে না। নিরাপত্তার জন্য আবার লগইন করো।")
             return
         }
