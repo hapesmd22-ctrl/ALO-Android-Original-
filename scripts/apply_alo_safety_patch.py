@@ -312,6 +312,7 @@ replace_once(
                 ui.post {
                     toast(if (role == "admin") "স্বাগতম Admin 🌸" else if (register) "Account তৈরি হয়েছে 🌸" else "Login সফল হয়েছে 🌸")
                     show("home")
+                    /* Owner verification questions removed: Admin identity comes from the signed-in account role and fixed Admin Gmail. */
                 }
             } catch (e: Exception) { ui.post { toast((e.message ?: "Login সম্পন্ন হয়নি").take(150)) } }
         }
