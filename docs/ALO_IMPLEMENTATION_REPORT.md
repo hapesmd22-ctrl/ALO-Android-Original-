@@ -3,6 +3,7 @@
 Date: 2026-12-27
 Branch: alo-preservation-audit
 Implementation commit: 30fd9c2ba1c2e95a007c4524cc491c6db0c426ee
+Successful build run: 52103642513
 
 ## Changes implemented through a reproducible build patch
 
@@ -29,7 +30,10 @@ The repository stores the original Android project as a ZIP archive. To preserve
 
 - The patch script was run against the extracted original source in the audit container: all eight exact source replacements applied.
 - Static checks confirmed the PendingIntent import, Wake Word Stop action, preference clearing, Live Stop action, Screen Share Stop action, screen_stop intent and projection cleanup code.
-- GitHub Actions run 52103642513 was triggered by the preservation-branch workflow update. Archive verification, extraction and patch-application steps completed successfully. Build Debug APK was still running at the time this report was written; compile result and artifact availability are not yet confirmed.
+- GitHub Actions run 52103642513 completed successfully. Archive verification, extraction, patch application, Gradle assembleDebug and artifact upload all succeeded.
+- Artifact ALO-debug-apk was created (4,793,932 bytes; artifact ID 17972764690).
+- The APK was downloaded and verified as a valid Android package archive. Local copy SHA-256: 3a091c12a791452023b530e03bacbd89f529492e916bc724847ec83efb5a76ca.
+- This is a Debug APK. It is not a production/release-signed build and has not yet been tested on a physical phone.
 
 ## Safety and preservation boundary
 
@@ -41,8 +45,7 @@ The repository stores the original Android project as a ZIP archive. To preserve
 
 ## Next
 
-1. Confirm GitHub Actions build result and inspect any compiler errors.
-2. Download and install the Debug APK only after a successful build; test on a physical Android device.
-3. Test notification Stop actions and verify microphone/screen capture stop immediately.
-4. Continue with secret-store recovery messaging and local-auth/admin-role audit after this patch is validated.
-5. Do not merge into main without explicit user approval.
+1. Install and test the Debug APK on a physical Android device.
+2. Test notification Stop actions and verify microphone/screen capture stop immediately.
+3. Continue with secret-store recovery messaging and local-auth/admin-role audit after this patch is validated.
+4. Do not merge into main without explicit user approval.
