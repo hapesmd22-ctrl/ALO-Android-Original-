@@ -49,3 +49,30 @@ The repository stores the original Android project as a ZIP archive. To preserve
 2. Test notification Stop actions and verify microphone/screen capture stop immediately.
 3. Continue with secret-store recovery messaging and local-auth/admin-role audit after this patch is validated.
 4. Do not merge into main without explicit user approval.
+
+## Security hardening — 2026-12-27
+
+### Supabase project verified
+- The Android source points to Supabase project `xmouzhjpawygusdhvwzc` (`alo-android-ai`); a separate `alo-official-store` project was left untouched.
+- `public.alo_profiles` has RLS enabled. The only current policy is authenticated SELECT of the caller's own row (`auth.uid() = id`). The Data API table grant for authenticated is SELECT only; no client UPDATE/INSERT/DELETE grant was found.
+- The signup trigger `auth.users → public.alo_assign_first_admin()` remains installed.
+- Replaced first-signup-admin assignment with a default `user` assignment for all new signups. Existing profile roles were not modified (one existing admin and one user were present at audit time).
+- Revoked EXECUTE on `public.alo_assign_first_admin()` from PUBLIC, anon and authenticated. Verified all three cannot execute it directly, while the auth.users trigger remains installed.
+- Revoked unnecessary REFERENCES, TRIGGER and TRUNCATE table privileges on `public.alo_profiles` from anon, authenticated and service_role. Authenticated SELECT remains.
+- Post-change Supabase security scan reports one remaining warning: leaked-password protection is disabled. The connected Supabase tools available here do not expose Auth password-security settings, so this setting still requires a dashboard change.
+
+### Android source hardening
+- Secret Store decryption failures are now recorded as a visible recovery status rather than silently appearing as “not configured”.
+- Truncated/corrupt encrypted payloads are treated as recovery errors.
+- Legacy plaintext secrets are no longer returned for use if encryption migration fails; the old value is preserved for manual recovery, and the settings UI tells the user to re-enter the key. Successful encryption clears the status.
+- Removed the legacy on-device account creation/login path from the authentication screen. It now redirects to the Supabase EntryActivity; local first-account Admin creation is no longer reachable through that screen.
+- The API-key settings cards now show encryption/recovery errors.
+
+### Validation and artifact
+- Reproducible patch script applied successfully against the preserved ZIP source.
+- GitHub Actions run 52107711606 completed successfully: archive verification, extraction, patch application, Gradle assembleDebug and artifact upload all passed.
+- Artifact ID: 17975393381; APK size: 4,869,076 bytes.
+- Downloaded APK local SHA-256: `db6a71f6678f01a2e44eb270deacb66a1ec7b0eae208447f0c9a832aeaa3b21a`.
+- This is a Debug APK, not a production/release-signed APK.
+- The new security build has not yet been physically tested. Previous notification Stop-control build was tested by the user; the new auth/secret recovery changes still need device validation.
+- Main branch and original ZIP remain unchanged. No merge was performed.
