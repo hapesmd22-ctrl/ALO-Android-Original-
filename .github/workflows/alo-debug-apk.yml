@@ -66,7 +66,7 @@ jobs:
           STORE_PASS="$(openssl rand -hex 24)"
           KEY_PASS="$(openssl rand -hex 24)"
           keytool -genkeypair -noprompt -v \
-            -keystore release-package/ALO-temporary-upload-key.jks \
+            -keystore /tmp/ALO-temporary-upload-key.jks \
             -storetype JKS \
             -storepass "$STORE_PASS" \
             -keypass "$KEY_PASS" \
@@ -78,28 +78,20 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$APKSIGNER"
           "$APKSIGNER" sign \
-            --ks release-package/ALO-temporary-upload-key.jks \
+            --ks /tmp/ALO-temporary-upload-key.jks \
             --ks-key-alias alo-temporary-upload \
             --ks-pass "pass:$STORE_PASS" \
             --key-pass "pass:$KEY_PASS" \
             --out release-package/ALO-temporary-release-signed.apk \
             "$APK_IN"
           "$APKSIGNER" verify --verbose release-package/ALO-temporary-release-signed.apk
-          cat > release-package/KEY-RECOVERY-INFO.txt <<EOF
-          ALO TEMPORARY SIGNING KEY - KEEP PRIVATE
-          Alias: alo-temporary-upload
-          Keystore: ALO-temporary-upload-key.jks
-          Store password: $STORE_PASS
-          Key password: $KEY_PASS
-          This is a one-time temporary key. Keep the APK and this keystore together.
-          A different signing key cannot update this APK in place outside Google Play App Signing.
-          EOF
           sha256sum release-package/ALO-temporary-release-signed.apk > release-package/SHA256SUMS.txt
+          rm -f /tmp/ALO-temporary-upload-key.jks
 
-      - name: Upload temporary release-signed package
+      - name: Upload one-time temporary signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-temporary-release-signed-package
+          name: ALO-temporary-release-signed-apk
           path: release-package/*
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 14
