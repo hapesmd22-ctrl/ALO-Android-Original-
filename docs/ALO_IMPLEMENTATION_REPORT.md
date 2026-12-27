@@ -76,3 +76,18 @@ The repository stores the original Android project as a ZIP archive. To preserve
 - This is a Debug APK, not a production/release-signed APK.
 - The new security build has not yet been physically tested. Previous notification Stop-control build was tested by the user; the new auth/secret recovery changes still need device validation.
 - Main branch and original ZIP remain unchanged. No merge was performed.
+
+
+## Permanent Admin identity — 2026-12-27
+
+- Designated owner identity: `mdhapes60@gmail.com`.
+- Verified the matching, confirmed Supabase Auth user ID `9073839e-db71-4c6f-8242-c7cfb96dde35`; the existing `alo_profiles` row was already `admin`.
+- Updated the `auth.users` trigger to assign `admin` only when the confirmed Auth email matches the designated email (case-insensitive, trimmed); every other account is assigned `user`.
+- The trigger synchronizes both `public.alo_profiles.role` and Supabase `raw_app_meta_data.role`. It runs on signup and changes to email/email confirmation. Direct execution remains revoked from PUBLIC, anon and authenticated.
+- Re-evaluated existing Auth users. Verification confirmed the designated account has `admin` in both Auth app metadata and profile; the other existing account remains `user` in both.
+- Updated Android Admin gating to require an active local session plus matching Supabase session UID/email/token and the fixed owner email. Admin-only settings and the Secret Admin Companion entry point now use this centralized guard.
+- Updated Supabase profile sync to compare Auth email and profile email; reject an Admin role for any other email; and only persist the fixed account as Admin.
+- No user profile display name, display label, or user metadata can assign Admin. Main branch remains unchanged.
+- GitHub Actions build #8 succeeded (run 52108711054). Artifact ID 17975961278. Extracted APK size 4,869,508 bytes; SHA-256 `94089dec96d758328065fee6f1c102542c1a8eb27af80916375286b17946a7ea`.
+- This is a Debug APK and the new Admin/session checks require physical-device testing before release.
+- Future Admin-only features should use a central capability/permission check and server-side authorization; do not rely on a hidden UI button or client-side role string alone.
