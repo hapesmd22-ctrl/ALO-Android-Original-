@@ -26,6 +26,7 @@ for needle, label in [
     ('"alo_supabase_session_v1"', "dedicated session key alias"),
     ('"alo_auth_secure"', "dedicated encrypted token preferences"),
     ('"Incomplete encrypted token"', "truncated token detection"),
+    ('"cleanup_failed"', "legacy plaintext cleanup failure detection"),
 ]:
     require(store, needle, label)
 
