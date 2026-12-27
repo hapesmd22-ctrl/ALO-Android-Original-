@@ -62,6 +62,24 @@ jobs:
           test -d /tmp/alo-source/Alo-android-alo-unified-703
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
 
+      - name: Increment development APK version
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/build.gradle.kts')
+          if not p.is_file():
+              raise SystemExit('Expected app/build.gradle.kts not found')
+          s = p.read_text()
+          if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
+              raise SystemExit('Unexpected source version; refusing an unsafe automatic version change')
+          s = s.replace('versionCode = 26', 'versionCode = 27', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "17.3-Premium-Voice-Permissions"', 1)
+          p.write_text(s)
+          print('Development version set to 27 / 17.3-Premium-Voice-Permissions')
+          PY
+
       - name: Apply reviewed ALO safety and identity patch
         run: python3 scripts/apply_alo_safety_patch.py
 
