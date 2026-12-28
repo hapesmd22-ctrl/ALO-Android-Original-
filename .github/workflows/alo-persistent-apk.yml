@@ -1,4 +1,4 @@
-name: ALO Build 19 Task Intelligence and Voice Reliability
+name: ALO Build 20 Premium Experience
 
 on:
   workflow_dispatch:
@@ -18,6 +18,8 @@ on:
       - "scripts/verify_alo_build18.py"
       - "scripts/apply_alo_build19_patch.py"
       - "scripts/verify_alo_build19.py"
+      - "scripts/apply_alo_build20_patch.py"
+      - "scripts/verify_alo_build20.py"
 
 permissions:
   contents: read
@@ -63,14 +65,6 @@ jobs:
           echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
 
-      - name: Preserve source archive for Build 20 inspection
-        uses: actions/upload-artifact@v4
-        with:
-          name: ALO-Build-20-Source-Archive-Inspection
-          path: Alo-android-alo-unified-703.zip
-          if-no-files-found: error
-          retention-days: 3
-
       - name: Extract Android project
         run: |
           mkdir -p /tmp/alo-source
@@ -90,10 +84,10 @@ jobs:
           s = p.read_text()
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing an unsafe automatic version change')
-          s = s.replace('versionCode = 26', 'versionCode = 30', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "19.0-Task-Intelligence-Voice-Reliability"', 1)
+          s = s.replace('versionCode = 26', 'versionCode = 31', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "20.0-Premium-Experience"', 1)
           p.write_text(s)
-          print('Development version set to 30 / 19.0-Task-Intelligence-Voice-Reliability')
+          print('Development version set to 31 / 20.0-Premium-Experience')
           PY
 
       - name: Apply reviewed ALO safety and identity patch
@@ -122,6 +116,12 @@ jobs:
 
       - name: Verify Build 19 task lifecycle regression gates
         run: python3 scripts/verify_alo_build19.py
+
+      - name: Apply Build 20 premium home feed and live information
+        run: python3 scripts/apply_alo_build20_patch.py
+
+      - name: Verify Build 20 premium experience regression gates
+        run: python3 scripts/verify_alo_build20.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
@@ -166,7 +166,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='30' versionName='19.0-Task-Intelligence-Voice-Reliability'"
+          printf '%s\\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='31' versionName='20.0-Premium-Experience'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -180,7 +180,7 @@ jobs:
       - name: Upload persistent-signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-19-Task-Intelligence-Development-APK
+          name: ALO-Build-20-Premium-Experience-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
