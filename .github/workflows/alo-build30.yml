@@ -13,6 +13,8 @@ on:
       - "scripts/inspect_alo_build28_class.py"
       - "scripts/apply_alo_build28_patch.py"
       - "scripts/verify_alo_build28.py"
+      - "scripts/apply_alo_build29_patch.py"
+      - "scripts/verify_alo_build29.py"
       - "scripts/apply_alo_build30_patch.py"
       - "scripts/verify_alo_build30.py"
       - "scripts/verify_alo_build30.py"
