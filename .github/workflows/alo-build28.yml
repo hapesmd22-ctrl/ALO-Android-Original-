@@ -193,7 +193,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='38' versionName='27.0-Memory-Intelligence-3D-Live'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='39' versionName='28.0-Intelligence-Live-Bubble-Gallery'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
