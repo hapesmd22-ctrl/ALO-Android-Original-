@@ -10,7 +10,7 @@ checks = {
         "Music Note","Voice Tech","Lotus Flower","Rainbow Heart","Holographic Star",
         "Geometric Hex","Neon Dragon","Prismatic Flame","Liquid Drop","Crystal Shard",
         "Letter A","Iridescent Butterfly"]),
-    "Build 30 uses independent faceted fragment renderer": "Asymmetric cut crystal shard" in m and "Faceted" in m,
+    "Build 30 uses independent faceted fragment renderer": "Asymmetric cut crystal shard" in m and "Facet planes create a glass-cut depth illusion" in m,
     "Orbital rails and central orb drawing removed from active onDraw": "Two tilted orbital rails" not in m and "canvas.drawOval(rect, paint)" not in m,
     "Listening state compacts and interlocks fragments": 'mode == "user" || mode == "listening"' in m and "Compact listening state" in m,
     "Speaking state scatters fragments": 'mode == "speaking"' in m and "aloSpeaking" in m and "spread" in m,
