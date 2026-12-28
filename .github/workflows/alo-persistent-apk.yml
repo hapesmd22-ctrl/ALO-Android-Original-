@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-18-security-session
+      - alo-build-19-task-intelligence
     paths:
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-persistent-apk.yml"
