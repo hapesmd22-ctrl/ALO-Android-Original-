@@ -162,13 +162,6 @@ s = replace_once(s,
 ''', "cancel history")
 
 s = replace_once(s,
-'''                AloAgentTasks.finish(taskId, "failed", e.message ?: "অজানা সমস্যা")
-''',
-'''                failPendingPlan()
-                AloAgentTasks.finish(taskId, "failed", ((e.message ?: "অজানা সমস্যা") + " · " + planSummary()).take(500))
-''', "exception history")
-
-s = replace_once(s,
 '''                } else if (AloAgentTasks.current()?.id == taskId && AloAgentTasks.current()?.state == "running") {
                     AloAgentTasks.finish(taskId, "cancelled", "কাজ থামানো হয়েছে")
                     setLiveWork("থামানো হয়েছে · $task")
@@ -185,6 +178,13 @@ s = replace_once(s,
                     AloAgentTasks.updateTerminalDetail(taskId, planSummary())
                 }
 ''', "Stop path plan history")
+
+s = replace_once(s,
+'''                AloAgentTasks.finish(taskId, "failed", e.message ?: "অজানা সমস্যা")
+''',
+'''                failPendingPlan()
+                AloAgentTasks.finish(taskId, "failed", ((e.message ?: "অজানা সমস্যা") + " · " + planSummary()).take(500))
+''', "exception history")
 
 main_path.write_text(s, encoding="utf-8")
 ledger = replace_once(ledger,
