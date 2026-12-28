@@ -156,5 +156,51 @@ insert = r'''
 '''
 once('''    private fun chooseAloTheme() {''', insert + '''    private fun chooseAloTheme() {''', "new Build 26 screens")
 
+once('''    private var liveStatusText: TextView? = null
+
+    private fun liveConversationView(): View {''',
+     '''    private var liveStatusText: TextView? = null
+    private var livePaused = false
+
+    private fun liveConversationView(): View {''',
+     "Live pause state")
+
+once('''    private fun listen() {
+        if (!live || busy) return''',
+     '''    private fun listen() {
+        if (!live || busy || livePaused) return''',
+     "Live pause guard")
+
+once('''        if (!live || busy) return
+        speechRetryCount = (speechRetryCount + 1).coerceAtMost(6)''',
+     '''        if (!live || busy || livePaused) return
+        speechRetryCount = (speechRetryCount + 1).coerceAtMost(6)''',
+     "Live retry pause guard")
+
+once('''        ui.postDelayed({ if (live && !busy) listen() }, delayMs)''',
+     '''        ui.postDelayed({ if (live && !busy && !livePaused) listen() }, delayMs)''',
+     "Live retry pause guard callback")
+
+once('''            override fun onDone(id: String?) { if (id == "last" && live && !busy) ui.post { listen() } }''',
+     '''            override fun onDone(id: String?) { if (id == "last" && live && !busy && !livePaused) ui.post { listen() } }''',
+     "Live TTS resume pause guard")
+
+once('''        root.addView(btn("📺  Live Screen Share",CARD){if(gl)shareScreen() else toast("আগে Live Conversation শুরু করো")},LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(8) })''',
+     '''        root.addView(btn("⏸ / ▶  Voice Pause / Resume",CARD){
+            if (gl) toast("Gemini Live session-এ আলাদা pause সমর্থিত নয়; Stop করে আবার Start করো")
+            else if (live) {
+                livePaused = !livePaused
+                if (livePaused) { try { sr?.cancel() } catch (_: Exception) {}; liveStatusText?.text = "Ⅱ ভয়েস সাময়িক বিরতিতে" }
+                else { liveStatusText?.text = "● আবার শুনছি…"; listen() }
+            } else toast("আগে Live Conversation শুরু করো")
+        },LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(8) })
+        root.addView(btn("↻  Voice Reconnect",CARD){
+            if (gl) { toggleGLive(); ui.postDelayed({ toggleGLive() },700) }
+            else if (live) { try { sr?.cancel() } catch (_: Exception) {}; ui.postDelayed({ if (live && !livePaused) listen() },400) }
+            else toggleLive()
+        },LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(8) })
+        root.addView(btn("📺  Live Screen Share",CARD){if(gl)shareScreen() else toast("আগে Live Conversation শুরু করো")},LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(8) })''',
+     "Live pause and reconnect controls")
+
 p.write_text(s, encoding="utf-8")
 print("Build 26 additive feature patch applied.")
