@@ -7,15 +7,13 @@ def once(old, new, label):
     global s
     n = s.count(old)
     if n != 1:
-        if label == "view voice-energy state":
-            print("DEBUG_STYLE_LINES:", [line.strip() for line in s.splitlines() if "appearanceStyle" in line][:20])
         raise SystemExit(f"Build 32 {label}: expected one anchor, found {n}; refusing patch")
     s = s.replace(old, new, 1)
 
 # Continuous voice energy is a presentation signal only; it does not store audio.
 once('''    private var appearanceStyle = 0
     fun setAppearanceStyle(style: Int) {
-        appearanceStyle = style.coerceIn(0, 11)
+        appearanceStyle = style.coerceIn(0, 36)
         invalidate()
     }''',
 '''    private var appearanceStyle = 0
