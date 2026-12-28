@@ -172,3 +172,5 @@ jobs:
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
+
+# Build 23 workflow revision: trigger on the corrected configuration.
