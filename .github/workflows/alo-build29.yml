@@ -245,3 +245,5 @@ jobs:
 # Re-run Build 27 after voice pause anchor refinement.
 
 # Build 29 CI activation commit.
+
+# Retry after scoping the renderer insertion to AloWaterBubbleView.
