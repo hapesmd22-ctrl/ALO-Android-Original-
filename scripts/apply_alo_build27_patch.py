@@ -109,9 +109,9 @@ once('''        live = true
         liveBtn?.text = "🔴 লাইভ"
         setLiveOrbMode("listening")
         listen()''', "speech start state")
-once('''        if (!live || busy) return
+once('''        if (!live || busy || livePaused) return
         if (!ensureMicrophonePermission()) {''',
-     '''        if (!live || busy) return
+     '''        if (!live || busy || livePaused) return
         setLiveOrbMode("listening")
         if (!ensureMicrophonePermission()) {''', "speech listen state")
 once('''            override fun onBeginningOfSpeech() {}''',
