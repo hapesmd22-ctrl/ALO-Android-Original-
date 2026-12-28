@@ -48,4 +48,26 @@ if manifest.is_file():
         if "uses-permission" in line or "<application" in line or "AloV6" in line or "EntryActivity" in line:
             for j in range(max(0,i-1), min(len(ml),i+3)):
                 print(f"{j+1}: {ml[j]}")
+
+# Additional bounded integration context for the actual Build 33 patch.
+for label, pattern, before, after in [
+    ("style selection and preference persistence", r"fun selectStyle|private fun selectStyle|alo_bubble_style", 18, 42),
+    ("gallery style list and preview construction", r"styleNames|bubbleNames|bubbleStyles|styleHues", 18, 55),
+    ("overlay service class and view lifecycle", r"class AloBubbleOverlayService", 8, 120),
+    ("bubble mode and appearance style methods", r"fun setMode\(mode: String\)", 6, 45),
+    ("bubble draw implementation", r"override fun onDraw\(canvas: Canvas\)", 8, 90),
+    ("settings bubble entry", r"Bubble|bubble|বাবল", 5, 24),
+    ("main activity declaration", r"class EntryActivity", 5, 30),
+]:
+    excerpt(label, pattern, before, after)
+print("\\n--- source file totals ---")
+print(f"Kotlin lines: {len(s.splitlines())}")
+if manifest.is_file():
+    print(f"Manifest bytes: {manifest.stat().st_size}")
+gradle = root / "app/build.gradle.kts"
+if gradle.is_file():
+    print("\\n--- Gradle configuration ---")
+    for i, line in enumerate(gradle.read_text(encoding="utf-8").splitlines()[:100], 1):
+        print(f"{i}: {line}")
+
 print("\nBuild 33 source reconnaissance passed.")
