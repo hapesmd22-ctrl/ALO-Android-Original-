@@ -12,7 +12,7 @@
 2. Add current weather using Open-Meteo geocoding and forecast endpoints. The default area is Patharghata; users can change the area in Settings. No precise-location permission is required.
 3. Add an embedded Leaflet/OpenStreetMap map centered on the selected area, plus an external map-opening action.
 4. Add recent Bangladesh news headlines from Google News RSS. Headlines open the publisher's original page. Show a source label and a fallback when network data is unavailable.
-5. Add a manual refresh control for weather and headlines. Network requests run off the UI thread and have connection/read timeouts.
+5. Load current weather and recent headlines when the home feed opens. Network requests run off the UI thread and have connection/read timeouts; returning to the home feed refreshes the information.
 6. Expand the home-feed product explanation: education, writing/translation, technical support, supported Android actions, planning, research, and business productivity.
 7. Improve conversational style choices to friendly, cheerful, calm, encouraging, and professional. Migrate legacy mood values to the safe default and disable the legacy companion persona path.
 8. Preserve existing app features and Build 17–19 regression gates.
