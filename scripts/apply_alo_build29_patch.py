@@ -10,6 +10,17 @@ def once(old, new, label):
         raise SystemExit(f"Build 29 {label}: expected one anchor, found {n}")
     s = s.replace(old, new, 1)
 
+def replace_in_bubble_class(old, new, label):
+    global s
+    start = s.index("class AloWaterBubbleView")
+    end = s.index("\n}\n", start)
+    section = s[start:end]
+    n = section.count(old)
+    if n != 1:
+        raise SystemExit(f"Build 29 {label}: expected one anchor in AloWaterBubbleView, found {n}")
+    section = section.replace(old, new, 1)
+    s = s[:start] + section + s[end:]
+
 old_names = '''        "Original Glass", "Aurora Wave", "Solar Flare", "Deep Ocean",
         "Neon Pulse", "Rose Crystal", "Violet Orbit", "Emerald Flow",
         "Ruby Plasma", "Arctic Ice", "Cosmic Prism", "Golden Halo"'''
@@ -36,7 +47,7 @@ once('''    private val styleHues = floatArrayOf(194f, 154f, 34f, 204f, 286f, 33
 once('''        // Three soft water rings travel around the stationary glass orb.''',
      '''        if (appearanceStyle >= 12) drawPremiumMotif(canvas, cx, cy, base, t, appearanceStyle - 12)
         // Three soft water rings travel around the stationary glass orb.''', "motif renderer hook")
-once('''    override fun onDraw(canvas: Canvas) {''',
+replace_in_bubble_class('''    override fun onDraw(canvas: Canvas) {''',
      '''    private fun drawPremiumMotif(canvas: Canvas, cx: Float, cy: Float, base: Float, t: Double, motif: Int) {
         val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
