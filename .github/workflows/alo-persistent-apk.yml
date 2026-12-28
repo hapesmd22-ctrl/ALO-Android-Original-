@@ -1,16 +1,18 @@
-name: ALO Persistent-Signed APK
+name: ALO Build 17 Unified Upgrade
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - alo-preservation-audit
+      - alo-build-17-unified
     paths:
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-persistent-apk.yml"
       - "scripts/apply_alo_safety_patch.py"
       - "scripts/apply_alo_token_security_patch.py"
       - "scripts/verify_alo_security_patch.py"
+      - "scripts/apply_alo_build17_patch.py"
+      - "scripts/verify_alo_build17.py"
 
 permissions:
   contents: read
@@ -53,6 +55,7 @@ jobs:
       - name: Verify source archive
         run: |
           test -s Alo-android-alo-unified-703.zip
+          echo 'a8d0f60cb9c16140b21a749111f8f82e3812977d  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
 
       - name: Extract Android project
@@ -74,10 +77,10 @@ jobs:
           s = p.read_text()
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing an unsafe automatic version change')
-          s = s.replace('versionCode = 26', 'versionCode = 27', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "17.3-Premium-Voice-Permissions"', 1)
+          s = s.replace('versionCode = 26', 'versionCode = 28', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "17.4-Premium-Voice-Permissions"', 1)
           p.write_text(s)
-          print('Development version set to 27 / 17.3-Premium-Voice-Permissions')
+          print('Development version set to 28 / 17.4-Premium-Voice-Permissions')
           PY
 
       - name: Apply reviewed ALO safety and identity patch
@@ -88,6 +91,12 @@ jobs:
 
       - name: Verify security patch invariants
         run: python3 scripts/verify_alo_security_patch.py
+
+      - name: Apply Build 17 voice permission and recovery patch
+        run: python3 scripts/apply_alo_build17_patch.py
+
+      - name: Verify Build 17 regression gates
+        run: python3 scripts/verify_alo_build17.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
@@ -125,7 +134,7 @@ jobs:
       - name: Upload persistent-signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-persistent-signed-apk
+          name: ALO-Build-17-Unified-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
