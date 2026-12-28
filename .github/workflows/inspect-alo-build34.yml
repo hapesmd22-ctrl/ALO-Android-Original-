@@ -1,0 +1,27 @@
+name: Inspect ALO Build 34 source integration
+on:
+  push:
+    branches:
+      - alo-build-34-multi-agent-live-3d-office-realtime-intelligence
+    paths:
+      - ".github/workflows/inspect-alo-build34.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original source and inspect office and agent files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          ROOT=/tmp/alo-source/Alo-android-alo-unified-703
+          for f in app/src/main/java/com/alo/app/LiveOffice3DView.kt app/src/main/java/com/alo/app/LiveOfficeView.kt app/src/main/java/com/alo/app/AloAgentTasks.kt app/src/main/java/com/alo/app/AloCreatorAgent.kt; do
+            echo "===== $f ====="
+            sed -n '1,260p' "$ROOT/$f"
+          done
+          echo "===== MainActivity base office references ====="
+          grep -n -C 8 -E 'LiveOffice3DView|officeView|liveOffice|liveSys|systemPrompt|private fun ask|private fun send' "$ROOT/app/src/main/java/com/alo/app/AloV6.kt" | head -n 520
