@@ -110,15 +110,9 @@ once('''        canvas.translate(0f, bob)
         perspective.postTranslate(cx, cy)
         canvas.concat(perspective)
         canvas.scale(contraction, contraction, cx, cy)''', "3D camera perspective")
-once('''            val size = base * (if (userSpeaking) .30f else .40f) * depth''',
-'''            val size = base * (if (userSpeaking) .30f else .40f) * depth * (1f + audioEnergy * .18f)''',
-     "voice-driven fragment depth")
-once('''            canvas.drawPath(path, fill)
-            fill.clearShadowLayer()''',
-'''            fill.setShadowLayer(base * (.10f + audioEnergy * .08f), 0f, base * (.055f + audioEnergy * .035f),
-                Color.HSVToColor(145, floatArrayOf(hue, .82f, 1f)))
-            canvas.drawPath(path, fill)
-            fill.clearShadowLayer()''', "dynamic depth lighting")
+once('''        val base = minOf(w, h) * .245f''',
+'''        val base = minOf(w, h) * .245f * (1f + audioEnergy * .045f)''',
+     "voice-driven design scale")
 once('''        if (isShown) postInvalidateDelayed(40L)''',
 '''        if (isShown) postInvalidateDelayed(33L)''', "smooth 30fps animation")
 
