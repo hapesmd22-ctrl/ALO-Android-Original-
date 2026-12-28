@@ -217,7 +217,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='39' versionName='28.0-Intelligence-Live-Bubble-Gallery'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='40' versionName='29.0-25-Premium-3D-Bubble-Designs'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -248,4 +248,4 @@ jobs:
 
 # Retry after scoping the renderer insertion to AloWaterBubbleView.
 
-# Retry after adding the required Android Path import.
+# Retry after correcting the Android Path import and Build 29 metadata.
