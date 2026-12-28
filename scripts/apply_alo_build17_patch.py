@@ -25,6 +25,9 @@ replace_once(
 replace_once(
 '''    private fun toggleLive() {
         if (!(AloSecretStore.get(this, p, "key").isBlank())) { toggleGLive(); return }
+        live = !live; liveBtn?.text = if (live) "🔴 লাইভ" else "📞 লাইভ"
+        if (live) listen() else { sr?.cancel(); stopSpeak() }
+    }
 ''',
 '''    private fun ensureMicrophonePermission(): Boolean {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) return true
@@ -59,6 +62,7 @@ replace_once(
         live = true
         liveBtn?.text = "🔴 লাইভ"
         listen()
+    }
 ''',
     "Add on-demand microphone gate and bounded speech retry",
 )
