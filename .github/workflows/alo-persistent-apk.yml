@@ -1,0 +1,11 @@
+name: ALO Build 17 Dispatch Bootstrap
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dispatch-bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm dispatch entry point
+        run: echo "Dispatch entry point is available; select the Build 17 branch to run its workflow."
