@@ -7,7 +7,7 @@ on:
     branches:
       - alo-build-29-3d-bubble-gallery
     paths:
-      - ".github/workflows/alo-build28.yml"
+      - ".github/workflows/alo-build29.yml"
       - "Alo-android-alo-unified-703.zip"
       - "scripts/inspect_alo_build28_source.py"
       - "scripts/inspect_alo_build28_class.py"
@@ -44,7 +44,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - ".github/workflows/alo-build28.yml"
+      - ".github/workflows/alo-build29.yml"
       - "scripts/apply_alo_build26_patch.py"
       - "scripts/verify_alo_build26.py"
 
