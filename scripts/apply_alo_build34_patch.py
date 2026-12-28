@@ -28,6 +28,8 @@ internal object AloRealTimeClock {
     }
 }
 ''',encoding="utf-8")
+_clock=root/"AloRealTimeClock.kt"
+_clock.write_text(_clock.read_text(encoding="utf-8").replace(r"\${", "${"),encoding="utf-8")
 
 (root/"AloMultiAgentRegistry.kt").write_text(r'''package com.alo.app
 internal object AloMultiAgentRegistry {
@@ -62,6 +64,8 @@ internal object AloMultiAgentRegistry {
     }
 }
 ''',encoding="utf-8")
+_reg=root/"AloMultiAgentRegistry.kt"
+_reg.write_text(_reg.read_text(encoding="utf-8").replace("'\\\\n'", "'\\n'"),encoding="utf-8")
 
 (root/"LiveOffice3DView.kt").write_text(r'''package com.alo.app
 import android.content.Context
@@ -84,7 +88,7 @@ class LiveOffice3DView(context:Context,private val status:()->String,private val
     val names= listOf("ALO Coordinator","Design Department","Development Lab","Creator Studio","Research Room","QA Laboratory")
     init{setEGLContextClientVersion(2);setRenderer(renderer);renderMode=RENDERMODE_CONTINUOUSLY;isFocusable=true;setPreserveEGLContextOnPause(true)}
     fun setCalmMode(calm:Boolean){renderer.calm=calm;renderMode=if(calm)RENDERMODE_WHEN_DIRTY else RENDERMODE_CONTINUOUSLY;requestRender()}
-    fun setAgentStates(states:List<AloMultiAgentRegistry.Agent>){renderer.setStates(states);requestRender()}
+    internal fun setAgentStates(states:List<AloMultiAgentRegistry.Agent>){renderer.setStates(states);requestRender()}
     override fun onTouchEvent(e:MotionEvent):Boolean{
         when(e.actionMasked){
             MotionEvent.ACTION_DOWN->{downX=e.x;lastX=e.x;moved=false;pinch=0f;return true}
@@ -150,6 +154,8 @@ class LiveOffice3DView(context:Context,private val status:()->String,private val
     }
 }
 ''',encoding="utf-8")
+_office=root/"LiveOffice3DView.kt"
+_office.write_text(_office.read_text(encoding="utf-8").replace(r"\${", "${"),encoding="utf-8")
 
 # Inject the authoritative clock into every text-model request.
 a="val instructions = sysText ?: sys(imageBase64 != null)"
