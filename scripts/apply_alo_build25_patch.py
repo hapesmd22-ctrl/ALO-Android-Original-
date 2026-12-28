@@ -104,3 +104,5 @@ once('''            row("থিম ডিজাইন · " + aloThemes.size + "�
             row("থিম ডিজাইন · " + aloThemes.size + "টি প্রিমিয়াম থিম", themeName + " · রং, টাইপোগ্রাফি, মোশন ও টাচ ইফেক্ট") { chooseAloTheme() },''',"premium settings entry")
 p.write_text(s,encoding="utf-8")
 print("Build 25 additive UI patch applied.")
+
+# Trigger Build 25 CI after registration on the default branch.
