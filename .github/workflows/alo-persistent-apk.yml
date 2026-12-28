@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - alo-build-19-task-intelligence
+      - alo-build-20-premium-experience
     paths:
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-persistent-apk.yml"
