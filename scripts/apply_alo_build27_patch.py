@@ -123,8 +123,8 @@ once('''            override fun onResults(r: Bundle) {
                 setLiveOrbMode("thinking")''', "speech thinking state")
 once('''            override fun onStart(id: String?) {}''',
      '''            override fun onStart(id: String?) { setLiveOrbMode("speaking") }''', "tts speaking state")
-once('''            override fun onDone(id: String?) { if (id == "last" && live && !busy) ui.post { listen() } }''',
-     '''            override fun onDone(id: String?) { if (id == "last") ui.post { if (live && !busy) { setLiveOrbMode("listening"); listen() } else setLiveOrbMode("idle") } }''',
+once('''            override fun onDone(id: String?) { if (id == "last" && live && !busy && !livePaused) ui.post { listen() } }''',
+     '''            override fun onDone(id: String?) { if (id == "last") ui.post { if (live && !busy && !livePaused) { setLiveOrbMode("listening"); listen() } else setLiveOrbMode("idle") } }''',
      "tts state completion")
 once('''        busy = true; input?.setText("")
         addMsg("user", t); bubble("user", t)''',
