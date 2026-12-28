@@ -114,8 +114,10 @@ once('''        if (!live || busy || livePaused) return
      '''        if (!live || busy || livePaused) return
         setLiveOrbMode("listening")
         if (!ensureMicrophonePermission()) {''', "speech listen state")
-once('''            override fun onBeginningOfSpeech() {}''',
-     '''            override fun onBeginningOfSpeech() { setLiveOrbMode("user") }''', "speech user state")
+once('''            override fun onReadyForSpeech(b: Bundle?) { micBtn?.text = "🔴" }
+            override fun onBeginningOfSpeech() {}''',
+     '''            override fun onReadyForSpeech(b: Bundle?) { micBtn?.text = "🔴" }
+            override fun onBeginningOfSpeech() { setLiveOrbMode("user") }''', "speech user state")
 once('''            override fun onResults(r: Bundle) {
                 micBtn?.text = "🎤"''',
      '''            override fun onResults(r: Bundle) {
