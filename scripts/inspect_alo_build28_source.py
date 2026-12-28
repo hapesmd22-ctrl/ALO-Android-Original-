@@ -3,7 +3,7 @@ from pathlib import Path
 p=Path("app/src/main/java/com/alo/app/AloV6.kt")
 s=p.read_text(encoding="utf-8")
 lines=s.splitlines()
-windows=[(2160,2325),(2940,3045),(5555,5715),(5715,5765)]
+windows=[(390,455),(2140,2335),(2920,3060),(5555,5715),(5715,5765)]
 print("BUILD28_FOCUSED_SOURCE_BEGIN")
 for first,last in windows:
     print(f"--- lines {first}-{last} ---")
