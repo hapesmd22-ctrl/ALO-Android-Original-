@@ -204,3 +204,5 @@ jobs:
 # Trigger Build 25 CI after workflow registration.
 
 # Re-trigger Build 25 after default-branch workflow registration.
+
+# Re-trigger Build 26 full APK build after patch correction.
