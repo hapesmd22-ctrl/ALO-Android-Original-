@@ -7,6 +7,8 @@ def once(old, new, label):
     global s
     n = s.count(old)
     if n != 1:
+        if label == "view voice-energy state":
+            print("DEBUG_STYLE_LINES:", [line.strip() for line in s.splitlines() if "appearanceStyle" in line][:20])
         raise SystemExit(f"Build 32 {label}: expected one anchor, found {n}; refusing patch")
     s = s.replace(old, new, 1)
 
