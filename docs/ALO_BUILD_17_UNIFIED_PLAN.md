@@ -1,6 +1,6 @@
 # ALO Build 17 — Unified Upgrade Plan
 
-Status: implementation branch prepared; source audit completed; initial voice-permission and recognition-recovery patch authored and exact-match tested locally against the preserved source archive. CI build and device validation are pending.
+Status: Build 17 source patches and regression checks pass; CI compile and signing succeeded in Run #8. Run #10 is rebuilding with the added APK package/version/certificate verification gate. Physical-device validation remains pending.
 
 ## Baseline and versioning
 - Repository: hapesmd22-ctrl/ALO-Android-Original-
@@ -47,7 +47,9 @@ The repository ZIP is the source of truth. Keep it byte-identical and implement 
 ## Work started on 2026-12-28
 - Added `scripts/apply_alo_build17_patch.py`: removes the first-launch blanket request for microphone, camera, SMS, calls, contacts and notifications; requests microphone permission only when Live Voice is explicitly started; rechecks microphone permission before speech recognition; and uses bounded exponential retry backoff for recoverable speech recognition errors.
 - Added `scripts/verify_alo_build17.py` with static regression gates for permission timing, Bengali recognition, retry bounds, existing stop controls, task-history bounds, and package identity.
-- Updated the persistent-signed workflow on this feature branch to set versionCode 28 / versionName `17.4-Premium-Voice-Permissions`, verify the original archive SHA-256, apply the Build 17 patch, run static checks, compile and sign with the existing persistent Development Key.
+- Updated the persistent-signed workflow on this feature branch to set versionCode 28 / versionName `17.4-Premium-Voice-Permissions`, verify the preserved archive with its actual SHA-256 (`64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5`), apply the Build 17 patch, run static checks, compile and sign with the persistent Development Key. The previous expected value was a Git blob SHA-1, not a SHA-256; this caused the first CI run to stop at archive verification.
 - The exact-match patch was applied successfully to a fresh extraction of the preserved source archive in the working environment.
-- GitHub Actions did not expose a manual workflow trigger for this workflow because the updated workflow definition currently exists only on the feature branch and the default branch remains intentionally untouched. No Build 17 CI run or APK has yet been produced.
-- Next gate: enable a workflow trigger without changing `main`, or run CI through an approved branch workflow mechanism; then inspect logs, APK signature, package/version and artifact before device testing.
+- With the user's explicit approval, added only a minimal `workflow_dispatch` bootstrap file on `main`; no Android source or original ZIP was changed there.
+- Build 17 Run #8 (`52204233452`) passed source verification, all static regression gates, Android APK compilation, persistent-key signing and artifact upload. The APK artifact was downloaded and inspected: 4,884,995-byte APK; SHA-256 `cc40630e61802318e0d2d4bd33e9b35265fce9f4bf8988efecaa12e5a98495ec`; signing certificate SHA-256 `0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac`; certificate subject `CN=ALO Development, OU=Android, O=ALO, L=Patharghata, ST=Barguna, C=BD`. The workflow's `apksigner verify --verbose` succeeded.
+- Added a further CI gate to verify package `com.alo.app`, versionCode 28, versionName `17.4-Premium-Voice-Permissions`, and the pinned signing certificate SHA-256 before upload. Run #10 (`52204615729`) is currently rebuilding with this gate.
+- Physical-device checks remain required: wake-word, Live Voice lifecycle, permission denial/regrant, accessibility stop/cancel, screen-share start/stop, and sensitive-action confirmation. These cannot be truthfully marked complete without testing on a real Android device.
