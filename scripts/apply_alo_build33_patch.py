@@ -10,6 +10,7 @@ one('''        "Prismatic Flame", "Liquid Drop", "Crystal Shard", "Letter A",
         "Iridescent Butterfly", "Premium 3D N", "Premium 3D A"
     )''')
 one('''currentAppearanceStyle = style.coerceIn(0, 11)''','''currentAppearanceStyle = style.coerceIn(0, 38)''')
+one('''256f, 192f, 318f)''','''256f, 192f, 318f, 196f, 286f)''')
 anchor='''    override fun onDraw(canvas: Canvas) {'''
 method='''    private fun drawPremiumLetter(canvas: Canvas, cx: Float, cy: Float, base: Float, t: Double, letter: String, energy: Float) {
         val speaking = mode == "speaking"
