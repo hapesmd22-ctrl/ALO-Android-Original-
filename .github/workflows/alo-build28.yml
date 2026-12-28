@@ -1,4 +1,4 @@
-name: ALO Build 28 Source Inspection
+name: ALO Build 28 Implementation Pipeline
 on:
   workflow_dispatch:
   push:
