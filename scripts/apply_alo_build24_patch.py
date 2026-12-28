@@ -154,14 +154,6 @@ s = replace_once(s,
 ''', "loop exhaustion")
 
 s = replace_once(s,
-'''                    AloAgentTasks.finish(taskId, "cancelled", "কাজ থামানো হয়েছে")
-''',
-'''                    for (i in planSteps.indices) if (planSteps[i].state == AloTaskPlan.State.QUEUED || planSteps[i].state == AloTaskPlan.State.RUNNING)
-                        markPlanStep(i, AloTaskPlan.State.CANCELLED)
-                    AloAgentTasks.finish(taskId, "cancelled", ("কাজ থামানো হয়েছে · " + planSummary()).take(500))
-''', "cancel history")
-
-s = replace_once(s,
 '''                } else if (AloAgentTasks.current()?.id == taskId && AloAgentTasks.current()?.state == "running") {
                     AloAgentTasks.finish(taskId, "cancelled", "কাজ থামানো হয়েছে")
                     setLiveWork("থামানো হয়েছে · $task")
