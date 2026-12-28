@@ -39,6 +39,13 @@ replace_once(
 "Bound task title and role before persistence")
 
 replace_once(
+'''        if (old != null && (old.state == "running" || old.state == "queued")) {
+''',
+'''        if (old != null && old.state in ACTIVE_STATES) {
+''',
+"Mark waiting tasks interrupted after process restart")
+
+replace_once(
 '''    fun update(id: Long, state: String, progress: Int, detail: String) {
         val old = active ?: return
         if (old.id != id) return
