@@ -178,5 +178,24 @@ patch(
 '''            return dispatchGestureAndWait(service, path, 420L)
 ''', "verified scroll gesture")
 
+patch(
+'''                            if (AloAccess.inst != null) thread {
+                                var tapped = false
+                                for (i in 1..14) { Thread.sleep(700); if (AloAccess.click("Send", true) || AloAccess.click("পাঠান", true)) { tapped = true; break } }
+                                agentSay(if (tapped) "⚠️ WhatsApp Send বাটনে চাপ দেওয়া হয়েছে; বার্তা পৌঁছেছে কি না নিশ্চিত করতে পারছি না।"
+                                    else "❌ WhatsApp Send বাটন পাওয়া যায়নি; বার্তা পাঠানো নিশ্চিত নয়।")
+                            }
+''',
+'''                            if (AloAccess.inst != null) thread {
+                                // The user approved this send action. Tap once only; a lagging UI
+                                // must not cause repeated Send taps and duplicate messages.
+                                Thread.sleep(700L)
+                                val tapped = AloAccess.click("Send", true) || AloAccess.click("পাঠান", true)
+                                agentSay(if (tapped) "⚠️ WhatsApp Send বাটনে একবার চাপ দেওয়া হয়েছে; বার্তা পৌঁছেছে কি না নিশ্চিত করতে পারছি না।"
+                                    else "❌ WhatsApp Send বাটন পাওয়া যায়নি; বার্তা পাঠানো নিশ্চিত নয়।")
+                            }
+''',
+    "single-attempt WhatsApp Send protection")
+
 p.write_text(s, encoding="utf-8")
 print("ALO Build 21 Accessibility reliability patch applied")
