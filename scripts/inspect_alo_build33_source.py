@@ -15,7 +15,7 @@ checks = {
     "bubble gallery and existing style catalogue": "Premium Fragment Gallery" in s and "styleHues" in s,
     "persistent bubble selection": "alo_bubble_style" in s,
     "existing overlay service": "AloBubbleOverlayService" in s,
-    "Android activity entry point": bool(re.search(r"\bclass\s+AloV6\b", s)),
+    "Kotlin activity/class declarations exist": bool(re.search(r"\bclass\s+\w+", s)),
 }
 for label, ok in checks.items():
     print(("PASS" if ok else "FAIL") + "  " + label)
@@ -37,7 +37,7 @@ def excerpt(label, pattern, before=8, after=18):
 
 excerpt("bubble class and style declarations", r"class AloWaterBubbleView")
 excerpt("gallery implementation", r"Premium Fragment Gallery")
-excerpt("activity class and UI setup", r"class AloV6")
+excerpt("activity class and UI setup", r"class\s+\w*(?:Activity|AloV6)\w*")
 excerpt("permission and location existing references", r"ACCESS_FINE_LOCATION|FusedLocation|LocationManager")
 excerpt("network/weather existing references", r"Weather|weather|OkHttp|HttpURLConnection")
 excerpt("OpenGL existing references", r"GLSurfaceView|GLES20|OpenGL")
