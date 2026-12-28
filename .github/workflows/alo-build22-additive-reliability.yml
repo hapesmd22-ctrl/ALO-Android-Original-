@@ -33,10 +33,10 @@ jobs:
       - name: Check persistent signing secrets
         shell: bash
         env:
-          KEYSTORE_B64: \${{ secrets.ALO_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: \${{ secrets.ALO_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: \${{ secrets.ALO_KEY_ALIAS }}
-          KEY_PASSWORD: \${{ secrets.ALO_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           for name in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
@@ -123,10 +123,10 @@ jobs:
       - name: Sign APK with persistent development key
         shell: bash
         env:
-          KEYSTORE_B64: \${{ secrets.ALO_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: \${{ secrets.ALO_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: \${{ secrets.ALO_KEY_ALIAS }}
-          KEY_PASSWORD: \${{ secrets.ALO_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p release-package
