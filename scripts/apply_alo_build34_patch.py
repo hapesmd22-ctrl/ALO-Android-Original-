@@ -65,7 +65,7 @@ internal object AloMultiAgentRegistry {
 }
 ''',encoding="utf-8")
 _reg=root/"AloMultiAgentRegistry.kt"
-_reg.write_text(_reg.read_text(encoding="utf-8").replace("'\\\\n'", "'\\n'"),encoding="utf-8")
+_reg.write_text(_reg.read_text(encoding="utf-8").replace(r"'\\n'", r"'\n'"),encoding="utf-8")
 
 (root/"LiveOffice3DView.kt").write_text(r'''package com.alo.app
 import android.content.Context
