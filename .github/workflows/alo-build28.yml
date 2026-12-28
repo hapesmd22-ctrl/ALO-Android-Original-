@@ -9,6 +9,8 @@ on:
     paths:
       - ".github/workflows/alo-build28.yml"
       - "Alo-android-alo-unified-703.zip"
+      - "scripts/inspect_alo_build28_source.py"
+      - "scripts/inspect_alo_build28_class.py"
       - ".github/workflows/alo-build24-live-agent-intelligence.yml"
       - "scripts/apply_alo_safety_patch.py"
       - "scripts/apply_alo_token_security_patch.py"
