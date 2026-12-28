@@ -1,6 +1,12 @@
 name: ALO Build 26 Source Audit
 on:
   workflow_dispatch:
+  push:
+    branches: [alo-build-26-advanced-intelligence-experience]
+    paths:
+      - ".github/workflows/alo-build26-source-audit.yml"
+      - "Alo-android-alo-unified-703.zip"
+      - "scripts/**"
   pull_request:
     branches: [main]
     paths:
