@@ -6,7 +6,7 @@ if "import android.graphics.Path" not in s:
     marker = "import android.graphics.Paint"
     if marker not in s:
         raise SystemExit("Build 29 import anchor missing: android.graphics.Paint")
-    s = s.replace(marker, marker + "\\nimport android.graphics.Path", 1)
+    s = s.replace(marker, marker + "\nimport android.graphics.Path", 1)
 
 
 def once(old, new, label):
