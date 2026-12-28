@@ -19,6 +19,7 @@ checks = {
     "successful task reaches 100": 'progress = if (state == "succeeded") 100 else old.progress',
     "bounded history retention": ".take(MAX_HISTORY)",
     "restart interruption": 'state = "interrupted"',
+    "waiting task restart handling": "if (old != null && old.state in ACTIVE_STATES)",
 }
 for label, needle in checks.items():
     if needle not in s:
