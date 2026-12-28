@@ -2,6 +2,9 @@ name: ALO Build 25 Premium UI and Live Chat
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - alo-build-25-premium-ui-live-chat
