@@ -251,6 +251,6 @@ office=r'''    private fun liveOfficeView(): View {
         root.post(refresh)
         return root
     }'''
-s=s[:m.start()]+office+s[m.end():]
+s=s[:m.start()]+office.replace(r"\${", "${")+s[m.end():]
 main.write_text(s,encoding="utf-8")
 print("Build 34 clock, provider-backed multi-agent orchestration, live registry and OpenGL office applied.")
