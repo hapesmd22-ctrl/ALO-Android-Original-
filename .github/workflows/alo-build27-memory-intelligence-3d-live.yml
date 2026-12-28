@@ -216,3 +216,5 @@ jobs:
 # Re-trigger Build 25 after default-branch workflow registration.
 
 # Build 27 pipeline activation.
+
+# Re-run Build 27 after voice pause anchor refinement.
