@@ -45,3 +45,5 @@ jobs:
           path: /tmp/alo-diagnostic/
           if-no-files-found: error
           retention-days: 7
+
+# rerun diagnostic after patch-anchor correction
