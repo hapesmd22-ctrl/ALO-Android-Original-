@@ -1,0 +1,67 @@
+name: ALO Build 28 Source Inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [alo-build-28-intelligence-avatar-gallery]
+    paths:
+      - ".github/workflows/alo-build28.yml"
+      - "scripts/inspect_alo_build28_source.py"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Verify and extract original source archive
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+      - name: Apply verified Build 17–27 baseline
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('app/build.gradle.kts'); s=p.read_text()
+          if 'versionCode = 26' not in s: raise SystemExit('Unexpected base version')
+          s=s.replace('versionCode = 26','versionCode = 39',1).replace('versionName = "17.2-Premium-Voice-Permissions"','versionName = "28.0-Intelligence-Live-Avatar-Gallery"',1)
+          p.write_text(s)
+          PY
+          python3 scripts/apply_alo_safety_patch.py
+          python3 scripts/apply_alo_token_security_patch.py
+          python3 scripts/verify_alo_security_patch.py
+          python3 scripts/apply_alo_build17_patch.py
+          python3 scripts/verify_alo_build17.py
+          python3 scripts/apply_alo_build18_patch.py
+          python3 scripts/verify_alo_build18.py
+          python3 scripts/apply_alo_build19_patch.py
+          python3 scripts/verify_alo_build19.py
+          python3 scripts/apply_alo_build21_patch.py
+          python3 scripts/verify_alo_build21.py
+          python3 scripts/apply_alo_build22_patch.py
+          python3 scripts/verify_alo_build22.py
+          python3 scripts/apply_alo_build23_patch.py
+          python3 scripts/verify_alo_build23.py
+          python3 scripts/apply_alo_build24_patch.py
+          python3 scripts/verify_alo_build24.py
+          python3 scripts/apply_alo_build25_patch.py
+          python3 scripts/verify_alo_build25.py
+          python3 scripts/apply_alo_build26_patch.py
+          python3 scripts/verify_alo_build26.py
+          python3 scripts/apply_alo_build27_patch.py
+          python3 scripts/verify_alo_build27.py
+      - name: Inspect exact UI, Live Voice, settings and avatar insertion points
+        run: python3 scripts/inspect_alo_build28_source.py
