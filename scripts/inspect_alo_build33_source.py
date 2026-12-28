@@ -71,3 +71,17 @@ if gradle.is_file():
         print(f"{i}: {line}")
 
 print("\nBuild 33 source reconnaissance passed.")
+
+# Focused full integration windows for Build 33 patch authoring.
+for label, lo, hi, path in [
+    ("gallery and selection source", 2100, 2310, "app/src/main/java/com/alo/app/AloV6.kt"),
+    ("bubble renderer source", 5680, 6098, "app/src/main/java/com/alo/app/AloV6.kt"),
+    ("activity permission and lifecycle source", 214, 430, "app/src/main/java/com/alo/app/AloV6.kt"),
+    ("manifest full source", 1, 240, "app/src/main/AndroidManifest.xml"),
+]:
+    q = Path(path)
+    print(f"\\n--- {label} ---")
+    if q.exists():
+        lines = q.read_text(encoding="utf-8").splitlines()
+        for n in range(max(0, lo-1), min(len(lines), hi)):
+            print(f"{n+1}: {lines[n]}")
