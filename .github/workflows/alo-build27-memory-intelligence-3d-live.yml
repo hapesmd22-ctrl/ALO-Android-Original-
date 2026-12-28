@@ -1,4 +1,5 @@
 name: ALO Build 27 Memory Intelligence and Premium 3D Live
+# Build 27 callback anchor fix: target only the Live SpeechRecognizer.
 
 on:
   workflow_dispatch:
