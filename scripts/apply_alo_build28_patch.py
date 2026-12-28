@@ -87,6 +87,15 @@ once('''        liveAvatar?.setMode(mode)
      '''        liveAvatar?.setMode(mode)
         AloBubbleOverlayService.setMode(mode)''', "state propagation")
 
+# Restore the saved style whenever the Live overlay is recreated after process restart.
+once('''        if (!::content.isInitialized) return
+        if (!active) {''',
+     '''        if (!::content.isInitialized) return
+        AloBubbleOverlayService.setAppearanceStyle(p.getInt("alo_bubble_style", 0))
+        if (!active) {''', "overlay saved style restore")
+once('''    private fun color(h: Float, alpha: Int): Int = Color.HSVToColor(alpha, floatArrayOf(h % 360f, .62f, 1f))''',
+     '''    private fun color(h: Float, alpha: Int): Int = Color.HSVToColor(alpha, floatArrayOf(((h % 360f) + 360f) % 360f, .62f, 1f))''', "normalized palette hue")
+
 # Distinct palette and orbital/ripple variants; the same real voice state still drives every style.
 once('''    private var hue = 0f
     private val motion = ValueAnimator.ofFloat(0f, 1f).apply {''',
