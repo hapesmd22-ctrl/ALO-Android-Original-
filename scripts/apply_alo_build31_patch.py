@@ -13,13 +13,13 @@ renderer = r'''    override fun onDraw(canvas: Canvas) {
         val listening = mode == "user" || mode == "listening"
         val speaking = mode == "speaking"
         val idle = !listening && !speaking
-        val style = appearanceStyle.coerceIn(0, styleHues.lastIndex)
-        val family = style % 8
-        val variant = style / 8
+        val styleIndex = appearanceStyle.coerceIn(0, styleHues.lastIndex)
+        val family = styleIndex % 8
+        val variant = styleIndex / 8
         val cx = w * .5f
         val cy = h * .5f
         val base = minOf(w, h) * .245f
-        val hue = styleHues[style]
+        val hue = styleHues[styleIndex]
         val contraction = if (listening) .48f else if (speaking) 1.42f else 1f
         val motion = if (speaking) 1.35f else if (listening) .38f else .62f
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -58,6 +58,7 @@ renderer = r'''    override fun onDraw(canvas: Canvas) {
         canvas.save()
         val bob = kotlin.math.sin(t * motion).toFloat() * base * (if (idle) .07f else .025f)
         canvas.translate(0f, bob)
+        canvas.scale(contraction, contraction, cx, cy)
         when (family) {
             0 -> { // Fluid silk / energy ribbons
                 for (i in 0..2) {
