@@ -183,7 +183,7 @@ gallery = r'''    private fun chooseBubbleAppearance() {
                 setPadding(dp(8), dp(5), dp(8), dp(5))
                 background = bg(if (index == selectedAtOpen) 0x4438C9D8 else CARD, 16)
                 addView(thumb, LinearLayout.LayoutParams(dp(68), dp(68)))
-                val textCol = LinearLayout(this@MainActivity).apply {
+                val textCol = LinearLayout(this.context).apply {
                     orientation = LinearLayout.VERTICAL
                     setPadding(dp(9), 0, 0, 0)
                     addView(tv(name, 14f, TX, true))
