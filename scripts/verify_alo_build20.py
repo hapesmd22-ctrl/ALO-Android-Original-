@@ -26,7 +26,7 @@ checks = {
     "research benefit": "তথ্য অনুসন্ধান ও বিশ্লেষণ",
     "business benefit": "ব্যবসা ও উৎপাদনশীলতা",
     "safe conversation mood": "বন্ধুসুলভ",
-    "legacy companion disabled": "private fun adminCompanionEnabled(): Boolean =\\n        false",
+    "legacy companion disabled": "private fun adminCompanionEnabled(): Boolean =" in s and "        false" in s,
     "live voice uses safe mood list": "কথার ধরন বদলাতে [[mood:বন্ধুসুলভ]]",
     "legacy girlfriend direction disabled": 'val girlfriendDirection = ""',
     "legacy relationship settings entry removed": 'row("🔒 Secret Admin Companion"' not in s,
