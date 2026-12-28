@@ -22,6 +22,7 @@ on:
       - "scripts/verify_alo_build31.py"
       - "scripts/apply_alo_build32_patch.py"
       - "scripts/verify_alo_build32.py"
+      - "scripts/inspect_alo_build33_source.py"
       - "scripts/verify_alo_build30.py"
       - ".github/workflows/alo-build24-live-agent-intelligence.yml"
       - "scripts/apply_alo_safety_patch.py"
@@ -205,6 +206,9 @@ jobs:
 
       - name: Verify Build 32 voice-reactive animation and regression invariants
         run: python3 scripts/verify_alo_build32.py
+
+      - name: Inspect Build 33 source integration points
+        run: python3 scripts/inspect_alo_build33_source.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
