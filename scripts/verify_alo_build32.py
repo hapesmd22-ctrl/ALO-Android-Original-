@@ -22,7 +22,7 @@ checks = {
         "activeBubble?.setVoiceLevel(currentVoiceLevel)"]),
     "Camera perspective and depth lighting are enabled": all(x in m for x in [
         "android.graphics.Camera()","camera.rotateX","camera.rotateY","camera.getMatrix(perspective)",
-        "audioEnergy * .18f","audioEnergy * .08f"]),
+        "audioEnergy * .045f","postInvalidateDelayed(33L)"]),
     "Listening, speaking and idle states remain": all(x in m for x in [
         'mode == "user" || mode == "listening"','mode == "speaking"',"val idle = !listening && !speaking"]),
     "Gallery previews and saved selection remain": all(x in m for x in [
