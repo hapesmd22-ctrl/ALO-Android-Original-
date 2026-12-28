@@ -85,3 +85,5 @@ for label, lo, hi, path in [
         lines = q.read_text(encoding="utf-8").splitlines()
         for n in range(max(0, lo-1), min(len(lines), hi)):
             print(f"{n+1}: {lines[n]}")
+
+# Build 33 patch correction: trigger a fresh source-and-APK verification run.
