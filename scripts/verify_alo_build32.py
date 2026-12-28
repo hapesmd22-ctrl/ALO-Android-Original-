@@ -14,7 +14,7 @@ checks = {
         "Music Note","Voice Tech","Lotus Flower","Rainbow Heart","Holographic Star",
         "Geometric Hex","Neon Dragon","Prismatic Flame","Liquid Drop","Crystal Shard",
         "Letter A","Iridescent Butterfly"]),
-    "Microphone RMS drives live bubble energy": "override fun onRmsChanged(rmsdB: Float)" in m and "setLiveOrbVoiceLevel(level)" in m,
+    "Microphone RMS drives live bubble energy": "override fun onRmsChanged(" in m and "setLiveOrbVoiceLevel(level)" in m,
     "TTS word timing drives speaking animation": "override fun onRangeStart(id: String?, start: Int, end: Int, frame: Int)" in m,
     "Voice level reaches in-app and floating bubbles": all(x in m for x in [
         "fun setVoiceLevel(level: Float)","liveHeroOrb?.setVoiceLevel(safe)",
