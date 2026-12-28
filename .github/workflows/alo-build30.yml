@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - alo-build-32-voice-reactive-depth-animation
+      - alo-build-33-weather-location-na-3d-bubbles
     paths:
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
