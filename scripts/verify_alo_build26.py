@@ -10,6 +10,7 @@ checks = {
     "System Health checks provider configuration honestly": 'AI Provider Setup' in main and 'key থাকা মানেই API সংযোগ সফল নয়' in main,
     "System Health checks microphone and accessibility": 'RECORD_AUDIO' in main and 'ENABLED_ACCESSIBILITY_SERVICES' in main,
     "System Health reports real task and memory data": 'AloAgentTasks.current()' in main and 'Runtime.getRuntime()' in main,
+    "Live Conversation has pause/resume and reconnect controls": 'livePaused' in main and 'Voice Pause / Resume' in main and 'Voice Reconnect' in main,
     "Task Center uses persistent real task ledger": 'AloAgentTasks.history()' in main and 'AloAgentTasks.finish(task.id, "cancelled"' in main,
     "Task Center does not claim automatic retry": 'নতুন করে চালাতে হলে Live Voice-এ নির্দেশ দাও' in main,
     "Privacy Center supports review and edit": 'MEMORY & PRIVACY CENTER' in main and 'স্মৃতি সম্পাদনা' in main,
