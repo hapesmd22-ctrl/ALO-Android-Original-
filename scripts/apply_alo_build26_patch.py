@@ -147,7 +147,7 @@ insert = r'''
                 .setPositiveButton("সব মুছুন") { _, _ -> writeMem(emptyList()); show("privacy") }
                 .show()
         }
-        body += btn("📱 Android App Permission Settings", CARD) { openAppDetails() }
+        body += btn("📱 Android App Settings", CARD) { try { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + packageName))) } catch (_: Exception) { toast("App Settings খোলা যায়নি") } }
         body += btn("🛡 Permission Center", CARD) { show("permissions") }
         body += btn("← Settings", CARD) { show("settings") }
         return page(*body.toTypedArray())
