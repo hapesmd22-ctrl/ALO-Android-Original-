@@ -25,7 +25,7 @@ once('''        return adminCompanionPrompt() + " মালিক/নির্�
 # Settings: additive, persistent 12-style appearance gallery.
 once('''            tv("ভয়েস ও ব্যক্তিত্ব", 17f, AC, true),''',
      '''            row("🎨 Live Voice Bubble Appearance", bubbleAppearanceNames[p.getInt("alo_bubble_style", 0).coerceIn(0, bubbleAppearanceNames.lastIndex)] + " · ১২টি animated design · Preview ও Save") { chooseBubbleAppearance() },
-            row("ভয়েস ও ব্যক্তিত্ব", 17f, AC, true),''', "bubble gallery settings entry")
+            tv("ভয়েস ও ব্যক্তিত্ব", 17f, AC, true),''', "bubble gallery settings entry")
 
 once('''    private fun settingsView(): View {''',
      '''    private val bubbleAppearanceNames = arrayOf(
