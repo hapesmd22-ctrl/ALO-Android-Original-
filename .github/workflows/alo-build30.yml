@@ -17,6 +17,8 @@ on:
       - "scripts/verify_alo_build29.py"
       - "scripts/apply_alo_build30_patch.py"
       - "scripts/verify_alo_build30.py"
+      - "scripts/apply_alo_build31_patch.py"
+      - "scripts/verify_alo_build31.py"
       - "scripts/verify_alo_build30.py"
       - ".github/workflows/alo-build24-live-agent-intelligence.yml"
       - "scripts/apply_alo_safety_patch.py"
@@ -100,7 +102,7 @@ jobs:
           test -d /tmp/alo-source/Alo-android-alo-unified-703
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
 
-      - name: Set version 41 / 30.0
+      - name: Set version 42 / 31.0
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -241,7 +243,7 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 28 APK
+      - name: Upload Build 31 APK
         uses: actions/upload-artifact@v4
         with:
           name: ALO-Build-31-Diverse-Avatar-Visual-Families-Development-APK
