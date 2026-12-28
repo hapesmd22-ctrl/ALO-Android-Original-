@@ -1,6 +1,6 @@
 # ALO Build 17 — Unified Upgrade Plan
 
-Status: Build 17 source patches and regression checks pass; CI compile and signing succeeded in Run #8. Run #10 is rebuilding with the added APK package/version/certificate verification gate. Physical-device validation remains pending.
+Status: Build 17 CI Run #14 completed successfully: source checks, Gradle compile, persistent signing, APK package/version/certificate verification, and artifact upload all passed. Physical-device validation remains pending.
 
 ## Baseline and versioning
 - Repository: hapesmd22-ctrl/ALO-Android-Original-
@@ -53,3 +53,12 @@ The repository ZIP is the source of truth. Keep it byte-identical and implement 
 - Build 17 Run #8 (`52204233452`) passed source verification, all static regression gates, Android APK compilation, persistent-key signing and artifact upload. The APK artifact was downloaded and inspected: 4,884,995-byte APK; SHA-256 `cc40630e61802318e0d2d4bd33e9b35265fce9f4bf8988efecaa12e5a98495ec`; signing certificate SHA-256 `0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac`; certificate subject `CN=ALO Development, OU=Android, O=ALO, L=Patharghata, ST=Barguna, C=BD`. The workflow's `apksigner verify --verbose` succeeded.
 - Added a further CI gate to verify package `com.alo.app`, versionCode 28, versionName `17.4-Premium-Voice-Permissions`, and the pinned signing certificate SHA-256 before upload. Run #10 (`52204615729`) is currently rebuilding with this gate.
 - Physical-device checks remain required: wake-word, Live Voice lifecycle, permission denial/regrant, accessibility stop/cancel, screen-share start/stop, and sensitive-action confirmation. These cannot be truthfully marked complete without testing on a real Android device.
+
+
+## Final CI validation — 2026-12-28
+- Run #14: https://github.com/hapesmd22-ctrl/ALO-Android-Original-/actions/runs/52205532001 — conclusion: success.
+- Verified APK metadata: package `com.alo.app`, versionCode `28`, versionName `17.4-Premium-Voice-Permissions`.
+- Verified signer certificate SHA-256: `0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac`; certificate subject identifies ALO Development.
+- APK SHA-256: `03bf5d3f12db9e3a26e9a57ebe02354b504e99d586be9211ff943c94f9174994`; size 4,884,995 bytes.
+- Artifact ID: `18013199653`; artifact expires 2027-01-27.
+- Remaining acceptance work is device-only: install over the user's tested Build 16 to confirm update continuity, then test wake-word, Live Voice start/stop and permission denial/regrant, accessibility stop/cancel, screen-share consent/start/stop, and confirmation gates for sensitive actions. Do not claim these are passed until the user tests on a physical Android device.
