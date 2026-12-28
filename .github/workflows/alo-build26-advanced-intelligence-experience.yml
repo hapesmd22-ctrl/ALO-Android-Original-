@@ -90,7 +90,7 @@ jobs:
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing unsafe version update')
           s = s.replace('versionCode = 26', 'versionCode = 37', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "25.0-Premium-UI-Live-Chat"', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "26.0-Advanced-Intelligence-Experience"', 1)
           p.write_text(s)
           PY
 
@@ -132,9 +132,7 @@ jobs:
       - name: Apply Build 25 Premium UI and Live/Chat separation
         run: python3 scripts/apply_alo_build25_patch.py
       - name: Verify Build 25 and preserved feature/data invariants
-        run: python3 scripts/verify_alo_build25.py"
-      - "scripts/apply_alo_build26_patch.py"
-      - "scripts/verify_alo_build26.py
+        run: python3 scripts/verify_alo_build25.py
 
       - name: Apply Build 26 Advanced Intelligence, Health, Task and Privacy features
         run: python3 scripts/apply_alo_build26_patch.py
@@ -178,7 +176,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='36' versionName='26.0-Advanced-Intelligence-Experience'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='37' versionName='26.0-Advanced-Intelligence-Experience'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
