@@ -55,7 +55,7 @@ jobs:
       - name: Verify source archive
         run: |
           test -s Alo-android-alo-unified-703.zip
-          echo 'a8d0f60cb9c16140b21a749111f8f82e3812977d  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
 
       - name: Extract Android project
