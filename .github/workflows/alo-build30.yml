@@ -98,7 +98,7 @@ jobs:
           test -d /tmp/alo-source/Alo-android-alo-unified-703
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
 
-      - name: Set version 40 / 29.0
+      - name: Set version 41 / 30.0
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -175,10 +175,16 @@ jobs:
       - name: Verify Build 28 features and Build 27 regression invariants
         run: python3 scripts/verify_alo_build28.py
 
-      - name: Apply Build 30 25 distinct premium bubble designs
+      - name: Apply Build 29 preserved gallery motifs
+        run: python3 scripts/apply_alo_build29_patch.py
+
+      - name: Verify Build 29 preserved gallery
+        run: python3 scripts/verify_alo_build29.py
+
+      - name: Apply Build 30 fragmented voice-reactive renderer and premium gallery
         run: python3 scripts/apply_alo_build30_patch.py
 
-      - name: Verify Build 30 design gallery and regression invariants
+      - name: Verify Build 30 fragmented renderer and regression invariants
         run: python3 scripts/verify_alo_build30.py
 
       - name: Remove bundled GitHub metadata
