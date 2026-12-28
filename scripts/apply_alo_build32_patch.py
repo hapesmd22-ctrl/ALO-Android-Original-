@@ -54,16 +54,19 @@ once('''            override fun onBeginningOfSpeech() { setLiveOrbMode("user") 
      "microphone speech-start state")
 
 import re
+speech_anchor = s.index('override fun onBeginningOfSpeech() { setLiveOrbMode("user"); setLiveOrbVoiceLevel(0.18f) }')
 pattern = r'(override fun onRmsChanged\((\w+): Float\)\s*\{)([^{}]*)(\})'
-matches = list(re.finditer(pattern, s))
-if len(matches) != 1:
-    raise SystemExit(f"Build 32 microphone RMS callback: expected one existing callback, found {len(matches)}")
-m = matches[0]
+m = re.search(pattern, s[speech_anchor:])
+if not m:
+    raise SystemExit("Build 32 microphone RMS callback: existing callback not found after speech start")
 param = m.group(2)
 body = m.group(3)
 if "setLiveOrbVoiceLevel" not in body:
     replacement = m.group(1) + body + f"\n                val level = (({param} + 2f) / 14f).coerceIn(0f, 1f)\n                setLiveOrbVoiceLevel(level)\n            " + m.group(4)
-    s = s[:m.start()] + replacement + s[m.end():]
+    absolute_start = speech_anchor + m.start()
+    absolute_end = speech_anchor + m.end()
+    s = s[:absolute_start] + replacement + s[absolute_end:]
+
 
 # TTS range callbacks track spoken word timing; no microphone recording or playback capture.
 once('''            override fun onStart(id: String?) { setLiveOrbMode("speaking") }''',
