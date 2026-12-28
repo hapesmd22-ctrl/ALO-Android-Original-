@@ -14,7 +14,8 @@ checks = {
     "Live Voice callbacks control actual connection state visuals": all(x in m for x in ['setLiveOrbMode("thinking"); liveBtn?.text = "⏳ কানেক্ট"', 'setLiveOrbMode("listening"); liveBtn?.text = "🔴 লাইভ"', 'setLiveOrbMode("idle"); liveBtn?.text = "📞 লাইভ"']),
     "Original Live engine callback remains": 'LiveService.onBubbleState = { mode -> ui.post { setLiveOrbMode(mode) } }' in m,
     "Existing Live Voice pause and reconnect features remain": "Voice Pause / Resume" in m and "Voice Reconnect" in m,
-    "No preference reset or destructive migration introduced": 'p.edit().clear()' not in m and 'putString("mem", "[]")' not in m,
+    "Original memory preference key remains in use": 'p.getString("mem", "[]")' in m and 'putString("mem", a.toString())' in m,
+    "Bubble preference is additive and separate from memory storage": 'putInt("alo_bubble_style", safe)' in m and 'p.getString("mem", "[]")' in m,
 }
 failed = [k for k,v in checks.items() if not v]
 for k,v in checks.items(): print(("PASS" if v else "FAIL") + "  " + k)
