@@ -156,6 +156,9 @@ jobs:
       - name: Verify Build 27 and all preserved feature/data invariants
         run: python3 scripts/verify_alo_build27.py
 
+      - name: Inspect Build 27 orb implementation for safe Build 28 extension
+        run: python3 scripts/inspect_alo_build28_class.py
+
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
 
