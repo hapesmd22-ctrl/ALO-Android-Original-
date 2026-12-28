@@ -62,6 +62,14 @@ jobs:
           echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
 
+      - name: Preserve source archive for Build 20 inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build-20-Source-Archive-Inspection
+          path: Alo-android-alo-unified-703.zip
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Extract Android project
         run: |
           mkdir -p /tmp/alo-source
