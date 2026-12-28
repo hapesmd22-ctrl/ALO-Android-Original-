@@ -1,6 +1,6 @@
 # ALO Build 17 — Unified Upgrade Plan
 
-Status: implementation branch prepared; source audit completed; feature implementation and Build 17 validation pending.
+Status: implementation branch prepared; source audit completed; initial voice-permission and recognition-recovery patch authored and exact-match tested locally against the preserved source archive. CI build and device validation are pending.
 
 ## Baseline and versioning
 - Repository: hapesmd22-ctrl/ALO-Android-Original-
@@ -43,3 +43,11 @@ The active source already contains SpeechRecognizer-based voice input, WakeWordS
 
 ## Source preservation
 The repository ZIP is the source of truth. Keep it byte-identical and implement changes through reviewed, exact-match, fail-closed patch scripts in `scripts/`. Any patch must stop if its expected source context is not found exactly once. Treat `app/src/main/java/com/alo/app/AloV6.kt` as the active Gradle source; do not overwrite it with legacy duplicate files.
+
+## Work started on 2026-12-28
+- Added `scripts/apply_alo_build17_patch.py`: removes the first-launch blanket request for microphone, camera, SMS, calls, contacts and notifications; requests microphone permission only when Live Voice is explicitly started; rechecks microphone permission before speech recognition; and uses bounded exponential retry backoff for recoverable speech recognition errors.
+- Added `scripts/verify_alo_build17.py` with static regression gates for permission timing, Bengali recognition, retry bounds, existing stop controls, task-history bounds, and package identity.
+- Updated the persistent-signed workflow on this feature branch to set versionCode 28 / versionName `17.4-Premium-Voice-Permissions`, verify the original archive SHA-256, apply the Build 17 patch, run static checks, compile and sign with the existing persistent Development Key.
+- The exact-match patch was applied successfully to a fresh extraction of the preserved source archive in the working environment.
+- GitHub Actions did not expose a manual workflow trigger for this workflow because the updated workflow definition currently exists only on the feature branch and the default branch remains intentionally untouched. No Build 17 CI run or APK has yet been produced.
+- Next gate: enable a workflow trigger without changing `main`, or run CI through an approved branch workflow mechanism; then inspect logs, APK signature, package/version and artifact before device testing.
