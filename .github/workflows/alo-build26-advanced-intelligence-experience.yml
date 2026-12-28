@@ -29,6 +29,12 @@ on:
       - "scripts/verify_alo_build25.py"
       - "scripts/apply_alo_build26_patch.py"
       - "scripts/verify_alo_build26.py"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/alo-build26-advanced-intelligence-experience.yml"
+      - "scripts/apply_alo_build26_patch.py"
+      - "scripts/verify_alo_build26.py"
 
 permissions:
   contents: read
