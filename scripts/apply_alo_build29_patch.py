@@ -2,6 +2,12 @@
 from pathlib import Path
 p = Path("app/src/main/java/com/alo/app/AloV6.kt")
 s = p.read_text(encoding="utf-8")
+if "import android.graphics.Path" not in s:
+    marker = "import android.graphics.Paint"
+    if marker not in s:
+        raise SystemExit("Build 29 import anchor missing: android.graphics.Paint")
+    s = s.replace(marker, marker + "\\nimport android.graphics.Path", 1)
+
 
 def once(old, new, label):
     global s
