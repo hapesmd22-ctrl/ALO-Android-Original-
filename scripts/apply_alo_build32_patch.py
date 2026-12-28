@@ -13,7 +13,7 @@ def once(old, new, label):
 # Continuous voice energy is a presentation signal only; it does not store audio.
 once('''    private var appearanceStyle = 0
     fun setAppearanceStyle(style: Int) {
-        appearanceStyle = style.coerceIn(0, styleHues.lastIndex)
+        appearanceStyle = style.coerceIn(0, 11)
         invalidate()
     }''',
 '''    private var appearanceStyle = 0
