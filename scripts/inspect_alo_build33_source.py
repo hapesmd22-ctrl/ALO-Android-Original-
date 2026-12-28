@@ -87,3 +87,5 @@ for label, lo, hi, path in [
             print(f"{n+1}: {lines[n]}")
 
 # Build 33 patch correction: trigger a fresh source-and-APK verification run.
+
+# Trigger corrected Build 33 gallery integration run.
