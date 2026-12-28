@@ -168,3 +168,5 @@ once('''    override fun onDraw(canvas: Canvas) {''',
     override fun onDraw(canvas: Canvas) {''', "premium motif renderer")
 p.write_text(s, encoding="utf-8")
 print("Build 29 patch: 25 reference-inspired, distinct premium motifs added.")
+
+# Build 29 patch activation.
