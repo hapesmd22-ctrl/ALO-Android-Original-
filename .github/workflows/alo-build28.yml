@@ -25,11 +25,15 @@ jobs:
         run: |
           set -euo pipefail
           test -s Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-build28-tools
+          cp scripts/inspect_alo_build28_source.py /tmp/alo-build28-tools/inspect_alo_build28_source.py
           echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
           mkdir -p /tmp/alo-source
           unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+          mkdir -p scripts
+          cp /tmp/alo-build28-tools/inspect_alo_build28_source.py scripts/inspect_alo_build28_source.py
       - name: Apply verified Build 17–27 baseline
         run: |
           set -euo pipefail
