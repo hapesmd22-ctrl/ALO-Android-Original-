@@ -34,7 +34,7 @@ require(store, 'if (!secure.edit().putString(PREFIX + name, encrypt(value)).comm
 require(store, 'legacy.edit().putString("token_status_" + name, "cleanup_failed").commit()', "cleanup failure is persisted")
 
 require(entry, 'if (access.isBlank())', "empty access token rejected")
-require(entry, 'if (userId.isBlank() || email.isBlank())', "incomplete authenticated identity rejected")
+require(entry, 'if (userId.isBlank() || sessionEmail.isBlank())', "incomplete authenticated identity rejected")
 require(entry, 'if (!prefs.edit()', "session metadata commit is checked")
 require(entry, 'AloAuthTokenStore.clear(this, prefs)', "partial token writes are cleared")
 require(entry, 'throw Exception("সেশন নিরাপদে সংরক্ষণ করা যায়নি। আবার লগইন করো।", e)', "safe session-write failure surfaced")
