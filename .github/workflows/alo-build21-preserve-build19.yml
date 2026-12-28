@@ -8,6 +8,7 @@ on:
     paths:
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-persistent-apk.yml"
+      - ".github/workflows/alo-build21-preserve-build19.yml"
       - "scripts/apply_alo_safety_patch.py"
       - "scripts/apply_alo_token_security_patch.py"
       - "scripts/verify_alo_security_patch.py"
