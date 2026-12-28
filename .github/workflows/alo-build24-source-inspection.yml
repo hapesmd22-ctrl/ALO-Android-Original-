@@ -1,0 +1,48 @@
+name: ALO Build 24 Active Agent Source Inspection
+
+on:
+  push:
+    branches:
+      - alo-build-24-live-agent-intelligence
+    paths:
+      - ".github/workflows/alo-build24-source-inspection.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract preserved source
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+          python3 scripts/apply_alo_safety_patch.py
+          python3 scripts/apply_alo_token_security_patch.py
+          python3 scripts/apply_alo_build17_patch.py
+          python3 scripts/apply_alo_build18_patch.py
+          python3 scripts/apply_alo_build19_patch.py
+          python3 scripts/apply_alo_build21_patch.py
+          python3 scripts/apply_alo_build22_patch.py
+          python3 scripts/apply_alo_build23_patch.py
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['app/src/main/java/com/alo/app/AloV6.kt','app/src/main/java/com/alo/app/AloAgentTasks.kt','app/src/main/java/com/alo/app/AloTaskPlan.kt']:
+              p=Path(name)
+              print(f'\\n===== {name} =====')
+              lines=p.read_text(encoding='utf-8').splitlines()
+              needles=['startAgent(', 'fun current()', 'AloTaskPlan', 'AloAgentTasks', 'TaskPlan']
+              hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
+              shown=set()
+              for i in hits:
+                  lo=max(0,i-18); hi=min(len(lines),i+100)
+                  if any(j in shown for j in range(lo,hi)): continue
+                  shown.update(range(lo,hi))
+                  print(f'--- lines {lo+1}-{hi} ---')
+                  for j in range(lo,hi): print(f'{j+1}: {lines[j]}')
+          PY
