@@ -6,6 +6,7 @@ on:
     branches:
       - alo-build-27-memory-intelligence-3d-live
     paths:
+      - ".github/workflows/alo-build27-memory-intelligence-3d-live.yml"
       - "Alo-android-alo-unified-703.zip"
       - ".github/workflows/alo-build24-live-agent-intelligence.yml"
       - "scripts/apply_alo_safety_patch.py"
