@@ -47,3 +47,17 @@ Status: implementation branch created from the fully tested Build 17 baseline. B
 
 ## Supabase audit
 The project is currently ACTIVE_HEALTHY. Security lint currently reports one warning: Leaked Password Protection is disabled. This is a Dashboard Auth setting, not a SQL or APK patch; no change is made in this branch.
+
+
+## Final CI validation — 2026-12-28
+- Final successful Build 18 run #17: https://github.com/hapesmd22-ctrl/ALO-Android-Original-/actions/runs/52208234121
+- Final branch commit: 859ea9a2cacd50f9fc99c967dcc84503e0a89d19.
+- Run #15 exposed a duplicate local variable in the new session persistence patch. The patch was corrected and the final run passed; no artifact was published from the failed run.
+- All source archive, safety, token-security, Build 17, Build 18, Gradle compile, signing, package/version/certificate and artifact-upload steps passed in the final run.
+- APK package: com.alo.app; versionCode 29; versionName 18.0-Secure-Session-Reliability.
+- Signing certificate SHA-256: 0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac (same pinned persistent Development Key used for Build 17).
+- APK size: 4,884,995 bytes.
+- APK SHA-256: f4ab0c00023b8cbe2ffd2dbba0c98a093123b2e501b6695dfefe1b314c9fe733.
+- Artifact ID: 18015386486; name: ALO-Build-18-Secure-Session-Development-APK; expires 2027-01-27T02:18:01Z.
+- Artifact ZIP SHA-256: 70cc37f099ec7b59f091e2f8ce76f4422f3f3ce55f0b17d4da67e8a1254919f2.
+- Physical-device validation of Build 18 remains pending. Build 17 was user-tested; that does not validate the new Build 18 session migration and persistence changes.
