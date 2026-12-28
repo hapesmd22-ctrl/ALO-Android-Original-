@@ -30,8 +30,10 @@ method='''    private fun drawPremiumLetter(canvas: Canvas, cx: Float, cy: Float
     }
 
 '''
-if s.count(anchor)!=1: raise SystemExit("onDraw anchor mismatch")
-s=s.replace(anchor,method+anchor,1)
+start=s.index("class AloWaterBubbleView")
+pos=s.find(anchor,start)
+if pos < 0: raise SystemExit("AloWaterBubbleView onDraw anchor missing")
+s=s[:pos]+method+s[pos:]
 one('''        when (family) {''','''        if (appearanceStyle == 37 || appearanceStyle == 38) {
             drawPremiumLetter(canvas,cx,cy,base,t,if(appearanceStyle==37) "N" else "A",audioEnergy)
         } else when (family) {''')
