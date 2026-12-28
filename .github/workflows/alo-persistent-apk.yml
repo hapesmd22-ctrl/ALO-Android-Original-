@@ -143,7 +143,9 @@ jobs:
           BADGING="$("$AAPT" dump badging "$APK")"
           grep -F "package: name='com.alo.app' versionCode='28' versionName='17.4-Premium-Voice-Permissions'" <<< "$BADGING"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
-          grep -F "Signer #1 certificate SHA-256 digest: 0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac" <<< "$SIGNATURE"
+          CERT_SHA256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$SIGNATURE" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          test "$CERT_SHA256" = "0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac"
+          echo "Verified signer certificate SHA-256: $CERT_SHA256"
           echo "APK package, version and pinned signing certificate verified."
           sha256sum "$APK"
 
