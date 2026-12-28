@@ -1,0 +1,36 @@
+name: ALO Build 24 Source Inspection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/alo-build24-source-inspection.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract baseline archive
+        run: |
+          set -euo pipefail
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['app/src/main/java/com/alo/app/AloV6.kt','app/src/main/java/com/alo/app/AloAgentTasks.kt']:
+              p=Path(name); print('\\n===== '+name+' =====')
+              lines=p.read_text(encoding='utf-8').splitlines()
+              hits=[i for i,x in enumerate(lines) if any(n in x for n in ['private fun startAgent','fun current()','AloTaskPlan'])]
+              shown=set()
+              for i in hits:
+                  lo=max(0,i-10); hi=min(len(lines),i+90)
+                  if any(j in shown for j in range(lo,hi)): continue
+                  shown.update(range(lo,hi))
+                  print(f'--- lines {lo+1}-{hi} ---')
+                  for j in range(lo,hi): print(f'{j+1}: {lines[j]}')
+          PY
