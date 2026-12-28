@@ -4,11 +4,9 @@ def one(a,b):
  global s
  if s.count(a)!=1: raise SystemExit("anchor mismatch "+a[:50])
  s=s.replace(a,b,1)
-one('''        "Neon Dragon",
-        "Prismatic Flame", "Liquid Drop", "Crystal Shard", "Letter A",
+one('''        "Prismatic Flame", "Liquid Drop", "Crystal Shard", "Letter A",
         "Iridescent Butterfly"
-    )''','''        "Neon Dragon",
-        "Prismatic Flame", "Liquid Drop", "Crystal Shard", "Letter A",
+    )''','''        "Prismatic Flame", "Liquid Drop", "Crystal Shard", "Letter A",
         "Iridescent Butterfly", "Premium 3D N", "Premium 3D A"
     )''')
 one('''currentAppearanceStyle = style.coerceIn(0, 11)''','''currentAppearanceStyle = style.coerceIn(0, 38)''')
