@@ -187,3 +187,5 @@ jobs:
           retention-days: 30
 
 # Build 23 workflow revision: trigger on the corrected configuration.
+
+# Trigger Build 25 CI after workflow registration.
