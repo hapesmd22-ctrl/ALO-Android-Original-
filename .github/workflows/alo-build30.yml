@@ -258,3 +258,5 @@ jobs:
 # Retry after scoping the renderer insertion to AloWaterBubbleView.
 
 # Retry after correcting the Android Path import and Build 30 metadata.
+
+# Re-run Build 30 after aligning the faceted renderer verification with its source token.
