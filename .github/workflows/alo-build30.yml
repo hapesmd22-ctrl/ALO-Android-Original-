@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-30-fragmented-premium-bubble
+      - alo-build-31-diverse-avatar-styles
     paths:
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
@@ -110,8 +110,8 @@ jobs:
           s = p.read_text()
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing unsafe version update')
-          s = s.replace('versionCode = 26', 'versionCode = 41', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "30.0-Premium-Fragmented-Voice-Bubble"', 1)
+          s = s.replace('versionCode = 26', 'versionCode = 42', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "31.0-Diverse-Avatar-Visual-Families"', 1)
           p.write_text(s)
           PY
 
@@ -189,6 +189,12 @@ jobs:
       - name: Verify Build 30 fragmented renderer and regression invariants
         run: python3 scripts/verify_alo_build30.py
 
+      - name: Apply Build 31 genuinely diverse avatar families
+        run: python3 scripts/apply_alo_build31_patch.py
+
+      - name: Verify Build 31 diverse styles and regression invariants
+        run: python3 scripts/verify_alo_build31.py
+
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
 
@@ -226,7 +232,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='41' versionName='30.0-Premium-Fragmented-Voice-Bubble'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='42' versionName='31.0-Diverse-Avatar-Visual-Families'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -238,7 +244,7 @@ jobs:
       - name: Upload Build 28 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-30-Premium-Fragmented-Voice-Bubble-Development-APK
+          name: ALO-Build-31-Diverse-Avatar-Visual-Families-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
