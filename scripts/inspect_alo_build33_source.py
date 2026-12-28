@@ -89,3 +89,5 @@ for label, lo, hi, path in [
 # Build 33 patch correction: trigger a fresh source-and-APK verification run.
 
 # Trigger corrected Build 33 gallery integration run.
+
+# Trigger final Build 33 palette index verification.
