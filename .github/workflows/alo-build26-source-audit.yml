@@ -1,0 +1,67 @@
+name: ALO Build 26 Source Audit
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/alo-build26-source-audit.yml"
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Build 26 branch
+        uses: actions/checkout@v4
+      - name: Verify and reconstruct the Build 25 source baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+      - name: Apply historical additive patches through Build 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_alo_safety_patch.py
+          python3 scripts/apply_alo_token_security_patch.py
+          python3 scripts/verify_alo_security_patch.py
+          python3 scripts/apply_alo_build17_patch.py
+          python3 scripts/verify_alo_build17.py
+          python3 scripts/apply_alo_build18_patch.py
+          python3 scripts/verify_alo_build18.py
+          python3 scripts/apply_alo_build19_patch.py
+          python3 scripts/verify_alo_build19.py
+          python3 scripts/apply_alo_build21_patch.py
+          python3 scripts/verify_alo_build21.py
+          python3 scripts/apply_alo_build22_patch.py
+          python3 scripts/verify_alo_build22.py
+          python3 scripts/apply_alo_build23_patch.py
+          python3 scripts/verify_alo_build23.py
+          python3 scripts/apply_alo_build24_patch.py
+          python3 scripts/verify_alo_build24.py
+          python3 scripts/apply_alo_build25_patch.py
+          python3 scripts/verify_alo_build25.py
+      - name: Package reconstructed source for Build 26 audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build26-source-audit
+          cp app/src/main/java/com/alo/app/AloV6.kt build26-source-audit/
+          cp app/src/main/java/com/alo/app/AloAgentTasks.kt build26-source-audit/
+          cp app/src/main/java/com/alo/app/AloTaskPlan.kt build26-source-audit/
+          cp app/build.gradle.kts build26-source-audit/
+          find app/src/main/java/com/alo/app -maxdepth 1 -type f -name '*.kt' -printf '%f\n' | sort > build26-source-audit/kotlin-file-index.txt
+          sha256sum build26-source-audit/* > build26-source-audit/SHA256SUMS.txt
+      - name: Upload reconstructed source audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build-26-Source-Audit
+          path: build26-source-audit/*
+          if-no-files-found: error
+          retention-days: 7
