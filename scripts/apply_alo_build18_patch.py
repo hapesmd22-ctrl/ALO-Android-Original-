@@ -55,14 +55,14 @@ patch_once(
 ''',
 '''        if (access.isBlank()) throw Exception("লগইন সেশন অসম্পূর্ণ: Access Token পাওয়া যায়নি।")
         val userId = user?.optString("id").orEmpty()
-        val email = user?.optString("email").orEmpty()
-        if (userId.isBlank() || email.isBlank()) throw Exception("লগইন সেশনে ব্যবহারকারীর পরিচয় পাওয়া যায়নি।")
+        val sessionEmail = user?.optString("email").orEmpty()
+        if (userId.isBlank() || sessionEmail.isBlank()) throw Exception("লগইন সেশনে ব্যবহারকারীর পরিচয় পাওয়া যায়নি।")
         try {
             AloAuthTokenStore.put(this, prefs, "access_token", access)
             AloAuthTokenStore.put(this, prefs, "refresh_token", refresh)
             if (!prefs.edit()
                 .putString("user_id", userId)
-                .putString("email", email)
+                .putString("email", sessionEmail)
                 .commit()) {
                 throw IllegalStateException("Session metadata write failed")
             }
