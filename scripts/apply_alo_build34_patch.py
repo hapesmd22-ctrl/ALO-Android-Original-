@@ -181,10 +181,10 @@ helper=r'''    private fun askWithMultiAgents(userText: String, imageMime: Strin
                 val futures = workers.map { worker -> pool.submit(java.util.concurrent.Callable {
                     AloMultiAgentRegistry.start(worker.id, task)
                     try {
-                        val prompt = sys(false) + "\\n\\nYou are " + worker.name + " in ALO's multi-agent team. Room: " + worker.room + ". Specialist role: " + worker.role + ". Independently analyze the task and return concise findings, assumptions and risks. Never claim actions you did not execute."
+                        val prompt = sys(false) + "\n\nYou are " + worker.name + " in ALO's multi-agent team. Room: " + worker.room + ". Specialist role: " + worker.role + ". Independently analyze the task and return concise findings, assumptions and risks. Never claim actions you did not execute."
                         val result = ask(sysText = prompt, hist = listOf(Msg("user", task, System.currentTimeMillis())))
                         AloMultiAgentRegistry.finish(worker.id, result)
-                        worker.name + ":\\n" + result.take(1600)
+                        worker.name + ":\n" + result.take(1600)
                     } catch (e: Exception) {
                         AloMultiAgentRegistry.fail(worker.id, e.message ?: "subtask failed")
                         null
@@ -192,9 +192,9 @@ helper=r'''    private fun askWithMultiAgents(userText: String, imageMime: Strin
                 }) }
                 val reports = futures.mapNotNull { try { it.get(65, TimeUnit.SECONDS) } catch (_: Exception) { null } }
                 if (reports.isEmpty()) return ask(imageMime = imageMime, imageBase64 = imageBase64)
-                val combined = task + "\\n\\nREAL SPECIALIST REPORTS (provider-backed calls that completed):\\n" + reports.joinToString("\\n\\n") +
-                    "\\n\\nSynthesize these reports. State uncertainty or disagreement. Do not claim an agent ran unless its report is included."
-                return ask(sysText = sys(false) + "\\n\\nYou are the ALO Coordinator. Synthesize the real specialist reports and answer clearly.",
+                val combined = task + "\n\nREAL SPECIALIST REPORTS (provider-backed calls that completed):\n" + reports.joinToString("\n\n") +
+                    "\n\nSynthesize these reports. State uncertainty or disagreement. Do not claim an agent ran unless its report is included."
+                return ask(sysText = sys(false) + "\n\nYou are the ALO Coordinator. Synthesize the real specialist reports and answer clearly.",
                     hist = listOf(Msg("user", combined, System.currentTimeMillis())), imageMime = imageMime, imageBase64 = imageBase64)
             } finally { pool.shutdownNow() }
         } finally { AloMultiAgentRegistry.finish("coordinator", "সমন্বয় সম্পন্ন") }
@@ -207,7 +207,7 @@ if s.count(a)!=1: raise SystemExit("Build34: send ask anchor mismatch "+str(s.co
 s=s.replace(a,'val out = try { askWithMultiAgents(t, imageMime, imageBase64) } catch (e: Exception) { "__ERR__" + (e.message ?: "") }',1)
 
 # Live office metrics, live room cards, and per-agent scene state refresh.
-pattern=r'    private fun liveOfficeView\\(\\): View \\{.*?(?=\\n    private fun |\\Z)'
+pattern=r'    private fun liveOfficeView\(\): View \{.*?(?=\n    private fun |\Z)'
 m=re.search(pattern,s,re.S)
 if not m: raise SystemExit("Build34: liveOfficeView not found")
 office=r'''    private fun liveOfficeView(): View {
