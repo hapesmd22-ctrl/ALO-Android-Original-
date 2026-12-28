@@ -1,0 +1,189 @@
+name: ALO Build 25 Premium UI and Live Chat
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - alo-build-25-premium-ui-live-chat
+    paths:
+      - "Alo-android-alo-unified-703.zip"
+      - ".github/workflows/alo-build24-live-agent-intelligence.yml"
+      - "scripts/apply_alo_safety_patch.py"
+      - "scripts/apply_alo_token_security_patch.py"
+      - "scripts/verify_alo_security_patch.py"
+      - "scripts/apply_alo_build17_patch.py"
+      - "scripts/verify_alo_build17.py"
+      - "scripts/apply_alo_build18_patch.py"
+      - "scripts/verify_alo_build18.py"
+      - "scripts/apply_alo_build19_patch.py"
+      - "scripts/verify_alo_build19.py"
+      - "scripts/apply_alo_build21_patch.py"
+      - "scripts/verify_alo_build21.py"
+      - "scripts/apply_alo_build22_patch.py"
+      - "scripts/verify_alo_build22.py"
+      - "scripts/apply_alo_build23_patch.py"
+      - "scripts/verify_alo_build23.py"
+      - "scripts/apply_alo_build24_patch.py"
+      - "scripts/verify_alo_build24.py"
+      - "scripts/apply_alo_build25_patch.py"
+      - "scripts/verify_alo_build25.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check persistent signing secrets
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required repository Actions signing secret"
+              exit 1
+            fi
+          done
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Verify and extract original source archive
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+
+      - name: Set version 36 / 25.0
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/build.gradle.kts')
+          if not p.is_file():
+              raise SystemExit('Expected app/build.gradle.kts not found')
+          s = p.read_text()
+          if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
+              raise SystemExit('Unexpected source version; refusing unsafe version update')
+          s = s.replace('versionCode = 26', 'versionCode = 36', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "25.0-Premium-UI-Live-Chat"', 1)
+          p.write_text(s)
+          PY
+
+      - name: Apply ALO safety and identity patch
+        run: python3 scripts/apply_alo_safety_patch.py
+      - name: Apply encrypted session-token patch
+        run: python3 scripts/apply_alo_token_security_patch.py
+      - name: Verify security invariants
+        run: python3 scripts/verify_alo_security_patch.py
+      - name: Apply Build 17 patch
+        run: python3 scripts/apply_alo_build17_patch.py
+      - name: Verify Build 17
+        run: python3 scripts/verify_alo_build17.py
+      - name: Apply Build 18 patch
+        run: python3 scripts/apply_alo_build18_patch.py
+      - name: Verify Build 18
+        run: python3 scripts/verify_alo_build18.py
+      - name: Apply Build 19 task lifecycle patch
+        run: python3 scripts/apply_alo_build19_patch.py
+      - name: Verify Build 19
+        run: python3 scripts/verify_alo_build19.py
+      - name: Apply Build 21 Accessibility patch
+        run: python3 scripts/apply_alo_build21_patch.py
+      - name: Verify Build 21
+        run: python3 scripts/verify_alo_build21.py
+      - name: Apply Build 22 additive cancellation patch
+        run: python3 scripts/apply_alo_build22_patch.py
+      - name: Verify Build 22 and preserved feature entry points
+        run: python3 scripts/verify_alo_build22.py
+      - name: Apply Build 23 bounded task planner
+        run: python3 scripts/apply_alo_build23_patch.py
+      - name: Verify Build 23 and preserved feature entry points
+        run: python3 scripts/verify_alo_build23.py
+      - name: Integrate Build 23 task planner into the active agent
+        run: python3 scripts/apply_alo_build24_patch.py
+      - name: Verify Build 24 agent-plan and regression invariants
+        run: python3 scripts/verify_alo_build24.py
+
+      - name: Apply Build 25 Premium UI and Live/Chat separation
+        run: python3 scripts/apply_alo_build25_patch.py
+      - name: Verify Build 25 and preserved feature/data invariants
+        run: python3 scripts/verify_alo_build25.py
+
+      - name: Remove bundled GitHub metadata
+        run: rm -rf .github
+
+      - name: Build Android APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Sign APK with persistent development key
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-package
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > /tmp/alo-development-signing.jks
+          test -s /tmp/alo-development-signing.jks
+          APK_IN="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK_IN"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" sign --ks /tmp/alo-development-signing.jks --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$STORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" --out release-package/ALO-development-signed.apk "$APK_IN"
+          "$APKSIGNER" verify --verbose release-package/ALO-development-signed.apk
+          sha256sum release-package/ALO-development-signed.apk > release-package/SHA256SUMS.txt
+          rm -f /tmp/alo-development-signing.jks
+
+      - name: Verify APK package, version and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="release-package/ALO-development-signed.apk"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='36' versionName='25.0-Premium-UI-Live-Chat'"
+          SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
+          CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
+          test -n "$CERT_LINE"
+          CERT_SHA256="$(printf '%s' "${CERT_LINE##*: }" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$CERT_SHA256" = "0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac"
+          echo "Verified persistent signing certificate: $CERT_SHA256"
+          sha256sum "$APK"
+
+      - name: Upload Build 25 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build-25-Premium-UI-Live-Chat-Development-APK
+          path: release-package/*
+          if-no-files-found: error
+          retention-days: 30
+
+# Build 23 workflow revision: trigger on the corrected configuration.
