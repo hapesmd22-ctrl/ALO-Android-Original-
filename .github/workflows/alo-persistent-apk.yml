@@ -1,4 +1,4 @@
-name: ALO Build 18 Secure Session Upgrade
+name: ALO Build 19 Task Intelligence and Voice Reliability
 
 on:
   workflow_dispatch:
@@ -15,6 +15,8 @@ on:
       - "scripts/verify_alo_build17.py"
       - "scripts/apply_alo_build18_patch.py"
       - "scripts/verify_alo_build18.py"
+      - "scripts/apply_alo_build19_patch.py"
+      - "scripts/verify_alo_build19.py"
 
 permissions:
   contents: read
@@ -79,10 +81,10 @@ jobs:
           s = p.read_text()
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing an unsafe automatic version change')
-          s = s.replace('versionCode = 26', 'versionCode = 29', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "18.0-Secure-Session-Reliability"', 1)
+          s = s.replace('versionCode = 26', 'versionCode = 30', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "19.0-Task-Intelligence-Voice-Reliability"', 1)
           p.write_text(s)
-          print('Development version set to 29 / 18.0-Secure-Session-Reliability')
+          print('Development version set to 30 / 19.0-Task-Intelligence-Voice-Reliability')
           PY
 
       - name: Apply reviewed ALO safety and identity patch
@@ -105,6 +107,12 @@ jobs:
 
       - name: Verify Build 18 secure-session regression gates
         run: python3 scripts/verify_alo_build18.py
+
+      - name: Apply Build 19 task lifecycle hardening
+        run: python3 scripts/apply_alo_build19_patch.py
+
+      - name: Verify Build 19 task lifecycle regression gates
+        run: python3 scripts/verify_alo_build19.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
@@ -149,7 +157,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='29' versionName='18.0-Secure-Session-Reliability'"
+          printf '%s\\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='30' versionName='19.0-Task-Intelligence-Voice-Reliability'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -163,7 +171,7 @@ jobs:
       - name: Upload persistent-signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-18-Secure-Session-Development-APK
+          name: ALO-Build-19-Task-Intelligence-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
