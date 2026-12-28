@@ -48,13 +48,22 @@ once('''    private fun setLiveOrbMode(mode: String) {
         AloBubbleOverlayService.setVoiceLevel(safe)
     }''', "shared voice-energy propagation")
 
-# The SpeechRecognizer already supplies RMS callbacks; use only the scalar level.
+# Reuse the existing SpeechRecognizer RMS callback; do not declare a duplicate override.
 once('''            override fun onBeginningOfSpeech() { setLiveOrbMode("user") }''',
-'''            override fun onBeginningOfSpeech() { setLiveOrbMode("user"); setLiveOrbVoiceLevel(0.18f) }
-            override fun onRmsChanged(rmsdB: Float) {
-                val level = ((rmsdB + 2f) / 14f).coerceIn(0f, 1f)
-                setLiveOrbVoiceLevel(level)
-            }''', "microphone RMS callback")
+'''            override fun onBeginningOfSpeech() { setLiveOrbMode("user"); setLiveOrbVoiceLevel(0.18f) }''',
+     "microphone speech-start state")
+
+import re
+pattern = r'(override fun onRmsChanged\((\w+): Float\)\s*\{)([^{}]*)(\})'
+matches = list(re.finditer(pattern, s))
+if len(matches) != 1:
+    raise SystemExit(f"Build 32 microphone RMS callback: expected one existing callback, found {len(matches)}")
+m = matches[0]
+param = m.group(2)
+body = m.group(3)
+if "setLiveOrbVoiceLevel" not in body:
+    replacement = m.group(1) + body + f"\n                val level = (({param} + 2f) / 14f).coerceIn(0f, 1f)\n                setLiveOrbVoiceLevel(level)\n            " + m.group(4)
+    s = s[:m.start()] + replacement + s[m.end():]
 
 # TTS range callbacks track spoken word timing; no microphone recording or playback capture.
 once('''            override fun onStart(id: String?) { setLiveOrbMode("speaking") }''',
