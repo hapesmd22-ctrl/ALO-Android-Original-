@@ -22,10 +22,13 @@ checks = {
     "post-type verification root retry": "val checkRoot=actionRoot(service) ?: return false",
     "explicit Send confirmation retained": 'confirmBlocking("তুমি যে মেসেজটি লিখিয়েছ, সেটি এখন পাঠাব?")',
     "duplicate Send protection retained": "duplicate এড়াতে আর চাপা হবে না",
+    "WhatsApp Send is attempted once": 'val tapped = AloAccess.click("Send", true) || AloAccess.click("পাঠান", true)',
 }
 for label, needle in checks.items():
     if needle not in s:
         raise SystemExit(f"Build 21 verification failed: {label}")
 if "service.dispatchGesture(gesture, null, null)" in s:
     raise SystemExit("Build 21 verification failed: unverified gesture dispatch remains")
+if "for (i in 1..14)" in s:
+    raise SystemExit("Build 21 verification failed: repeated WhatsApp Send loop remains")
 print("ALO Build 21 Accessibility reliability regression checks passed")
