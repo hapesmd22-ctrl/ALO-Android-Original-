@@ -587,3 +587,5 @@ jobs:
 # Build 35 retry: verify only destructive operations introduced by this patch.
 
 # Build58 true 3D tumble and professional Live entry pipeline.
+
+# Build58 execution trigger after workflow registration.
