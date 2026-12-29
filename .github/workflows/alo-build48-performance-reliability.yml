@@ -1,4 +1,4 @@
-name: ALO Build 48 Cohesive Premium UI Experience APK
+name: ALO Build 48 Performance and Reliability APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -7,15 +7,17 @@ on:
     branches:
       - alo-build-48-performance-reliability
     paths:
-      - ".github/workflows/alo-build48-cohesive-premium-ui.yml"
+      - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
       - "scripts/verify_alo_build44.py"
       - "scripts/apply_alo_build45_patch.py"
       - "scripts/verify_alo_build45.py"
       - "scripts/apply_alo_build46_patch.py"
-      - "scripts/apply_alo_build48_patch.py"
+      - "scripts/apply_alo_build47_patch.py"
       - "scripts/verify_alo_build46.py"
+      - "scripts/verify_alo_build47.py"
+      - "scripts/apply_alo_build48_patch.py"
       - "scripts/verify_alo_build48.py"
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
@@ -354,11 +356,11 @@ jobs:
       - name: Verify Build 46 premium sections and preserved features
         run: python3 scripts/verify_alo_build46.py
 
-      - name: Apply Build 48 Cohesive Premium UI Experience
-        run: python3 scripts/apply_alo_build48_patch.py
+      - name: Apply Build 47 Cohesive Premium UI Experience
+        run: python3 scripts/apply_alo_build47_patch.py
 
-      - name: Verify Build 48 cohesive sections and preserved functionality
-        run: python3 scripts/verify_alo_build48.py
+      - name: Verify Build 47 cohesive sections and preserved functionality
+        run: python3 scripts/verify_alo_build47.py
       - name: Apply Build 48 Performance and Reliability
         run: python3 scripts/apply_alo_build48_patch.py
 
@@ -435,7 +437,7 @@ jobs:
       - name: Upload Build 48 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-47-Cohesive-Premium-UI-Development-APK
+          name: ALO-Build-48-Performance-Reliability-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
