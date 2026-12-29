@@ -83,10 +83,13 @@ once('''            sharing = true
             lastScreenPromptAt = 0L
             fg(ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
 ''', "screen-share signature reset")
-once('''            latestScreenFrameBase64 = encoded
-            latestScreenFrameAt = System.currentTimeMillis()
-            send("{\\\\\\"realtimeInput\\\\\\":{\\\\\\"video\\\\\\":{\\\\\\"mimeType\\\\\\":\\\\\\"image/jpeg\\\\\\",\\\\\\"data\\\\\\":\\\\\\"" + encoded + "\\\\\\\\"}}}")
-''', '''            latestScreenFrameBase64 = encoded
+frame_start = s.index("    private fun frame() {")
+frame_end = s.index("\n    private fun stopScreen()", frame_start)
+frame_block = s[frame_start:frame_end]
+old_frame_state = "            latestScreenFrameBase64 = encoded\n            latestScreenFrameAt = System.currentTimeMillis()\n"
+if frame_block.count(old_frame_state) != 1:
+    raise SystemExit("Build50 frame state anchor mismatch")
+new_frame_state = """            latestScreenFrameBase64 = encoded
             val frameAt = System.currentTimeMillis()
             latestScreenFrameAt = frameAt
             val sample = Bitmap.createScaledBitmap(bmp, 24, 40, true)
@@ -106,16 +109,25 @@ once('''            latestScreenFrameBase64 = encoded
             }
             previousScreenSignature = pixels
             val visualChangeDetected = changedPixels >= 6
-            val frameSent = send("{\\\\\\"realtimeInput\\\\\\":{\\\\\\"video\\\\\\":{\\\\\\"mimeType\\\\\\":\\\\\\"image/jpeg\\\\\\",\\\\\\"data\\\\\\":\\\\\\"" + encoded + "\\\\\\\\"}}}")
-            if (frameSent && visualChangeDetected && frameAt - lastScreenPromptAt >= 1800L) {
-                lastScreenPromptAt = frameAt
-                val first = previous == null
-                sendProactivePrompt(if (first)
-                    "স্ক্রিন শেয়ার এখন শুরু হয়েছে এবং প্রথম দৃশ্য এসেছে। দৃশ্যমান স্ক্রিনটি নিজে থেকে পড়ে সংক্ষেপে বলো কী দেখা যাচ্ছে এবং ব্যবহারকারীর জন্য পরবর্তী উপযোগী পদক্ষেপ কী হতে পারে। ব্যবহারকারীকে আগে বলতে বাধ্য কোরো না।"
-                else
-                    "সর্বশেষ স্ক্রিন ফ্রেম আগের ফ্রেমের তুলনায় বদলেছে—এতে ছোট পরিবর্তন, নতুন লেখা, স্ক্রল বা নতুন অংশ দেখা যেতে পারে। নতুন দৃশ্যমান viewport নিজে থেকে পড়ো; আগের অবস্থানের লেখা ধরে নিও না। নতুন/পরিবর্তিত অংশ সংক্ষেপে বাংলায় জানাও, বড় লেখা হলে দৃশ্যমান অংশ থেকে পড়া চালিয়ে যাও এবং প্রাসঙ্গিক পরবর্তী পদক্ষেপ প্রস্তাব করো। একই দৃশ্য পুনরাবৃত্তি কোরো না; নিজে থেকে কোনো সংবেদনশীল কাজ সম্পন্ন কোরো না।")
-            }
-''', "continuous visual change detection and narration")
+"""
+frame_block = frame_block.replace(old_frame_state, new_frame_state, 1)
+lines = frame_block.splitlines()
+send_index = next((i for i, line in enumerate(lines) if line.startswith("            send(")), -1)
+if send_index < 0:
+    raise SystemExit("Build50 frame send call not found")
+lines[send_index] = lines[send_index].replace("            send(", "            val frameSent = send(", 1)
+lines[send_index+1:send_index+1] = [
+    "            if (frameSent && visualChangeDetected && frameAt - lastScreenPromptAt >= 1800L) {",
+    "                lastScreenPromptAt = frameAt",
+    "                val first = previous == null",
+    "                sendProactivePrompt(if (first)",
+    "                    \"স্ক্রিন শেয়ার এখন শুরু হয়েছে এবং প্রথম দৃশ্য এসেছে। দৃশ্যমান স্ক্রিনটি নিজে থেকে পড়ে সংক্ষেপে বলো কী দেখা যাচ্ছে এবং ব্যবহারকারীর জন্য পরবর্তী উপযোগী পদক্ষেপ কী হতে পারে। ব্যবহারকারীকে আগে বলতে বাধ্য কোরো না.\"",
+    "                else",
+    "                    \"সর্বশেষ স্ক্রিন ফ্রেম আগের ফ্রেমের তুলনায় বদলেছে—এতে ছোট পরিবর্তন, নতুন লেখা, স্ক্রল বা নতুন অংশ দেখা যেতে পারে। নতুন দৃশ্যমান viewport নিজে থেকে পড়ো; আগের অবস্থানের লেখা ধরে নিও না। নতুন/পরিবর্তিত অংশ সংক্ষেপে বাংলায় জানাও, বড় লেখা হলে দৃশ্যমান অংশ থেকে পড়া চালিয়ে যাও এবং প্রাসঙ্গিক পরবর্তী পদক্ষেপ প্রস্তাব করো। একই দৃশ্য পুনরাবৃত্তি কোরো না; নিজে থেকে কোনো সংবেদনশীল কাজ সম্পন্ন কোরো না.\")",
+    "            }"
+]
+s = s[:frame_start] + "\n".join(lines) + s[frame_end:]
+
 once('''        latestScreenFrameBase64 = null
         latestScreenFrameAt = 0L
         val oldDisplay = vd
