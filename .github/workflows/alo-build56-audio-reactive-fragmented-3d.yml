@@ -418,11 +418,11 @@ jobs:
       - name: Verify Build 54 and all preserved features
         run: python3 scripts/verify_alo_build54.py
 
-      - name: Apply Build 56 Premium 3D Orbital Glass and Leda Voice
-        run: python3 scripts/apply_alo_build56_patch.py
+      - name: Apply Build 55 Premium 3D Orbital Glass and Leda Voice
+        run: python3 scripts/apply_alo_build55_patch.py
 
-      - name: Verify Build 56 3D renderer, Leda voice and preserved features
-        run: python3 scripts/verify_alo_build56.py
+      - name: Verify Build 55 3D renderer, Leda voice and preserved features
+        run: python3 scripts/verify_alo_build55.py
 
       - name: Archive exact Build 53 patched source
         uses: actions/upload-artifact@v4
