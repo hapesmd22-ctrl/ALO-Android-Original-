@@ -13,10 +13,10 @@ on:
       - "scripts/verify_alo_build44.py"
       - "scripts/apply_alo_build45_patch.py"
       - "scripts/verify_alo_build45.py"
-      - "scripts/apply_alo_build46_patch.py
-      - "scripts/apply_alo_build47_patch.py""
-      - "scripts/verify_alo_build46.py
-      - "scripts/verify_alo_build47.py""
+      - "scripts/apply_alo_build46_patch.py"
+      - "scripts/apply_alo_build47_patch.py"
+      - "scripts/verify_alo_build46.py"
+      - "scripts/verify_alo_build47.py"
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
       - "scripts/inspect_alo_build28_source.py"
