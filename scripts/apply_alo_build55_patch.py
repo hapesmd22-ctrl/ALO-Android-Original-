@@ -13,7 +13,7 @@ def once(t,a,b,label):
     return t.replace(a,b,1)
 g=once(g,'versionCode = 65','versionCode = 66','versionCode')
 g=once(g,'versionName = "54.0-Premium-Live-Companion"','versionName = "55.0-Premium-3D-Orbital-Live"','versionName')
-s=once(s,'        "Iridescent Butterfly", "Premium 3D N", "Premium 3D A"\\n    )','        "Iridescent Butterfly", "Premium 3D N", "Premium 3D A", "Premium 3D Orbital Glass"\\n    )','bubble gallery item')
+s=once(s,'        "Iridescent Butterfly", "Premium 3D N", "Premium 3D A"\n    )','        "Iridescent Butterfly", "Premium 3D N", "Premium 3D A", "Premium 3D Orbital Glass"\n    )','bubble gallery item')
 s=once(s,'        198f, 302f, 188f, 322f, 46f, 188f, 272f, 212f, 24f, 184f, 256f, 192f, 318f, 196f, 286f)','        198f, 302f, 188f, 322f, 46f, 188f, 272f, 212f, 24f, 184f, 256f, 192f, 318f, 196f, 286f, 286f)','bubble hue')
 s=once(s,'currentAppearanceStyle = style.coerceIn(0, 38)','currentAppearanceStyle = style.coerceIn(0, 39)','overlay style clamp')
 method=r'''    private fun drawPremiumOrbitalGlass(canvas: Canvas, cx: Float, cy: Float, base: Float, t: Double, energy: Float, hue: Float) {
