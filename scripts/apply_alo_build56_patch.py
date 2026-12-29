@@ -91,10 +91,10 @@ renderer=r'''    private fun drawPremiumOrbitalGlass(canvas: Canvas, cx: Float, 
             matrix.preTranslate(0f, 0f)
             matrix.postTranslate(0f, 0f)
             canvas.concat(matrix)
+            val a0 = Math.toRadians(-90.0 - 360.0 / panels * .54)
+            val a1 = Math.toRadians(-90.0 + 360.0 / panels * .54)
             val wedge = Path().apply {
                 moveTo(0f, 0f)
-                val a0 = Math.toRadians(-90.0 - 360.0 / panels * .54)
-                val a1 = Math.toRadians(-90.0 + 360.0 / panels * .54)
                 lineTo(kotlin.math.cos(a0).toFloat() * panelRadius, kotlin.math.sin(a0).toFloat() * panelRadius * .76f)
                 quadTo(panelRadius * .10f, -panelRadius * .95f,
                     kotlin.math.cos(a1).toFloat() * panelRadius, kotlin.math.sin(a1).toFloat() * panelRadius * .76f)
@@ -158,3 +158,5 @@ SRC.write_text(s,encoding='utf-8')
 GRADLE.write_text(g,encoding='utf-8')
 print('Build56 audio-reactive fragmented 3D renderer applied')
 # Build56 pipeline retry after correcting the Build55-to-Build56 version staging.
+
+# Fix a0/a1 Kotlin scope: keep facet angles visible to both shell paths.
