@@ -32,3 +32,5 @@ failed = [name for name, ok in checks.items() if not ok]
 if failed:
     raise SystemExit("Build48 verification failed: " + ", ".join(failed))
 print(f"Build48 verification passed: {len(checks)} checks")
+
+# Build48 regression gate: preserve Build47 behavior while validating performance safeguards.
