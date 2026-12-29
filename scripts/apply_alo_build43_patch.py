@@ -108,7 +108,7 @@ s=s[:start]+'''        fun click(t: String, exact: Boolean): Boolean {
                     val id=n.viewIdResourceName.orEmpty().lowercase(Locale.ROOT)
                     if(n.isVisibleToUser&&n.isEnabled&&!n.isPassword&&(n.isEditable||id.contains("search"))){input=n;true}else false
                 }
-                var submitted=if(Build.VERSION.SDK_INT>=30&&input!=null)try{input!!.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER)}catch(_:Exception){false}else false
+                var submitted=if(Build.VERSION.SDK_INT>=30&&input!=null)try{input!!.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)}catch(_:Exception){false}else false
                 if(!submitted)submitted=click("Search",false)||click("সার্চ",false)||click("অনুসন্ধান",false)
                 if(!submitted)return false
                 val verifyUntil=SystemClock.uptimeMillis()+8000L
