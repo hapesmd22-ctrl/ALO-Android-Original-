@@ -63,7 +63,7 @@ once("line.color = 0x3874B6D2", "line.color = 0x5874B6D2", "partition visibility
 once("line.color = 0x326CC2E5", "line.color = 0x526CC2E5", "floor rail visibility")
 
 # Give Dim a clearly different appearance while retaining visible office geometry.
-once("fill.color = 0x70000000", "fill.color = 0x85000000", "dim mode contrast")
+once("fill.color = 0x70000000", "fill.color = 0x85000000.toInt()", "dim mode contrast")
 
 view_path.write_text(v, encoding="utf-8")
 
