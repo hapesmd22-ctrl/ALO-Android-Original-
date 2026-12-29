@@ -8,6 +8,7 @@ on:
       - alo-build-58-true-3d-voice-particles
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
+      - ".github/workflows/alo-build58-true-3d-voice-particles.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
