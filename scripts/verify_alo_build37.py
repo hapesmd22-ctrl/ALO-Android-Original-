@@ -29,3 +29,5 @@ bad = [name for name, ok in checks.items() if not ok]
 if bad:
     raise SystemExit("Build 37 verification failed: " + ", ".join(bad))
 print(f"Build 37 verification passed: {len(checks)} checks")
+
+# Build 37 CI trigger: execute additive feature and regression checks.
