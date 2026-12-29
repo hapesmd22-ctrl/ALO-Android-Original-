@@ -7,7 +7,7 @@ checks = {
     "Existing mood preference remains user-controlled": 'p.getString("mood", "রোমান্টিক")' in m and 'p.getString("mood", "স্বাভাবিক")' in m,
     "Chat receives joyful baseline": "ALO BUILD49 JOYFUL PERSONALITY" in m,
     "Live Voice receives joyful baseline": "ALO BUILD49 JOYFUL BASELINE" in m,
-    "Live mood expression remains additive": "baseInstruction + cheerfulPersonality + ghostDirection + girlfriendDirection + moodVoiceDirection" in m,
+    "Live mood expression remains additive": "baseInstruction + ghostDirection + girlfriendDirection + moodVoiceDirection + cheerfulPersonality" in m,
     "Live Voice preserved": "private fun liveConversationView()" in m and "toggleGLive()" in m,
     "Live Office preserved": "LiveOffice3DView(this" in m,
     "Screen intelligence preserved": "latestScreenFrameBase64: String?" in m and "screenShareActive: Boolean" in m,
