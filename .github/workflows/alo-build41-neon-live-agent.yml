@@ -7,7 +7,7 @@ on:
     branches:
       - alo-build-41-neon-live-agent
     paths:
-      - ".github/workflows/alo-build40-personal-intelligence.yml"
+      - ".github/workflows/alo-build41-neon-live-agent.yml"
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
       - "scripts/inspect_alo_build28_source.py"
