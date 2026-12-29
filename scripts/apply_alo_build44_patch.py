@@ -400,9 +400,6 @@ replace_once('''                    "yt" -> {
 
 replace_once('''[[apps]] [[yt:সার্চ শব্দ]] [[wa:880নম্বর|বার্তা]]''','''[[apps]] [[yt:সার্চ শব্দ]] [[ytplay:ফলাফলে দেখা সঠিক ভিডিও শিরোনাম]] [[wa:880নম্বর|বার্তা]]''', "voice tag documentation")
 replace_once('''YouTube Upload নির্দেশে [[ytupload]] দেবে:''','''YouTube অনুসন্ধান ও প্লে: [[yt:সার্চ শব্দ]] দিয়ে ফলাফল স্ক্রিন খোলো; একাধিক ফলাফল থাকলে নিজে থেকে প্রথমটি বেছে নেবে না, ব্যবহারকারীকে দৃশ্যমান শিরোনাম জিজ্ঞাসা করবে; ব্যবহারকারী শিরোনাম বললে [[ytplay:দৃশ্যমান সঠিক শিরোনাম]] দেবে। ভিডিও প্লে হয়েছে বলে বলার আগে player screen যাচাই করবে। YouTube Upload নির্দেশে [[ytupload]] দেবে:''', "YouTube voice policy")
-replace_once('''"versionCode = 54"''','''"versionCode = 55"''', "Build44 versionCode")
-replace_once('''"43.0-Reliable-App-Interaction"''','''"44.0-Verified-YouTube-WhatsApp"''', "Build44 versionName")
-
 p.write_text(s, encoding="utf-8")
 g = Path("app/build.gradle.kts")
 gradle = g.read_text(encoding="utf-8")
