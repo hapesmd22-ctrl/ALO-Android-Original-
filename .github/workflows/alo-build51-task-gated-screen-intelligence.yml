@@ -1,11 +1,11 @@
-name: ALO Build 51 Task-Gated Screen Intelligence APK
+name: ALO Build 52 Major Screen Awareness and Welcome APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-51-task-gated-screen-intelligence
+      - alo-build-52-major-screen-awareness-welcome
     paths:
       - ".github/workflows/alo-build51-task-gated-screen-intelligence.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
@@ -26,6 +26,8 @@ on:
       - "scripts/verify_alo_build50.py"
       - "scripts/apply_alo_build51_patch.py"
       - "scripts/verify_alo_build51.py"
+      - "scripts/apply_alo_build52_patch.py"
+      - "scripts/verify_alo_build52.py"
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
       - "scripts/inspect_alo_build28_source.py"
@@ -392,6 +394,22 @@ jobs:
       - name: Verify Build 51 task-gated narration and preserved functionality
         run: python3 scripts/verify_alo_build51.py
 
+      - name: Apply Build 52 Major Screen Awareness, Personalized Welcome and Permission Audit
+        run: python3 scripts/apply_alo_build52_patch.py
+
+      - name: Verify Build 52 major transitions, welcome and preserved functionality
+        run: python3 scripts/verify_alo_build52.py
+
+      - name: Archive exact Build 52 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build52-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Archive exact Build 51 patched source
         uses: actions/upload-artifact@v4
         with:
@@ -460,7 +478,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='62' versionName='51.0-Task-Gated-Screen-Intelligence'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='63' versionName='52.0-Major-Screen-Awareness-Welcome'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -472,7 +490,7 @@ jobs:
       - name: Upload Build 50 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-51-Task-Gated-Screen-Intelligence-Development-APK
+          name: ALO-Build-52-Major-Screen-Awareness-Welcome-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
