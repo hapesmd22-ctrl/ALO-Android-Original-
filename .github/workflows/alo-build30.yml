@@ -1,4 +1,4 @@
-name: ALO Build 35 Dashboard Stability and Shared Office Wallpaper APK
+name: ALO Build 36 Integrated Glass Office Environment APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -9,6 +9,7 @@ on:
       - alo-build-33-weather-location-na-3d-bubbles
       - alo-build-34-multi-agent-live-3d-office-realtime-intelligence
       - alo-build-35-dashboard-stability-office-wallpaper
+      - alo-build-36-integrated-glass-office-environment
     paths:
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
@@ -32,6 +33,10 @@ on:
       - "scripts/verify_alo_build34.py"
       - "scripts/apply_alo_build35_patch.py"
       - "scripts/verify_alo_build35.py"
+      - "scripts/inspect_alo_build36_source.py"
+      - "scripts/apply_alo_build36_patch.py"
+      - "scripts/verify_alo_build36.py"
+      - "app/src/main/java/com/alo/app/AloGlassOfficeEnvironmentView.kt"
       - "app/src/main/java/com/alo/app/AloOfficeWallpaperDrawable.kt"
       - "app/src/main/java/com/alo/app/LiveOffice3DView.kt"
       - "app/src/main/java/com/alo/app/AloRealTimeClock.kt"
@@ -120,7 +125,7 @@ jobs:
           test -d /tmp/alo-source/Alo-android-alo-unified-703
           cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
 
-      - name: Set version 46 / 35.0
+      - name: Set version 47 / 36.0
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -130,8 +135,8 @@ jobs:
           s = p.read_text()
           if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
               raise SystemExit('Unexpected source version; refusing unsafe version update')
-          s = s.replace('versionCode = 26', 'versionCode = 46', 1)
-          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "35.0-Dashboard-Stability-Office-Wallpaper"', 1)
+          s = s.replace('versionCode = 26', 'versionCode = 47', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "36.0-Integrated-Glass-Office-Environment"', 1)
           p.write_text(s)
           PY
 
@@ -248,6 +253,9 @@ jobs:
       - name: Verify Build 35 and preserved Build 34/33 invariants
         run: python3 scripts/verify_alo_build35.py
 
+      - name: Inspect Build 36 global screen host and rendering layers
+        run: python3 scripts/inspect_alo_build36_source.py
+
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
 
@@ -285,7 +293,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='46' versionName='35.0-Dashboard-Stability-Office-Wallpaper'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='47' versionName='36.0-Integrated-Glass-Office-Environment'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -294,10 +302,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 35 APK
+      - name: Upload Build 36 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-35-Dashboard-Stability-Office-Wallpaper-Development-APK
+          name: ALO-Build-36-Integrated-Glass-Office-Environment-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
