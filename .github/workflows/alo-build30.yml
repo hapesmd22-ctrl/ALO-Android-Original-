@@ -250,11 +250,11 @@ jobs:
       - name: Apply Build 35 Dashboard Stability and Shared Office Wallpaper
         run: python3 scripts/apply_alo_build35_patch.py
 
-      - name: Verify Build 35 and preserved Build 34/33 invariants
-        run: python3 scripts/verify_alo_build35.py
+      - name: Apply Build 36 persistent glass office to every section
+        run: python3 scripts/apply_alo_build36_patch.py
 
-      - name: Inspect Build 36 global screen host and rendering layers
-        run: python3 scripts/inspect_alo_build36_source.py
+      - name: Verify Build 36 integrated glass office and preserved features
+        run: python3 scripts/verify_alo_build36.py
 
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
