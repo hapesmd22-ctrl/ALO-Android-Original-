@@ -1,4 +1,4 @@
-name: ALO Build 38 Glass Office Controls Live Refresh APK
+name: ALO Build 39 Glass Office Rendering Fix APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -12,6 +12,7 @@ on:
       - alo-build-36-integrated-glass-office-environment
       - alo-build-37-live-glass-office-intelligence
       - alo-build-38-glass-office-controls-live-refresh
+      - alo-build-39-glass-office-rendering-fix
     paths:
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
@@ -42,6 +43,8 @@ on:
       - "scripts/verify_alo_build37.py"
       - "scripts/apply_alo_build38_patch.py"
       - "scripts/verify_alo_build38.py"
+      - "scripts/apply_alo_build39_patch.py"
+      - "scripts/verify_alo_build39.py"
       - "app/src/main/java/com/alo/app/AloGlassOfficeSignals.kt"
       - "app/src/main/java/com/alo/app/AloGlassOfficeEnvironmentView.kt"
       - "app/src/main/java/com/alo/app/AloOfficeWallpaperDrawable.kt"
@@ -275,6 +278,12 @@ jobs:
       - name: Verify Build 38 live Glass Office controls and regression invariants
         run: python3 scripts/verify_alo_build38.py
 
+      - name: Apply Build 39 Glass Office rendering and state-management fix
+        run: python3 scripts/apply_alo_build39_patch.py
+
+      - name: Verify Build 39 rendering and regression invariants
+        run: python3 scripts/verify_alo_build39.py
+
       - name: Remove bundled GitHub metadata
         run: rm -rf .github
 
@@ -312,7 +321,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='49' versionName='38.0-Glass-Office-Controls-Live-Refresh'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='50' versionName='39.0-Glass-Office-Rendering-Fix'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -321,10 +330,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 38 APK
+      - name: Upload Build 39 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-38-Glass-Office-Controls-Live-Refresh-Development-APK
+          name: ALO-Build-39-Glass-Office-Rendering-Fix-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
