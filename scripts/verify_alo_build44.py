@@ -28,3 +28,5 @@ for name,ok in checks.items():
 failed=[name for name,ok in checks.items() if not ok]
 if failed: raise SystemExit("Build44 verification failed: "+", ".join(failed))
 print("Build44 verification passed: "+str(len(checks))+" checks")
+
+# Re-run Build44 after restoring the Build43 prerequisite stage.
