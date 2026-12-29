@@ -323,3 +323,5 @@ jobs:
 # Build 31 compile retry after fixing the local style-name collision.
 
 # Build 32 voice-reactive depth animation pipeline.
+
+# Build 35 retry: regression verifier accepts the Build 35 version metadata.
