@@ -103,3 +103,5 @@ g = g.replace("versionCode = 48", "versionCode = 49", 1)
 g = g.replace('versionName = "37.0-Live-Glass-Office-Intelligence"', 'versionName = "38.0-Glass-Office-Controls-Live-Refresh"', 1)
 gradle.write_text(g, encoding="utf-8")
 print("Build 38 live Glass Office mode refresh patch applied.")
+
+# Build 38 workflow trigger: live mode invalidation and animation resume.
