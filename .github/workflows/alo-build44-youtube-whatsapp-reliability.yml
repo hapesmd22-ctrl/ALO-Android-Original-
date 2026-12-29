@@ -301,6 +301,12 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+      - name: Apply Build 43 reliable YouTube search and WhatsApp interaction
+        run: python3 scripts/apply_alo_build43_patch.py
+
+      - name: Verify Build 43 interaction fixes and preserved functionality
+        run: python3 scripts/verify_alo_build43.py
+
       - name: Apply Build 44 verified YouTube playback and unified WhatsApp messaging
         run: python3 scripts/apply_alo_build44_patch.py
 
