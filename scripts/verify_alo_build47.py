@@ -1,6 +1,6 @@
 from pathlib import Path
-m=Path("src/main/java/com/alo/app/AloV6.kt").read_text(encoding="utf-8")
-g=Path("build.gradle.kts").read_text(encoding="utf-8")
+m=Path("app/src/main/java/com/alo/app/AloV6.kt").read_text(encoding="utf-8")
+g=Path("app/build.gradle.kts").read_text(encoding="utf-8")
 checks={
 "Build46 premium base retained":"ALO PREMIUM CONTROL CENTER" in m and "YOUR CONVERSATION ARCHIVE" in m and "IMMERSIVE MODE" in m,
 "unified multi-stop glass cards":"mixColor(CARD, AC, .24f)" in m and "cornerRadius = dp(26).toFloat()" in m,
