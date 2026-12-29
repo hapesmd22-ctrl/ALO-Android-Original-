@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-45-visual-screen-intelligence
+      - alo-build-46-premium-ui-experience
     paths:
+      - ".github/workflows/alo-build46-premium-ui-experience.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
       - "scripts/verify_alo_build44.py"
