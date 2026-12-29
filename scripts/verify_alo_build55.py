@@ -17,7 +17,7 @@ checks={
  'Voice-reactive orb energy retained':'voiceLevel' in s and 'energy*.025f' in s,
  'Live renderer dispatches style 39':'if (appearanceStyle == 39)' in s,
  'Bubble style range extended to 39':'currentAppearanceStyle = style.coerceIn(0, 39)' in s,
- '40 palette hues available':len(re.search(r'private val styleHues = floatArrayOf\\((.*?)\\)',s,re.S).group(1).split(','))==40,
+ '40 palette hues available':len(re.search(r'private val styleHues = floatArrayOf\((.*?)\)',s,re.S).group(1).split(','))==40,
  'Leda profile exists':'Profile("leda", "Leda"' in s,
  'Leda one-time preference migration':'build55_leda_voice_applied' in s and 'putString("gv", "Leda").putString("voice_profile", "leda")' in s,
  'Leda natural voice identity preserved':'নির্বাচিত নারী voice identity-র স্বাভাবিক বয়স ও স্বর অক্ষুণ্ণ রেখে' in s,
