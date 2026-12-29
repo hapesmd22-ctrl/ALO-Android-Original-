@@ -75,3 +75,5 @@ g = g.replace("versionCode = 49", "versionCode = 50", 1)
 g = g.replace('versionName = "38.0-Glass-Office-Controls-Live-Refresh"', 'versionName = "39.0-Glass-Office-Rendering-Fix"', 1)
 gradle.write_text(g, encoding="utf-8")
 print("Build 39: visible Glass Office layering, translucent UI surfaces and deterministic mode rendering applied.")
+
+# Build 39 rendering verification trigger.
