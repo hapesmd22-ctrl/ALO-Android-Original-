@@ -5,7 +5,7 @@ g=Path('app/build.gradle.kts').read_text(encoding='utf-8')
 checks={
  'YouTube search no longer relies on ACTION_SEARCH':'AloAccess.searchYouTube(this, a)' in m and 'Intent.ACTION_SEARCH).setPackage("com.google.android.youtube")' not in m,
  'YouTube search opens installed app':'getLaunchIntentForPackage("com.google.android.youtube")' in m,
- 'YouTube search taps visible search control':'click("Search",false)' in m and 'click("search_edit_text", false)' in m,
+ 'YouTube search taps visible search control':'click("Search",false)' in m and 'click("search_edit_text",false)' in m,
  'YouTube query is entered and verified':'if(!type(q)' in m and 'dump().contains(q,true)' in m,
  'IME search submit supported':'AccessibilityNodeInfo.ACTION_IME_ENTER' in m,
  'Accessibility scans interactive windows':'private fun visibleRoots(service: AloAccess)' in m and 'service.windows.sortedByDescending' in m,
