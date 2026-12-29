@@ -23,3 +23,5 @@ checks={
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 if not all(checks.values()): raise SystemExit("Build47 verification failed")
 print(f"Build47 verification passed: {len(checks)} checks")
+
+# Re-run CI after correcting app module paths.
