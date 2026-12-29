@@ -1,11 +1,11 @@
-name: ALO Build 52 Major Screen Awareness and Welcome APK
+name: ALO Build 53 Natural Bengali Female Voice APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-52-major-screen-awareness-welcome
+      - alo-build-53-natural-bengali-female-voice
     paths:
       - ".github/workflows/alo-build52-major-screen-awareness-welcome.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
@@ -28,6 +28,8 @@ on:
       - "scripts/verify_alo_build51.py"
       - "scripts/apply_alo_build52_patch.py"
       - "scripts/verify_alo_build52.py"
+      - "scripts/apply_alo_build53_patch.py"
+      - "scripts/verify_alo_build53.py"
       - ".github/workflows/alo-build30.yml"
       - "Alo-android-alo-unified-703.zip"
       - "scripts/inspect_alo_build28_source.py"
@@ -400,6 +402,22 @@ jobs:
       - name: Verify Build 52 major transitions, welcome and preserved functionality
         run: python3 scripts/verify_alo_build52.py
 
+      - name: Apply Build 53 Natural Bengali Female Voice
+        run: python3 scripts/apply_alo_build53_patch.py
+
+      - name: Verify Build 53 Natural Bengali Female Voice and all preserved features
+        run: python3 scripts/verify_alo_build53.py
+
+      - name: Archive exact Build 53 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build53-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Archive exact Build 52 patched source
         uses: actions/upload-artifact@v4
         with:
@@ -478,7 +496,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='63' versionName='52.0-Major-Screen-Awareness-Welcome'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='64' versionName='53.0-Natural-Bengali-Female-Voice'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -487,10 +505,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 50 APK
+      - name: Upload Build 53 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-52-Major-Screen-Awareness-Welcome-Development-APK
+          name: ALO-Build-53-Natural-Bengali-Female-Voice-Development-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
