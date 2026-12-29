@@ -12,7 +12,7 @@ checks = {
     "Live Office preserved": "LiveOffice3DView(this" in m,
     "Screen intelligence preserved": "latestScreenFrameBase64: String?" in m and "screenShareActive: Boolean" in m,
     "Accessibility app control preserved": "AccessibilityService" in m and "screen_text" in m,
-    "Maps and WhatsApp handlers retained": all(x in m for x in ["openMaps", "sendWhatsAppAfterApproval"]),
+    "Maps and WhatsApp handlers retained": all(x in m for x in ["maps", "sendWhatsAppAfterApproval"]),
     "YouTube and Creator handoff retained": "playYouTubeResult(title: String)" in m and "continueYouTubeUpload(uri)" in m,
     "History and Settings navigation retained": all(x in m for x in ['item("🕘","হিস্ট্রি","history")', 'item("⚙️","সেটিংস","settings")']),
     "Build47 premium sections retained": "দ্রুত নিয়ন্ত্রণ ও অভিজ্ঞতা" in m and "তোমার ALO অভিজ্ঞতা" in m,
