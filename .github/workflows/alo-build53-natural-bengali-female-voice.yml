@@ -1,0 +1,540 @@
+name: ALO Build 53 Natural Bengali Female Voice APK
+# Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - alo-build-53-natural-bengali-female-voice
+    paths:
+      - ".github/workflows/alo-build53-natural-bengali-female-voice.yml"
+      - ".github/workflows/alo-build48-performance-reliability.yml"
+      - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
+      - "scripts/apply_alo_build44_patch.py"
+      - "scripts/verify_alo_build44.py"
+      - "scripts/apply_alo_build45_patch.py"
+      - "scripts/verify_alo_build45.py"
+      - "scripts/apply_alo_build46_patch.py"
+      - "scripts/apply_alo_build47_patch.py"
+      - "scripts/verify_alo_build46.py"
+      - "scripts/verify_alo_build47.py"
+      - "scripts/apply_alo_build48_patch.py"
+      - "scripts/verify_alo_build48.py"
+      - "scripts/apply_alo_build49_patch.py"
+      - "scripts/verify_alo_build49.py"
+      - "scripts/apply_alo_build50_patch.py"
+      - "scripts/verify_alo_build50.py"
+      - "scripts/apply_alo_build51_patch.py"
+      - "scripts/verify_alo_build51.py"
+      - "scripts/apply_alo_build52_patch.py"
+      - "scripts/verify_alo_build52.py"
+      - "scripts/apply_alo_build53_patch.py"
+      - "scripts/verify_alo_build53.py"
+      - ".github/workflows/alo-build30.yml"
+      - "Alo-android-alo-unified-703.zip"
+      - "scripts/inspect_alo_build28_source.py"
+      - "scripts/inspect_alo_build28_class.py"
+      - "scripts/apply_alo_build28_patch.py"
+      - "scripts/verify_alo_build28.py"
+      - "scripts/apply_alo_build29_patch.py"
+      - "scripts/verify_alo_build29.py"
+      - "scripts/apply_alo_build30_patch.py"
+      - "scripts/verify_alo_build30.py"
+      - "scripts/apply_alo_build31_patch.py"
+      - "scripts/verify_alo_build31.py"
+      - "scripts/apply_alo_build32_patch.py"
+      - "scripts/verify_alo_build32.py"
+      - "scripts/inspect_alo_build33_source.py"
+      - "scripts/apply_alo_build33_patch.py"
+      - "scripts/verify_alo_build33.py"
+      - "scripts/inspect_alo_build34_source.py"
+      - "scripts/apply_alo_build34_patch.py"
+      - "scripts/verify_alo_build34.py"
+      - "scripts/apply_alo_build35_patch.py"
+      - "scripts/verify_alo_build35.py"
+      - "scripts/inspect_alo_build36_source.py"
+      - "scripts/apply_alo_build36_patch.py"
+      - "scripts/verify_alo_build36.py"
+      - "scripts/apply_alo_build40_patch.py"
+      - "scripts/verify_alo_build40.py"
+      - "scripts/apply_alo_build41_patch.py"
+      - "scripts/verify_alo_build41.py"
+      - "scripts/apply_alo_build42_patch.py"
+      - "scripts/verify_alo_build42.py"
+      - "scripts/AloIntelligenceCore.kt"
+      - "scripts/AloHybridMemory.kt"
+      - "app/src/main/java/com/alo/app/AloGlassOfficeEnvironmentView.kt"
+      - "app/src/main/java/com/alo/app/AloOfficeWallpaperDrawable.kt"
+      - "app/src/main/java/com/alo/app/LiveOffice3DView.kt"
+      - "app/src/main/java/com/alo/app/AloRealTimeClock.kt"
+      - "app/src/main/java/com/alo/app/AloMultiAgentRegistry.kt"
+      - "app/src/main/java/com/alo/app/WeatherActivity.kt"
+      - "scripts/verify_alo_build30.py"
+      - ".github/workflows/alo-build24-live-agent-intelligence.yml"
+      - "scripts/apply_alo_safety_patch.py"
+      - "scripts/apply_alo_token_security_patch.py"
+      - "scripts/verify_alo_security_patch.py"
+      - "scripts/apply_alo_build17_patch.py"
+      - "scripts/verify_alo_build17.py"
+      - "scripts/apply_alo_build18_patch.py"
+      - "scripts/verify_alo_build18.py"
+      - "scripts/apply_alo_build19_patch.py"
+      - "scripts/verify_alo_build19.py"
+      - "scripts/apply_alo_build21_patch.py"
+      - "scripts/verify_alo_build21.py"
+      - "scripts/apply_alo_build22_patch.py"
+      - "scripts/verify_alo_build22.py"
+      - "scripts/apply_alo_build23_patch.py"
+      - "scripts/verify_alo_build23.py"
+      - "scripts/apply_alo_build24_patch.py"
+      - "scripts/verify_alo_build24.py"
+      - "scripts/apply_alo_build25_patch.py"
+      - "scripts/verify_alo_build25.py"
+      - "scripts/apply_alo_build26_patch.py"
+      - "scripts/verify_alo_build26.py"
+      - "scripts/apply_alo_build27_patch.py"
+      - "scripts/verify_alo_build27.py"
+      - "scripts/apply_alo_build27_patch.py"
+      - "scripts/verify_alo_build27.py"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/alo-build30.yml"
+      - "scripts/apply_alo_build26_patch.py"
+      - "scripts/verify_alo_build26.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check persistent signing secrets
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required repository Actions signing secret"
+              exit 1
+            fi
+          done
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Verify and extract original source archive
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+
+      - name: Set version 47 / 36.0
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/build.gradle.kts')
+          if not p.is_file():
+              raise SystemExit('Expected app/build.gradle.kts not found')
+          s = p.read_text()
+          if 'versionCode = 26' not in s or 'versionName = "17.2-Premium-Voice-Permissions"' not in s:
+              raise SystemExit('Unexpected source version; refusing unsafe version update')
+          s = s.replace('versionCode = 26', 'versionCode = 47', 1)
+          s = s.replace('versionName = "17.2-Premium-Voice-Permissions"', 'versionName = "36.0-Integrated-Glass-Office-Environment"', 1)
+          p.write_text(s)
+          PY
+
+      - name: Apply ALO safety and identity patch
+        run: python3 scripts/apply_alo_safety_patch.py
+      - name: Apply encrypted session-token patch
+        run: python3 scripts/apply_alo_token_security_patch.py
+      - name: Verify security invariants
+        run: python3 scripts/verify_alo_security_patch.py
+      - name: Apply Build 17 patch
+        run: python3 scripts/apply_alo_build17_patch.py
+      - name: Verify Build 17
+        run: python3 scripts/verify_alo_build17.py
+      - name: Apply Build 18 patch
+        run: python3 scripts/apply_alo_build18_patch.py
+      - name: Verify Build 18
+        run: python3 scripts/verify_alo_build18.py
+      - name: Apply Build 19 task lifecycle patch
+        run: python3 scripts/apply_alo_build19_patch.py
+      - name: Verify Build 19
+        run: python3 scripts/verify_alo_build19.py
+      - name: Apply Build 21 Accessibility patch
+        run: python3 scripts/apply_alo_build21_patch.py
+      - name: Verify Build 21
+        run: python3 scripts/verify_alo_build21.py
+      - name: Apply Build 22 additive cancellation patch
+        run: python3 scripts/apply_alo_build22_patch.py
+      - name: Verify Build 22 and preserved feature entry points
+        run: python3 scripts/verify_alo_build22.py
+      - name: Apply Build 23 bounded task planner
+        run: python3 scripts/apply_alo_build23_patch.py
+      - name: Verify Build 23 and preserved feature entry points
+        run: python3 scripts/verify_alo_build23.py
+      - name: Integrate Build 23 task planner into the active agent
+        run: python3 scripts/apply_alo_build24_patch.py
+      - name: Verify Build 24 agent-plan and regression invariants
+        run: python3 scripts/verify_alo_build24.py
+
+      - name: Apply Build 25 Premium UI and Live/Chat separation
+        run: python3 scripts/apply_alo_build25_patch.py
+      - name: Verify Build 25 and preserved feature/data invariants
+        run: python3 scripts/verify_alo_build25.py
+
+      - name: Apply Build 26 Advanced Intelligence, Health, Task and Privacy features
+        run: python3 scripts/apply_alo_build26_patch.py
+      - name: Verify Build 26 and all preserved feature/data invariants
+        run: python3 scripts/verify_alo_build26.py
+
+      - name: Apply Build 27 Memory Intelligence and Premium 3D Live Experience
+        run: python3 scripts/apply_alo_build27_patch.py
+      - name: Verify Build 27 and all preserved feature/data invariants
+        run: python3 scripts/verify_alo_build27.py
+
+      - name: Inspect Build 27 focused source for Build 28 integration
+        run: python3 scripts/inspect_alo_build28_source.py
+
+      - name: Inspect Build 27 orb implementation for safe Build 28 extension
+        run: python3 scripts/inspect_alo_build28_class.py
+
+      - name: Apply Build 28 Intelligence, Live Voice and Bubble Gallery
+        run: python3 scripts/apply_alo_build28_patch.py
+
+      - name: Verify Build 28 features and Build 27 regression invariants
+        run: python3 scripts/verify_alo_build28.py
+
+      - name: Apply Build 29 preserved gallery motifs
+        run: python3 scripts/apply_alo_build29_patch.py
+
+      - name: Verify Build 29 preserved gallery
+        run: python3 scripts/verify_alo_build29.py
+
+      - name: Apply Build 30 fragmented voice-reactive renderer and premium gallery
+        run: python3 scripts/apply_alo_build30_patch.py
+
+      - name: Verify Build 30 fragmented renderer and regression invariants
+        run: python3 scripts/verify_alo_build30.py
+
+      - name: Apply Build 31 genuinely diverse avatar families
+        run: python3 scripts/apply_alo_build31_patch.py
+
+      - name: Verify Build 31 diverse styles and regression invariants
+        run: python3 scripts/verify_alo_build31.py
+
+      - name: Apply Build 32 voice-reactive depth animation
+        run: python3 scripts/apply_alo_build32_patch.py
+
+      - name: Verify Build 32 voice-reactive animation and regression invariants
+        run: python3 scripts/verify_alo_build32.py
+
+      - name: Apply Build 33 weather, location and premium N/A bubbles
+        run: python3 scripts/apply_alo_build33_patch.py
+
+      - name: Verify Build 33 additive features
+        run: python3 scripts/verify_alo_build33.py
+
+      - name: Verify Build 33 additive features
+        run: python3 scripts/verify_alo_build33.py
+
+      - name: Inspect Build 33 source integration points
+        run: python3 scripts/inspect_alo_build33_source.py
+
+      - name: Inspect Build 34 integration points
+        run: python3 scripts/inspect_alo_build34_source.py
+
+      - name: Apply Build 34 real-time intelligence and multi-agent office
+        run: python3 scripts/apply_alo_build34_patch.py
+
+      - name: Verify Build 34 and Build 33 regression invariants
+        run: python3 scripts/verify_alo_build34.py
+
+      - name: Apply Build 35 Dashboard Stability and Shared Office Wallpaper
+        run: python3 scripts/apply_alo_build35_patch.py
+
+      - name: Apply Build 36 persistent glass office to every section
+        run: python3 scripts/apply_alo_build36_patch.py
+
+      - name: Verify Build 36 integrated glass office and preserved features
+        run: python3 scripts/verify_alo_build36.py
+
+      - name: Capture exact Build 36 patched source for Build 40 integration
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build36-Patched-Source
+          path: app/src/main/java/com/alo/app/AloV6.kt
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Apply Build 40 Personal Intelligence and Reliability
+        run: python3 scripts/apply_alo_build40_patch.py
+
+      - name: Verify Build 40 intelligence, memory, voice and navigation invariants
+        run: python3 scripts/verify_alo_build40.py
+
+      - name: Apply Build 41 Live Navigation and Neon Agent UI
+        run: python3 scripts/apply_alo_build41_patch.py
+
+      - name: Verify Build 41 navigation, visual and preservation invariants
+        run: python3 scripts/verify_alo_build41.py
+
+      - name: Apply Build 42 Universal App Agent and YouTube upload handoff
+        run: python3 scripts/apply_alo_build42_patch.py
+
+      - name: Verify Build 42 features and preserved Build 41 functionality
+        run: python3 scripts/verify_alo_build42.py
+
+      - name: Archive exact Build 42 patched source for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build42-Prepatch-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/src/main/java/com/alo/app/AloIntelligenceCore.kt
+            app/src/main/AndroidManifest.xml
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Apply Build 43 reliable YouTube search and WhatsApp interaction
+        run: python3 scripts/apply_alo_build43_patch.py
+
+      - name: Verify Build 43 interaction fixes and preserved functionality
+        run: python3 scripts/verify_alo_build43.py
+
+      - name: Apply Build 44 verified YouTube playback and unified WhatsApp messaging
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/apply_alo_build44_patch.py 2>&1 | tee /tmp/alo-build44-patch.log
+
+      - name: Upload Build 44 patch diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build44-Patch-Diagnostics
+          path: /tmp/alo-build44-patch.log
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Verify Build 44 YouTube playback, WhatsApp flow and preserved functionality
+        run: python3 scripts/verify_alo_build44.py
+
+      - name: Archive exact Build 44 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build44-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Apply Build 45 Visual Screen Intelligence
+        run: python3 scripts/apply_alo_build45_patch.py
+
+      - name: Verify Build 45 screenshot-driven interaction and preserved features
+        run: python3 scripts/verify_alo_build45.py
+
+      - name: Apply Build 46 Premium UI Experience
+        run: python3 scripts/apply_alo_build46_patch.py
+
+      - name: Verify Build 46 premium sections and preserved features
+        run: python3 scripts/verify_alo_build46.py
+
+      - name: Apply Build 47 Cohesive Premium UI Experience
+        run: python3 scripts/apply_alo_build47_patch.py
+
+      - name: Verify Build 47 cohesive sections and preserved functionality
+        run: python3 scripts/verify_alo_build47.py
+      - name: Apply Build 49 Performance and Reliability
+        run: python3 scripts/apply_alo_build48_patch.py
+
+      - name: Verify Build 49 performance improvements and preserved features
+        run: python3 scripts/verify_alo_build48.py
+
+      - name: Apply Build 49 Joyful Personality and All-Agent Consistency
+        run: python3 scripts/apply_alo_build49_patch.py
+
+      - name: Verify Build 49 joyful personality and all preserved features
+        run: python3 scripts/verify_alo_build49.py
+
+      - name: Apply Build 50 Proactive Live Screen Intelligence and Permission Audit
+        run: python3 scripts/apply_alo_build50_patch.py
+
+      - name: Verify Build 50 proactive screen changes and preserved functionality
+        run: python3 scripts/verify_alo_build50.py
+
+      - name: Apply Build 51 Task-Gated Screen Intelligence
+        run: python3 scripts/apply_alo_build51_patch.py
+
+      - name: Verify Build 51 task-gated narration and preserved functionality
+        run: python3 scripts/verify_alo_build51.py
+
+      - name: Apply Build 52 Major Screen Awareness, Personalized Welcome and Permission Audit
+        run: python3 scripts/apply_alo_build52_patch.py
+
+      - name: Verify Build 52 major transitions, welcome and preserved functionality
+        run: python3 scripts/verify_alo_build52.py
+
+      - name: Apply Build 53 Natural Bengali Female Voice
+        run: python3 scripts/apply_alo_build53_patch.py
+
+      - name: Verify Build 53 Natural Bengali Female Voice and all preserved features
+        run: python3 scripts/verify_alo_build53.py
+
+      - name: Archive exact Build 53 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build53-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Archive exact Build 52 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build52-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Archive exact Build 51 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build51-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Archive exact Build 50 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build50-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+
+      - name: Archive exact Build 45 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build45-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Remove bundled GitHub metadata
+        run: rm -rf .github
+
+      - name: Build Android APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Sign APK with persistent development key
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ALO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ALO_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ALO_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ALO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-package
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > /tmp/alo-development-signing.jks
+          test -s /tmp/alo-development-signing.jks
+          APK_IN="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK_IN"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" sign --ks /tmp/alo-development-signing.jks --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$STORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" --out release-package/ALO-development-signed.apk "$APK_IN"
+          "$APKSIGNER" verify --verbose release-package/ALO-development-signed.apk
+          sha256sum release-package/ALO-development-signed.apk > release-package/SHA256SUMS.txt
+          rm -f /tmp/alo-development-signing.jks
+
+      - name: Verify APK package, version and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="release-package/ALO-development-signed.apk"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='64' versionName='53.0-Natural-Bengali-Female-Voice'"
+          SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
+          CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
+          test -n "$CERT_LINE"
+          CERT_SHA256="$(printf '%s' "${CERT_LINE##*: }" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$CERT_SHA256" = "0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac"
+          echo "Verified persistent signing certificate: $CERT_SHA256"
+          sha256sum "$APK"
+
+      - name: Upload Build 53 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build-53-Natural-Bengali-Female-Voice-Development-APK
+          path: release-package/*
+          if-no-files-found: error
+          retention-days: 30
+
+# Build 23 workflow revision: trigger on the corrected configuration.
+
+# Trigger Build 25 CI after workflow registration.
+
+# Re-trigger Build 25 after default-branch workflow registration.
+
+# Build 27 pipeline activation.
+
+# Re-run Build 27 after voice pause anchor refinement.
+
+# Build 30 CI activation commit.
+
+# Retry after scoping the renderer insertion to AloWaterBubbleView.
+
+# Retry after correcting the Android Path import and Build 30 metadata.
+
+# Re-run Build 30 after aligning the faceted renderer verification with its source token.
+
+# Build 31 compile retry after fixing the local style-name collision.
+
+# Build 32 voice-reactive depth animation pipeline.
+
+# Build 35 retry: regression verifier accepts the Build 35 version metadata.
+
+# Build 35 retry: verify only destructive operations introduced by this patch.
