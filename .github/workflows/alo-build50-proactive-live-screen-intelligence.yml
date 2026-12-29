@@ -7,6 +7,7 @@ on:
     branches:
       - alo-build-50-proactive-live-screen-intelligence
     paths:
+      - ".github/workflows/alo-build50-proactive-live-screen-intelligence.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
