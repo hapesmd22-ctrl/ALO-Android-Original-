@@ -25,7 +25,7 @@ checks={
  "Agent animation reflects real working/completed/failed states":all(x in office for x in ['st?.state=="working"','st?.state=="completed"','st?.state=="failed"']),
  "Build 33 weather feature remains present":all(x in main for x in ["WeatherActivity::class.java","Premium 3D N","Premium 3D A"]) and "temperature_2m" in weather,
  "Build 33 foreground location permissions remain":all(x in manifest for x in ["ACCESS_COARSE_LOCATION","ACCESS_FINE_LOCATION"]) and "ACCESS_BACKGROUND_LOCATION" not in manifest,
- "Build 34 baseline or Build 35 successor version": ("versionCode = 45" in gradle and 'versionName = "34.0-Multi-Agent-Live-3D-Office-Real-Time-Intelligence"' in gradle) or ("versionCode = 46" in gradle and 'versionName = "35.0-Dashboard-Stability-Office-Wallpaper"' in gradle),
+ "Build 34/35 baseline or Build 36 successor version": ("versionCode = 45" in gradle and 'versionName = "34.0-Multi-Agent-Live-3D-Office-Real-Time-Intelligence"' in gradle) or ("versionCode = 46" in gradle and 'versionName = "35.0-Dashboard-Stability-Office-Wallpaper"' in gradle) or ("versionCode = 47" in gradle and 'versionName = "36.0-Integrated-Glass-Office-Environment"' in gradle),
  "No destructive preference or chat reset introduced":'p.edit().clear()' not in main and 'putString("chat", "[]")' not in main,
 }
 for name,ok in checks.items(): print(("PASS " if ok else "FAIL ")+name)
