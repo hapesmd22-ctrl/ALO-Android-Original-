@@ -308,7 +308,19 @@ jobs:
         run: python3 scripts/verify_alo_build43.py
 
       - name: Apply Build 44 verified YouTube playback and unified WhatsApp messaging
-        run: python3 scripts/apply_alo_build44_patch.py
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/apply_alo_build44_patch.py 2>&1 | tee /tmp/alo-build44-patch.log
+
+      - name: Upload Build 44 patch diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build44-Patch-Diagnostics
+          path: /tmp/alo-build44-patch.log
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Verify Build 44 YouTube playback, WhatsApp flow and preserved functionality
         run: python3 scripts/verify_alo_build44.py
