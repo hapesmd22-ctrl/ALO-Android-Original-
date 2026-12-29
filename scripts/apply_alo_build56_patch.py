@@ -88,7 +88,7 @@ renderer=r'''    private fun drawPremiumOrbitalGlass(canvas: Canvas, cx: Float, 
             camera.rotateY((kotlin.math.cos(t * .63 + i * .47).toFloat()) * (9f + e * 27f))
             val matrix = android.graphics.Matrix()
             camera.getMatrix(matrix)
-            matrix.preTranslate(-px, -py)
+            matrix.preTranslate(0f, 0f)
             matrix.postTranslate(0f, 0f)
             canvas.concat(matrix)
             val wedge = Path().apply {
