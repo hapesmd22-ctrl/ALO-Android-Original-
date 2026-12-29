@@ -6,7 +6,7 @@ main_path=Path("app/src/main/java/com/alo/app/AloV6.kt")
 s=main_path.read_text(encoding="utf-8")
 
 # Wrap the Activity's content root regardless of how the screen router composes it.
-matches=list(re.finditer(r"\\bsetContentView\\s*\\(",s))
+matches=list(re.finditer(r"\bsetContentView\s*\(",s))
 if not matches:
     raise SystemExit("Build36: no setContentView call found in AloV6.kt")
 for match in reversed(matches):
