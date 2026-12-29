@@ -350,11 +350,9 @@ jobs:
 
       - name: Apply Build 46 Premium UI Experience
         run: python3 scripts/apply_alo_build46_patch.py
-      - "scripts/apply_alo_build47_patch.py"
 
       - name: Verify Build 46 premium sections and preserved features
         run: python3 scripts/verify_alo_build46.py
-      - "scripts/verify_alo_build47.py"
 
       - name: Apply Build 47 Cohesive Premium UI Experience
         run: python3 scripts/apply_alo_build47_patch.py
