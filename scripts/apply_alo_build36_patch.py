@@ -18,7 +18,7 @@ for i in range(brace,len(s)):
         if depth==0: end=i+1; break
 if end is None: raise SystemExit("Build36: show() braces are unbalanced")
 body=s[a:end]
-matches=list(re.finditer(r"\\bsetContentView\\s*\\(",body))
+matches=list(re.finditer(r"\bsetContentView\s*\(",body))
 if not matches:
     raise SystemExit("Build36: no setContentView call found inside show(); inspect screen host before patching")
 # Balance each call's parentheses so arbitrary root expressions remain intact.
