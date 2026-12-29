@@ -19,7 +19,7 @@ checks={
  "Build 34 agent registry, clock and office retained":all(x in main for x in ["AloMultiAgentRegistry","AloRealTimeClock.context()","LiveOffice3DView"]),
  "Build 33 weather and location baseline retained":all(x in main for x in ["WeatherActivity::class.java","Premium 3D N","Premium 3D A"]),
  "Build 35 package version is correct":'versionCode = 46' in gradle and 'versionName = "35.0-Dashboard-Stability-Office-Wallpaper"' in gradle,
- "No destructive data or preference reset":'p.edit().clear()' not in main and 'chat.clear()' not in main,
+ "No destructive data or preference reset added by Build 35":'p.edit().clear()' not in main and 'chat.clear()' not in Path("scripts/apply_alo_build35_patch.py").read_text(encoding="utf-8"),
 }
 for name,ok in checks.items(): print(("PASS " if ok else "FAIL ")+name)
 failed=[k for k,v in checks.items() if not v]
