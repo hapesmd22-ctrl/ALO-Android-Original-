@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-56-audio-reactive-fragmented-3d
+      - alo-build-56-audio-reactive-fragmented-3d-orb
     paths:
       - ".github/workflows/alo-build56-audio-reactive-fragmented-3d.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
