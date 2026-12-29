@@ -63,7 +63,7 @@ once("""    private fun tool(id: String, name: String, args: JSONObject) {
 """, "explicit task activation")
 
 start = s.index("            if (frameSent && visualChangeDetected")
-end = s.index("\n            }\n        } catch", start) + len("\\n            }")
+end = s.index("\n            }\n        } catch", start) + len("\n            }")
 replacement = """            if (frameSent && isScreenTaskActive(frameAt)) {
                 if (visualChangeDetected) {
                     screenChangePending = true
