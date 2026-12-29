@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path("src/main/java/com/alo/app/AloV6.kt")
+p=Path("app/src/main/java/com/alo/app/AloV6.kt")
 s=p.read_text(encoding="utf-8")
 def once(a,b,label):
  global s
@@ -102,7 +102,7 @@ once("""            setPadding(dp(16), dp(14), dp(16), dp(24))
         }
         l.addView(View(this).apply {""","ambient page canvas")
 p.write_text(s,encoding="utf-8")
-g=Path("build.gradle.kts"); t=g.read_text(encoding="utf-8")
+g=Path("app/build.gradle.kts"); t=g.read_text(encoding="utf-8")
 if t.count("versionCode = 57")!=1 or t.count('versionName = "46.0-Premium-Experience"')!=1:
  raise SystemExit("Unexpected Build46 version; refusing unsafe update")
 t=t.replace("versionCode = 57","versionCode = 58",1).replace('versionName = "46.0-Premium-Experience"','versionName = "47.0-Cohesive-Premium-Experience"',1)
