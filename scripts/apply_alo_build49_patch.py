@@ -27,7 +27,7 @@ once('''        val baseInstruction = p.getString("liveSys", "তুমি আ�
 "live cheerful baseline")
 once('''        val instruction = baseInstruction + ghostDirection + girlfriendDirection + moodVoiceDirection
 ''',
-'''        val instruction = baseInstruction + cheerfulPersonality + ghostDirection + girlfriendDirection + moodVoiceDirection
+'''        val instruction = baseInstruction + ghostDirection + girlfriendDirection + moodVoiceDirection + cheerfulPersonality
 ''',
 "live prompt composition")
 
