@@ -8,6 +8,7 @@ on:
       - alo-build-57-premium-3d-orbital-voice
     paths:
       - ".github/workflows/alo-build56-audio-reactive-fragmented-3d.yml"
+      - ".github/workflows/alo-build57-premium-3d-orbit-voice.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
