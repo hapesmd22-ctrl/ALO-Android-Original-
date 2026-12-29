@@ -21,8 +21,7 @@ for match in reversed(matches):
     s=s[:match.start()]+"setContentView(AloGlassOfficeHost(this, "+s[open_pos+1:close_pos]+"))"+s[close_pos+1:]
 
 # The old standalone office destination now returns to the regular screen; the office is persistent wallpaper.
-body=body.replace('"office" -> liveOfficeView()', '"office" -> homeView()')
-s=s[:a]+body+s[end:]
+s=s.replace('"office" -> liveOfficeView()', '"office" -> homeView()')
 
 # Remove the Build35 decorative wallpaper assignment; Build36 replaces it with the shared live office environment.
 s=s.replace('        runCatching { window.decorView.background = AloOfficeWallpaperDrawable(this) }\n','')
