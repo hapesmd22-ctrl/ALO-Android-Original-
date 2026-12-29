@@ -32,3 +32,4 @@ failed = [name for name, ok in checks.items() if not ok]
 if failed:
     raise SystemExit("Build 40 verification failed: " + ", ".join(failed))
 print(f"Build 40 verification passed: {len(checks)} checks")
+# Re-run Build 40 after workflow registration.
