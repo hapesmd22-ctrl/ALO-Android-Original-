@@ -1,0 +1,39 @@
+name: ALO Build 40 Source Inspection
+on:
+  push:
+    branches:
+      - alo-build-40-personal-intelligence
+    paths:
+      - ".github/workflows/inspect-build36-source.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract Build 36 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. .
+          test -s app/src/main/java/com/alo/app/AloV6.kt
+          test -s app/build.gradle.kts
+      - name: Upload extracted Build 36 source for implementation inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build36-Source-Inspection
+          path: |
+            app/src/main/java/com/alo/app/
+            app/build.gradle.kts
+            app/src/main/AndroidManifest.xml
+            settings.gradle.kts
+            build.gradle.kts
+          if-no-files-found: error
+          retention-days: 7
