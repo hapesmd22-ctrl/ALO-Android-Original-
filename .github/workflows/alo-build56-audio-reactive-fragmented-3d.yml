@@ -584,3 +584,5 @@ jobs:
 # Rebuild after correcting the Build56 patch and verifier anchors.
 
 # Build56: run against the final local-space Camera projection correction.
+
+# Rebuild Build56 after correcting renderer facet angle scope.
