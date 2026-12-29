@@ -292,7 +292,7 @@ replace_once('''        val encoded = Uri.encode(message)
         val chatUri = Uri.parse("https://wa.me/$cleanNumber?text=$encoded")''', "WhatsApp number validation")
 # Replace the old independent thread body with the same single verified routine.
 old_body_start = s.index("        thread {\n            try {\n                var prepared = false", s.index("private fun sendWhatsAppAfterApproval"))
-old_body_end = s.index("\\n    }\\n\\n    private fun", old_body_start)
+old_body_end = s.index("\n    }\n\n    private fun", old_body_start)
 s = s[:old_body_start] + r'''        thread {
             try {
                 var active = false
