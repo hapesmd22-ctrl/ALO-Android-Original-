@@ -7,7 +7,7 @@ on:
     branches:
       - alo-build-52-major-screen-awareness-welcome
     paths:
-      - ".github/workflows/alo-build51-task-gated-screen-intelligence.yml"
+      - ".github/workflows/alo-build52-major-screen-awareness-welcome.yml"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
