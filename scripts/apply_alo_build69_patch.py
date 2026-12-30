@@ -46,18 +46,19 @@ s = once(s,
 s = once(s, "screenShareAnnouncementPending = true",
          "screenShareAnnouncementPending = false", "screen-share auto announcement state")
 
-# Suppress narration triggered solely by major app/window transitions.
-s = once(s,
-'''if (frameSent && currentWindowSeq != lastHandledWindowChangeSeq) {''',
-'''if (false && frameSent && currentWindowSeq != lastHandledWindowChangeSeq) {''',
-"automatic window-transition narration")
-
 # Suppress automatic narration from screen-task frame changes. The live video
 # remains available as context when the user asks a question or requests a task.
 s = once(s,
 '''if ((firstTaskReadReady || stableTaskChangeReady) && frameAt - lastScreenPromptAt >= 8000L) {''',
 '''if (false && (firstTaskReadReady || stableTaskChangeReady) && frameAt - lastScreenPromptAt >= 8000L) {''',
 "automatic task-frame narration")
+
+# Disable the unsolicited idle check-in; it must not generate speech when the
+# user has not asked anything.
+s = once(s,
+'''val sent = sendProactivePrompt("ব্যবহারকারী প্রায় এক মিনিট ধরে কোনো সাড়া দেননি। খুব স্বাভাবিক, সংক্ষিপ্ত ও ভদ্র বাংলাদেশি বাংলায় একবার খোঁজ নাও—যেমন, ‘সব ঠিক আছে তো? আমি শুনছি—যখন দরকার, বলো।’ কোনো চাপ দেবে না, জরুরি কিছু অনুমান করবে না এবং একই নীরবতার জন্য আরেকবার জিজ্ঞেস করবে না।")''',
+'''val sent = false // user-initiated speech only; no idle check-in''',
+"automatic idle nudge")
 
 src.write_text(s, encoding="utf-8")
 gradle.write_text(g, encoding="utf-8")
