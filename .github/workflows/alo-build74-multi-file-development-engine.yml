@@ -43,6 +43,7 @@ on:
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - ".github/workflows/alo-build67-voice-synced-face-bubble.yml"
       - ".github/workflows/alo-build68-natural-avatar-articulation.yml"
       - "scripts/apply_alo_build60_patch.py"
