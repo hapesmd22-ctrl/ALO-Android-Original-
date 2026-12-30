@@ -672,3 +672,5 @@ jobs:
 # Build62 salam-first greeting, creator entry, natural voice and dynamic Home version.
 
 # Trigger Build62 CI after registration on main.
+
+# Build64 final compatibility-adjustment verification trigger.
