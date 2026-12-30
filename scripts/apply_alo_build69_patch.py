@@ -62,3 +62,5 @@ s = once(s,
 src.write_text(s, encoding="utf-8")
 gradle.write_text(g, encoding="utf-8")
 print("Build69 user-initiated speech gate applied; passive screen narration disabled")
+
+# Build69 CI trigger after workflow registration.
