@@ -103,9 +103,9 @@ renderer = r'''    private fun drawLivingCosmicBubble(canvas: Canvas, cx: Float,
     }
 
 '''
-anchor="    override fun onDraw(canvas: Canvas) {\n        super.onDraw(canvas)"
-if s.count(anchor)!=1: raise Error("Build66 renderer anchor mismatch")
-s=s.replace(anchor,renderer+anchor,1)
+class_start=s.index("class AloWaterBubbleView(context: Context) : View(context) {")
+draw_at=s.index("    override fun onDraw(canvas: Canvas) {", class_start)
+s=s[:draw_at]+renderer+s[draw_at:]
 s=once(s,"        if (appearanceStyle == 39) {\n            drawPremiumOrbitalGlass(canvas,cx,cy,base,t,audioEnergy,hue)",
 '''        if (appearanceStyle == 42 || appearanceStyle == 43) {
             drawLivingCosmicBubble(canvas,cx,cy,base,t,audioEnergy,if (appearanceStyle == 42) 0 else 1)
