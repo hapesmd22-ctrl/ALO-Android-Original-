@@ -13,10 +13,10 @@ on:
       - ".github/workflows/alo-build62-live-camera-study-assistant.yml"
       - ".github/workflows/alo-build63-live-camera-streaming.yml"
       - ".github/workflows/alo-build64-live-study-streaming-upgrade.yml"
-      - "scripts/apply_alo_build63_patch.py
-      - "scripts/apply_alo_build64_patch.py""
-      - "scripts/verify_alo_build63.py
-      - "scripts/verify_alo_build64.py""
+      - "scripts/apply_alo_build63_patch.py"
+      - "scripts/apply_alo_build64_patch.py"
+      - "scripts/verify_alo_build63.py"
+      - "scripts/verify_alo_build64.py"
       - "scripts/apply_alo_build60_patch.py"
       - "scripts/apply_alo_build61_patch.py"
       - "scripts/apply_alo_build62_patch.py"
@@ -621,7 +621,7 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 63 APK
+      - name: Upload Build 64 APK
         uses: actions/upload-artifact@v4
         with:
           name: ALO-Build-64-Live-Study-Streaming-Upgrade-APK
