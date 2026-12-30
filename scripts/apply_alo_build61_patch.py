@@ -48,11 +48,11 @@ welcome = r'''    private fun liveWelcomePrompt(p: SharedPreferences): String {
 '''
 s = s[:start] + welcome + s[end:]
 
-# The old "7.0" text is not present as a literal in the active source.
-# Do not guess at a UI element or alter unrelated numeric constants. Version metadata
-# is updated above; a dedicated UI-label inspection is required before changing UI.
-print("Build61 version metadata updated; Home UI label requires source-level inspection")
+# Update the exact Home screen subtitle identified in the Build60 patched source.
+# Read the installed package version at runtime; do not hardcode a build label.
+s = once(s, "        val sub = tv(\"আমি আলো (v7), তোমার কণ্ঠসঙ্গী। বলো, কী করব?\", 14f, MUT)", "        val appVersion = runCatching { packageManager.getPackageInfo(packageName, 0).versionName?.substringBefore(\".\") }.getOrNull() ?: \"?\"\n        val sub = tv(\"আমি আলো (v$appVersion), তোমার কণ্ঠসঙ্গী। বলো, কী করব?\", 14f, MUT)", "dynamic Home version subtitle")
+print("Build61 dynamic Home version subtitle applied")
 
 SRC.write_text(s, encoding="utf-8")
 GRADLE.write_text(g, encoding="utf-8")
-print("Build61 salam-first varied Live entry, creator introductions, natural Leda prosody and Home version label applied")
+print("Build61 salam-first varied Live entry, creator introductions, natural Leda prosody and dynamic Home version label applied")
