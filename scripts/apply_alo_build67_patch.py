@@ -125,7 +125,7 @@ renderer = r'''    private fun drawVoiceFaceBubble(canvas: Canvas, cx: Float, cy
 
         // Timed natural blink; pupils drift subtly rather than remaining static.
         val blinkWave = ((kotlin.math.cos(t*1.42)+1.0)*.5)
-        val blink = kotlin.math.exp(-kotlin.math.pow((blinkWave-.985)*105.0, 2.0)).toFloat()
+        val blink = Math.exp(-Math.pow((blinkWave-.985)*105.0, 2.0)).toFloat()
         val eyeOpen = (1f-blink*.94f).coerceIn(.07f, 1f)
         val gazeX = kotlin.math.sin(t*.47).toFloat()*base*.018f
         val gazeY = kotlin.math.cos(t*.39).toFloat()*base*.012f
