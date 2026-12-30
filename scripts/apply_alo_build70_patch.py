@@ -203,3 +203,5 @@ s = once(s, voice_old, voice_new, 'honest live build voice policy')
 src.write_text(s, encoding='utf-8')
 gradle.write_text(g, encoding='utf-8')
 print('Build70 live SSE code streaming, visible progress, cancellation and verified save applied')
+
+# Build70 CI retry after verifier correction.
