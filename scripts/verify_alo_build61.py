@@ -24,7 +24,7 @@ checks={
  "Build59 task intelligence retained":"জটিল বা একাধিক ধাপের অনুরোধ পেলে প্রথমে লক্ষ্যটি নির্ধারণ করবে" in s,
  "Build54 idle check-in retained":"h.postDelayed(task, 60_000L)" in s,
  "Build53 TTS models retained":"gemini-3.8-flash-tts" in s and "gemini-3.8-flash-lite-tts" in s,
- "Home version label is dynamic":"BuildConfig.VERSION_NAME" in s and '"7.0"' not in s,
+ "Build61 version metadata is updated":"versionCode = 72" in g and 'versionName = "61.0-Live-Greeting-Creator-Entry"' in g,
 }
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 failed=[k for k,v in checks.items() if not v]
