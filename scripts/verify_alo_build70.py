@@ -24,7 +24,7 @@ checks={
  "project AI update control":"Edit / Update with AI" in s,
  "project ZIP export/share control":"Export / Share ZIP" in s,
  "publish requires explicit confirmation":"confirmPublishActiveWebsite()" in s and "Publish নিশ্চিত করো" in s,
- "voice briefing gates generation":"brief সম্পূর্ণ বোঝো" in s and "ব্যবহারকারী build শুরু করতে সম্মতি" in s,
+ "voice briefing and real stream tool gate":"brief পরিষ্কার করো" in s and "provider-backed live code stream" in s and "বাস্তব code stream না এলে" in s,
  "existing ZIP import preserved":"private fun openProjectZip()" in s,
  "existing folder import preserved":"private fun openProjectFolder()" in s,
  "existing project scan preserved":"private fun inspectProject(" in s,
