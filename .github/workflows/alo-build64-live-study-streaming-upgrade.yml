@@ -483,11 +483,15 @@ jobs:
 
       - name: Apply Build 63 Live Camera Streaming
         run: python3 scripts/apply_alo_build63_patch.py
-      - "scripts/apply_alo_build64_patch.py"
 
       - name: Verify Build 63 live streaming and regression invariants
         run: python3 scripts/verify_alo_build63.py
-      - "scripts/verify_alo_build64.py"
+
+      - name: Apply Build 64 Live Study and Streaming Controls
+        run: python3 scripts/apply_alo_build64_patch.py
+
+      - name: Verify Build 64 study intelligence, controls and regression invariants
+        run: python3 scripts/verify_alo_build64.py
 
       - name: Archive exact Build 63 patched source
         uses: actions/upload-artifact@v4
