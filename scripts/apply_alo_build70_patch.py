@@ -22,6 +22,7 @@ streamer = r'''    private fun streamWebsiteHtml(prompt: String, onChunk: (Strin
         val groqKey = AloSecretStore.get(this, p, "groq")
         val geminiKey = AloSecretStore.get(this, p, "key")
         val failures = StringBuilder()
+        var emittedAny = false
         fun consume(connection: HttpURLConnection, requestBody: JSONObject, parse: (JSONObject) -> String?): String {
             connection.connectTimeout = 15000
             connection.readTimeout = 120000
@@ -62,11 +63,11 @@ streamer = r'''    private fun streamWebsiteHtml(prompt: String, onChunk: (Strin
                 connection.setRequestProperty("Authorization", "Bearer " + groqKey)
                 return consume(connection, body) { json ->
                     val delta = json.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("delta")?.opt("content")
-                    if (delta is String) delta else ""
+                    if (delta is String) { emittedAny = true; delta } else ""
                 }
             } catch (e: Exception) {
                 failures.append("Groq stream: ").append(e.message ?: "error").append("; ")
-                if (websiteBuildCancelled) throw e
+                if (websiteBuildCancelled || emittedAny) throw e
             }
         }
         if (geminiKey.isNotBlank()) {
@@ -82,11 +83,13 @@ streamer = r'''    private fun streamWebsiteHtml(prompt: String, onChunk: (Strin
                         val parts = json.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
                         val out = StringBuilder()
                         for (i in 0 until parts.length()) out.append(parts.optJSONObject(i)?.optString("text").orEmpty())
-                        out.toString()
+                        val text = out.toString()
+                        if (text.isNotEmpty()) emittedAny = true
+                        text
                     }
                 } catch (e: Exception) {
                     failures.append(model).append(": ").append(e.message ?: "error").append("; ")
-                    if (websiteBuildCancelled) throw e
+                    if (websiteBuildCancelled || emittedAny) throw e
                 }
             }
         }
@@ -135,11 +138,12 @@ new = '''    private fun generateWebsite(title: String, brief: String, slug: Str
                 val raw = streamWebsiteHtml(prompt) { chunk ->
                     streamed.append(chunk)
                     val count = streamed.length
+                    val partialSnapshot = streamed.toString()
                     ui.post {
                         if (sequence == websiteBuildSequence && websiteBuildRunning) {
                             htmlEditor?.append(chunk)
                             updateWebsiteBuildUi(sequence, "● Live code stream · লেখা আসছে", count, true)
-                            val partial = streamed.toString()
+                            val partial = partialSnapshot
                             if (partial.contains("<html", true) && partial.contains("</body>", true))
                                 htmlPreview?.loadDataWithBaseURL("https://alo.local/", cleanStreamedHtml(partial), "text/html", "UTF-8", null)
                         }
