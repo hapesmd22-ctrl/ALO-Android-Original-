@@ -12,6 +12,7 @@ on:
       - ".github/workflows/alo-build60-natural-leda-voice.yml"
       - ".github/workflows/alo-build62-live-camera-study-assistant.yml"
       - ".github/workflows/alo-build63-live-camera-streaming.yml"
+      - ".github/workflows/alo-build64-live-study-streaming-upgrade.yml"
       - "scripts/apply_alo_build63_patch.py
       - "scripts/apply_alo_build64_patch.py""
       - "scripts/verify_alo_build63.py
