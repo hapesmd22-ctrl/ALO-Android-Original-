@@ -1,5 +1,6 @@
 name: ALO Build 73 Website Project Management APK
 # Build72 verifier assertion corrected
+# Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
