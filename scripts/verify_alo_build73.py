@@ -34,3 +34,4 @@ failed=[k for k,v in checks.items() if not v]
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 print(f"Build73 verifier: {len(checks)-len(failed)}/{len(checks)} passed")
 if failed: raise SystemExit("Build73 verification failed: "+", ".join(failed))
+# Build73 CI trigger: run only after both patch and verifier files are present.
