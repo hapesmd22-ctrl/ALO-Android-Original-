@@ -634,3 +634,5 @@ jobs:
 # Build60 CI trigger after workflow registration on main.
 
 # Build61 salam-first greeting, creator entry, natural voice and dynamic Home version.
+
+# Trigger Build61 CI after registration on main.
