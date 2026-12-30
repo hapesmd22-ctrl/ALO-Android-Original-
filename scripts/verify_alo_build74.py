@@ -25,3 +25,5 @@ failed=[k for k,v in checks.items() if not v]
 for k,v in checks.items():print(("PASS " if v else "FAIL ")+k)
 print(f"Build74 verifier: {len(checks)-len(failed)}/{len(checks)} passed")
 if failed:raise SystemExit("Build74 verification failed: "+", ".join(failed))
+
+# Registered Build74 verifier trigger after workflow activation.
