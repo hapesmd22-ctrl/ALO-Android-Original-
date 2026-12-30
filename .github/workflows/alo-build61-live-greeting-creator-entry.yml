@@ -1,4 +1,4 @@
-name: ALO Build 61 Natural Leda Voice Experience APK
+name: ALO Build 60 Natural Leda Voice Experience APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -9,8 +9,11 @@ on:
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
-      - ".github/workflows/alo-build61-natural-leda-voice.yml"
+      - ".github/workflows/alo-build60-natural-leda-voice.yml"
+      - ".github/workflows/alo-build61-live-greeting-creator-entry.yml"
+      - "scripts/apply_alo_build60_patch.py"
       - "scripts/apply_alo_build61_patch.py"
+      - "scripts/verify_alo_build60.py"
       - "scripts/verify_alo_build61.py"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
@@ -455,10 +458,10 @@ jobs:
       - name: Verify Build 59 intelligence, performance and regression invariants
         run: python3 scripts/verify_alo_build59.py
 
-      - name: Apply Build 61 Natural Leda Voice Experience
-        run: python3 scripts/apply_alo_build61_patch.py
-      - name: Verify Build 61 voice quality and regression invariants
-        run: python3 scripts/verify_alo_build61.py
+      - name: Apply Build 60 Natural Leda Voice Experience
+        run: python3 scripts/apply_alo_build60_patch.py
+      - name: Verify Build 60 voice quality and regression invariants
+        run: python3 scripts/verify_alo_build60.py
 
       - name: Apply Build 61 Live Greeting, Creator Entry and Home Version
         run: python3 scripts/apply_alo_build61_patch.py
@@ -582,7 +585,7 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 61 APK
+      - name: Upload Build 60 APK
         uses: actions/upload-artifact@v4
         with:
           name: ALO-Build-61-Live-Greeting-Creator-Entry-APK
@@ -626,8 +629,8 @@ jobs:
 
 # Build59 CI trigger after workflow registration on main.
 
-# Build61 natural Leda voice delivery and Live prosody pipeline.
+# Build60 natural Leda voice delivery and Live prosody pipeline.
 
-# Build61 CI trigger after workflow registration on main.
+# Build60 CI trigger after workflow registration on main.
 
 # Build61 salam-first greeting, creator entry, natural voice and dynamic Home version.
