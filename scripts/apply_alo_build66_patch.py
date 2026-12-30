@@ -114,3 +114,5 @@ s=once(s,"        if (appearanceStyle == 39) {\n            drawPremiumOrbitalGl
 src.write_text(s,encoding="utf-8")
 gradle.write_text(g,encoding="utf-8")
 print("Build66: two separate living cosmic bubble styles added")
+
+# Build66 CI activation: native Canvas animations, no external media assets.
