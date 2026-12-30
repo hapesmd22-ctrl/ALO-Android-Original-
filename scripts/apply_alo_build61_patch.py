@@ -52,7 +52,7 @@ s = s[:start] + welcome + s[end:]
 # Only touch a UI expression that explicitly renders the old version label.
 patterns = [
     (r'(\bText\s*\(\s*(?:text\s*=\s*)?)"7\.0"(?=\s*[,\)])', r'\1BuildConfig.VERSION_NAME'),
-    (r'(\bText\s*\(\s*(?:text\s*=\s*)?)"Version 7\.0"(?=\s*[,\)])', r'\1"Version ${BuildConfig.VERSION_NAME}'),
+    (r'(\bText\s*\(\s*(?:text\s*=\s*)?)"Version 7\.0"(?=\s*[,\)])', r'\1"Version \${BuildConfig.VERSION_NAME}"'),
 ]
 patched = 0
 for pattern, replacement in patterns:
