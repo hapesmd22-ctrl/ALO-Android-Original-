@@ -21,6 +21,7 @@ on:
       - "scripts/verify_alo_build65.py"
       - "scripts/apply_alo_build66_patch.py"
       - "scripts/verify_alo_build66.py"
+      - ".github/workflows/alo-build66-living-cosmic-bubbles.yml"
       - "scripts/apply_alo_build60_patch.py"
       - "scripts/apply_alo_build61_patch.py"
       - "scripts/apply_alo_build62_patch.py"
