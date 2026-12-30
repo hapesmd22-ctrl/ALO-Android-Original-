@@ -22,9 +22,12 @@ g = once(g, 'versionName = "61.0-Live-Greeting-Creator-Entry"',
 s = once(s, "class LiveService : Service() {\n    companion object {\n",
          "class LiveService : Service() {\n    companion object {\n        @Volatile private var activeInstance: LiveService? = null\n        fun sendCameraJpeg(base64: String): Boolean {\n            if (base64.isBlank() || base64.length > 1800000) return false\n            val service = activeInstance ?: return false\n            if (!service.run || !service.ready || service.inMandatoryBreak) return false\n            service.sendProactivePrompt(\"শিক্ষামূলক Live Camera থেকে ব্যবহারকারীর অনুরোধে একটি স্থির ছবি পাঠানো হয়েছে। ছবির বইয়ের লেখা, অঙ্ক, চিত্র বা বিষয়বস্তু যতটা স্পষ্ট দেখা যায় ততটাই বিশ্লেষণ করো। অঙ্ক ধাপে ধাপে সমাধান করে ফল পুনরায় যাচাই করো। ছবি বা লেখা অস্পষ্ট হলে অনুমান না করে কোন অংশটি অস্পষ্ট তা জানাও।\")\n            val payload = JSONObject().put(\"realtimeInput\", JSONObject().put(\"video\", JSONObject()\n                .put(\"mimeType\", \"image/jpeg\").put(\"data\", base64)))\n            return service.send(payload.toString())\n        }\n",
          "LiveService camera sender")
-s = once(s, "    private var ws: WebSocket? = null\n",
-         "    override fun onCreate() { super.onCreate(); activeInstance = this }\n    override fun onDestroy() { if (activeInstance === this) activeInstance = null; super.onDestroy() }\n\n    private var ws: WebSocket? = null\n",
-         "LiveService lifecycle")
+s = once(s, "    override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {\n",
+         "    override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {\n        activeInstance = this\n",
+         "LiveService active instance registration")
+s = once(s, "    override fun onDestroy() { if (run) stopAll(true); super.onDestroy() }",
+         "    override fun onDestroy() { if (activeInstance === this) activeInstance = null; if (run) stopAll(true); super.onDestroy() }",
+         "LiveService active instance cleanup")
 s = once(s, '        root.addView(btn("▣  Live Screen Share", CARD) { if (gl) shareScreen() else toast("আগে Gemini Live Conversation শুরু করো") }, lp(6))',
          '        root.addView(btn("📷  Live Camera · Study Assistant", CARD) {\n            if (!gl) { toast("আগে Gemini Live Conversation শুরু করো"); return@btn }\n            startActivity(Intent(this, LiveCameraStudyActivity::class.java))\n        }, lp(6))\n        root.addView(btn("▣  Live Screen Share", CARD) { if (gl) shareScreen() else toast("আগে Gemini Live Conversation শুরু করো") }, lp(6))',
          "Live Camera entry")
