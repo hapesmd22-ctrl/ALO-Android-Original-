@@ -162,9 +162,11 @@ ui=r'''
 '''
 s=once(s,'    private fun websiteProjects(): JSONArray =',ui+'\n    private fun websiteProjects(): JSONArray =',"workspace UI methods")
 s=once(s,'''        panel.addView(btn("＋ নতুন Website brief", AC) { promptWebsite(false) }, lp(6))
+        panel.addView(btn("⇩ সব Website-এর Full Backup Export", CARD) { exportAllWebsiteProjectsZip() }, lp(4))
 
         val saved = websiteProjects()
 ''','''        panel.addView(btn("＋ নতুন Website brief", AC) { promptWebsite(false) }, lp(6))
+        panel.addView(btn("⇩ সব Website-এর Full Backup Export", CARD) { exportAllWebsiteProjectsZip() }, lp(4))
         panel.addView(btn("🧩 Multi-file Project Workspace", CARD) { showDevelopmentWorkspace() }, lp(6))
 
         val saved = websiteProjects()
