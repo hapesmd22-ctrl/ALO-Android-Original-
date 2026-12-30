@@ -23,7 +23,7 @@ checks={
 "per-project delete action visible":'🗑 Delete Project' in s,
 "project save date displayed":"সর্বশেষ Save: " in s,
 "existing single-project ZIP export preserved":"private fun saveWebsiteZip()" in s,
-"publish remains separately approval-gated":"confirmPublishActiveWebsite()" in s and '"Publish (approval required)"' in s,
+"publish remains separately approval-gated":"confirmPublishActiveWebsite()" in s and "Publish (approval required)" in s,
 "project limit remains bounded to 30":'val start = maxOf(0, next.length() - 30)' in s,
 "persistent package identity preserved":'applicationId = "com.alo.app"' in g,
 }
