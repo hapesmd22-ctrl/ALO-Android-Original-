@@ -1,4 +1,4 @@
-name: ALO Build 70 Live Code Streaming Studio APK
+name: ALO Build 71 True Live Website Preview APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -28,6 +28,8 @@ on:
       - "scripts/apply_alo_build69_patch.py"
       - "scripts/verify_alo_build69.py"
       - "scripts/apply_alo_build70_patch.py"
+      - "scripts/apply_alo_build71_patch.py"
+      - "scripts/verify_alo_build71.py"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build67-voice-synced-face-bubble.yml"
@@ -569,6 +571,12 @@ jobs:
       - name: Verify Build 70 live streaming and preserved features
         run: python3 scripts/verify_alo_build70.py
 
+      - name: Apply Build 71 true live Website Preview
+        run: python3 scripts/apply_alo_build71_patch.py
+
+      - name: Verify Build 71 incremental preview and preserved features
+        run: python3 scripts/verify_alo_build71.py
+
       - name: Archive exact Build70 source
         uses: actions/upload-artifact@v4
         with:
@@ -697,7 +705,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='81' versionName='70.0-Live-Code-Streaming-Studio'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='82' versionName='71.0-True-Live-Website-Preview'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -706,10 +714,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 70 APK
+      - name: Upload Build 71 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-70-Live-Code-Streaming-Studio-APK
+          name: ALO-Build-71-True-Live-Website-Preview-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
