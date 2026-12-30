@@ -1,17 +1,30 @@
-name: ALO Build 60 Natural Leda Voice Experience APK
+name: ALO Build 65 Bengali Reading OCR Teacher APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - alo-build-60-natural-leda-voice
+      - alo-build-65-bengali-reading-ocr-teacher
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
       - ".github/workflows/alo-build60-natural-leda-voice.yml"
+      - ".github/workflows/alo-build62-live-camera-study-assistant.yml"
+      - ".github/workflows/alo-build63-live-camera-streaming.yml"
+      - ".github/workflows/alo-build64-live-study-streaming-upgrade.yml"
+      - "scripts/apply_alo_build63_patch.py"
+      - "scripts/apply_alo_build64_patch.py"
+      - "scripts/verify_alo_build63.py"
+      - "scripts/verify_alo_build64.py"
+      - "scripts/apply_alo_build65_patch.py"
+      - "scripts/verify_alo_build65.py"
       - "scripts/apply_alo_build60_patch.py"
+      - "scripts/apply_alo_build61_patch.py"
+      - "scripts/apply_alo_build62_patch.py"
       - "scripts/verify_alo_build60.py"
+      - "scripts/verify_alo_build61.py"
+      - "scripts/verify_alo_build62.py"
       - ".github/workflows/alo-build48-performance-reliability.yml"
       - ".github/workflows/alo-build44-youtube-whatsapp-reliability.yml"
       - "scripts/apply_alo_build44_patch.py"
@@ -460,6 +473,63 @@ jobs:
       - name: Verify Build 60 voice quality and regression invariants
         run: python3 scripts/verify_alo_build60.py
 
+      - name: Apply Build 62 Live Greeting, Creator Entry and Home Version
+        run: python3 scripts/apply_alo_build61_patch.py
+      - name: Verify Build 62 features and all preserved settings
+        run: python3 scripts/verify_alo_build61.py
+
+      - name: Apply Build 62 Live Camera Study Assistant
+        run: python3 scripts/apply_alo_build62_patch.py
+
+      - name: Verify Build 62 camera, education and regression invariants
+        run: python3 scripts/verify_alo_build62.py
+
+      - name: Apply Build 63 Live Camera Streaming
+        run: python3 scripts/apply_alo_build63_patch.py
+
+      - name: Verify Build 63 live streaming and regression invariants
+        run: python3 scripts/verify_alo_build63.py
+
+      - name: Apply Build 64 Live Study and Streaming Controls
+        run: python3 scripts/apply_alo_build64_patch.py
+
+      - name: Verify Build 64 study intelligence, controls and regression invariants
+        run: python3 scripts/verify_alo_build64.py
+
+      - name: Download pinned Bengali OCR traineddata
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/assets/tessdata
+          curl --fail --location --retry 3 --output app/src/main/assets/tessdata/ben.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ben.traineddata
+          test "$(stat -c%s app/src/main/assets/tessdata/ben.traineddata)" -gt 500000
+          test "$(stat -c%s app/src/main/assets/tessdata/ben.traineddata)" -lt 2000000
+
+      - name: Apply Build 65 Bengali OCR and spelling-first teacher upgrade
+        run: python3 scripts/apply_alo_build65_patch.py
+
+      - name: Verify Build 65 OCR, spelling and preserved features
+        run: python3 scripts/verify_alo_build65.py
+
+      - name: Archive exact Build 63 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build63-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Archive exact Build 62 patched source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build62-Patched-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Archive exact Build 53 patched source
         uses: actions/upload-artifact@v4
         with:
@@ -558,7 +628,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='71' versionName='60.0-Natural-Leda-Voice-Experience'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='76' versionName='65.0-Bengali-Reading-OCR-Teacher'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -567,10 +637,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 60 APK
+      - name: Upload Build 65 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-60-Natural-Leda-Voice-Development-APK
+          name: ALO-Build-65-Bengali-Reading-OCR-Teacher-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
@@ -614,3 +684,9 @@ jobs:
 # Build60 natural Leda voice delivery and Live prosody pipeline.
 
 # Build60 CI trigger after workflow registration on main.
+
+# Build62 salam-first greeting, creator entry, natural voice and dynamic Home version.
+
+# Trigger Build62 CI after registration on main.
+
+# Build64 final compatibility-adjustment verification trigger.
