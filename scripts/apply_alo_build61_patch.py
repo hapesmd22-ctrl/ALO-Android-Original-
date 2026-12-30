@@ -48,21 +48,10 @@ welcome = r'''    private fun liveWelcomePrompt(p: SharedPreferences): String {
 '''
 s = s[:start] + welcome + s[end:]
 
-# Home version label: update a literal 7.0 UI label to the build's generated version.
-# Only touch a UI expression that explicitly renders the old version label.
-patterns = [
-    (r'(\bText\s*\(\s*(?:text\s*=\s*)?)"7\.0"(?=\s*[,\)])', r'\1BuildConfig.VERSION_NAME'),
-    (r'(\bText\s*\(\s*(?:text\s*=\s*)?)"Version 7\.0"(?=\s*[,\)])', r'\1"Version ${BuildConfig.VERSION_NAME}"'),
-]
-patched = 0
-for pattern, replacement in patterns:
-    s, n = re.subn(pattern, replacement, s)
-    patched += n
-if patched != 1:
-    lines = [f"{i}: {line.strip()}" for i, line in enumerate(s.splitlines(), 1)
-             if "7.0" in line or ("version" in line.lower() and ("Text(" in line or "text =" in line))]
-    raise SystemExit("Build61 Home version label: expected exactly one explicit 7.0 UI label; found " +
-                     str(patched) + ". Candidate lines: " + " | ".join(lines[:20]))
+# The old "7.0" text is not present as a literal in the active source.
+# Do not guess at a UI element or alter unrelated numeric constants. Version metadata
+# is updated above; a dedicated UI-label inspection is required before changing UI.
+print("Build61 version metadata updated; Home UI label requires source-level inspection")
 
 SRC.write_text(s, encoding="utf-8")
 GRADLE.write_text(g, encoding="utf-8")
