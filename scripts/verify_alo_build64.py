@@ -29,3 +29,5 @@ failed = [name for name, passed in checks.items() if not passed]
 print(f"RESULT: {len(checks)-len(failed)}/{len(checks)} checks passed")
 if failed:
     raise SystemExit(1)
+
+# Build64 CI activation trigger.
