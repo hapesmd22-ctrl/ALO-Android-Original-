@@ -58,9 +58,9 @@ s = once(s,
 
 # Apply the same unmistakable 3D roll to both A and N premium orbit variants.
 s = once(s,
-'''            letterCamera.rotateY((kotlin.math.sin(spin * .8) * (10.0 + e * 23.0)).toFloat())
-            letterCamera.rotateX((kotlin.math.cos(spin * .63) * (8.0 + e * 17.0)).toFloat())
-            letterCamera.rotateZ((spin * 21.0).toFloat())''',
+'''        letterCamera.rotateY((kotlin.math.sin(spin * .8) * (10.0 + e * 23.0)).toFloat())
+        letterCamera.rotateX((kotlin.math.cos(spin * .63) * (8.0 + e * 17.0)).toFloat())
+        letterCamera.rotateZ((spin * 21.0).toFloat())''',
 '''            letterCamera.rotateY((t * (if (speaking) 112.0 else 25.0) + kotlin.math.sin(spin * .8) * (24.0 + e * 28.0)).toFloat())
             letterCamera.rotateX((t * (if (speaking) -84.0 else 18.0) + kotlin.math.cos(spin * .63) * (20.0 + e * 22.0)).toFloat())
             letterCamera.rotateZ((spin * 78.0).toFloat())''',
