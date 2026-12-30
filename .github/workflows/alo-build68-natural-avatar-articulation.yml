@@ -136,9 +136,12 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - ".github/workflows/alo-build30.yml"
-      - "scripts/apply_alo_build26_patch.py"
-      - "scripts/verify_alo_build26.py"
+      - ".github/workflows/alo-build68-natural-avatar-articulation.yml"
+      - "scripts/apply_alo_build68_patch.py"
+      - "scripts/verify_alo_build68.py"
+      - ".github/workflows/alo-build67-voice-synced-face-bubble.yml"
+      - "scripts/apply_alo_build67_patch.py"
+      - "scripts/verify_alo_build67.py"
 
 permissions:
   contents: read
