@@ -25,6 +25,7 @@ checks={
  "Build54 idle check-in retained":"h.postDelayed(task, 60_000L)" in s,
  "Build53 TTS models retained":"gemini-3.8-flash-tts" in s and "gemini-3.8-flash-lite-tts" in s,
  "Build61 version metadata is updated":"versionCode = 72" in g and 'versionName = "61.0-Live-Greeting-Creator-Entry"' in g,
+ "Home subtitle reads installed app version dynamically":'packageManager.getPackageInfo(packageName, 0).versionName?.substringBefore(".")' in s and 'আমি আলো (v$appVersion), তোমার কণ্ঠসঙ্গী' in s,
 }
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 failed=[k for k,v in checks.items() if not v]
