@@ -16,7 +16,7 @@ checks={
 "updates route to real site:update handler":'[[site:update:$updateSlug|$brief]]' in s,
 "command dispatched into MainActivity tag router":'h.post { onAction?.invoke(tag) }' in s,
 "existing site tool calls generateWebsite":'"new" -> {' in s and 'generateWebsite(title, b, "")' in s,
-"actual stream still required for success":'বাস্তব code chunk না এলে' in s,
+"actual stream still required for success":'code chunk না এলে কাজ চলছে বলবে না' in s,
 "Build71 live preview preserved":"liveWebsitePreviewDocument" in s and "websitePreviewStatusView" in s,
 "Build70 stream provider preserved":"private fun streamWebsiteHtml(prompt: String" in s,
 "Build cancellation preserved":"websiteBuildCancelled = true" in s,
