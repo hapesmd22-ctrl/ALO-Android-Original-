@@ -91,3 +91,5 @@ s = once(s,
 SRC.write_text(s, encoding="utf-8")
 GRADLE.write_text(g, encoding="utf-8")
 print("Build64 additive live study and stream-control patch applied")
+
+# Build65 CI trigger: preserve the Build64 patch while activating the additive OCR teacher pipeline.
