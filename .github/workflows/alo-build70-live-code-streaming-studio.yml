@@ -1,4 +1,5 @@
 name: ALO Build 72 Voice Triggered Website Builder APK
+# Build72 verifier assertion corrected
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
