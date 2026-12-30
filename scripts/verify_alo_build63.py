@@ -26,3 +26,5 @@ for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 failed=[k for k,v in checks.items() if not v]
 print(f"RESULT: {len(checks)-len(failed)}/{len(checks)} checks passed")
 if failed: raise SystemExit(1)
+
+# CI trigger: Build63 streaming regression verification.
