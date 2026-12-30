@@ -1,4 +1,4 @@
-name: ALO Build 60 Natural Leda Voice Experience APK
+name: ALO Build 61 Live Greeting Creator Entry APK
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
 
 on:
@@ -585,7 +585,7 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 60 APK
+      - name: Upload Build 61 APK
         uses: actions/upload-artifact@v4
         with:
           name: ALO-Build-61-Live-Greeting-Creator-Entry-APK
