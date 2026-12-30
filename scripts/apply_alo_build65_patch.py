@@ -28,7 +28,7 @@ if "jitpack.io" not in st:
     pat = r"(dependencyResolutionManagement\s*\{\s*repositories\s*\{)"
     if not re.search(pat, st):
         raise SystemExit("Build65 could not locate dependencyResolutionManagement.repositories")
-    st = re.sub(pat, r'\1\n        maven { url = uri("https://jitpack.io") }', st, count=1)
+    st = re.sub(pat, r'\1\n        maven { url = uri("https://jitpack.io") };', st, count=1)
     settings.write_text(st, encoding="utf-8")
 
 # Use a higher-detail preview when the camera supports it; retain a safe fallback.
