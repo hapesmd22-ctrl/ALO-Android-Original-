@@ -26,6 +26,7 @@ on:
       - "scripts/apply_alo_build68_patch.py"
       - "scripts/verify_alo_build68.py"
       - ".github/workflows/alo-build67-voice-synced-face-bubble.yml"
+      - ".github/workflows/alo-build68-natural-avatar-articulation.yml"
       - "scripts/apply_alo_build60_patch.py"
       - "scripts/apply_alo_build61_patch.py"
       - "scripts/apply_alo_build62_patch.py"
