@@ -1,4 +1,4 @@
-name: ALO Build 74 Multi-File Development Engine APK
+name: ALO Build 75 Secure Backend Foundation APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -10,6 +10,7 @@ on:
       - alo-build-70-live-code-streaming-studio
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
+      - alo-build-75-ai-project-build-foundation
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -40,6 +41,8 @@ on:
       - "scripts/verify_alo_build73.py"
       - "scripts/apply_alo_build74_patch.py"
       - "scripts/verify_alo_build74.py"
+      - "scripts/apply_alo_build75_patch.py"
+      - "scripts/verify_alo_build75.py"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
@@ -607,6 +610,24 @@ jobs:
       - name: Verify Build 74 multi-file workspace and all preserved features
         run: python3 scripts/verify_alo_build74.py
 
+      - name: Apply Build 75 Secure Backend Foundation
+        run: python3 scripts/apply_alo_build75_patch.py
+
+      - name: Verify Build 75 backend security and all preserved features
+        run: python3 scripts/verify_alo_build75.py
+
+      - name: Archive exact Build 75 source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build75-Secure-Backend-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/src/main/java/com/alo/app/AloProjectWorkspace.kt
+            app/src/main/java/com/alo/app/AloProjectBackend.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Archive exact Build 74 multi-file source
         uses: actions/upload-artifact@v4
         with:
@@ -746,7 +767,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='85' versionName='74.0-Multi-File-Development-Engine'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='86' versionName='75.0-Secure-Backend-Foundation'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -755,10 +776,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 74 APK
+      - name: Upload Build 75 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-74-Multi-File-Development-Engine-APK
+          name: ALO-Build-75-Secure-Backend-Foundation-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
