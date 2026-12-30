@@ -16,6 +16,19 @@ checks={
  "Build68 Leda renderer preserved":"private fun drawVoiceFaceBubble(" in s,
  "Build68 expressive mouth preserved":"val articulation" in s and "val vowelShape" in s,
  "three avatar styles preserved":"Voice Face · Leda" in s and "Living Cosmic Bubble · Aurora" in s and "Living Cosmic Bubble · Rose Nebula" in s,
+ "Website Studio UI present":"private fun websiteStudioPanel(): View" in s,
+ "Website editor connected":"htmlEditor = editor" in s,
+ "Website live preview connected":"htmlPreview = preview" in s and "loadDataWithBaseURL(\"https://alo.local/\"" in s,
+ "saved website project list":"websiteProjects()" in s and "সংরক্ষিত Websites" in s,
+ "project open and preview control":"Open / Preview" in s,
+ "project AI update control":"Edit / Update with AI" in s,
+ "project ZIP export/share control":"Export / Share ZIP" in s,
+ "publish requires explicit confirmation":"confirmPublishActiveWebsite()" in s and "Publish নিশ্চিত করো" in s,
+ "voice briefing gates generation":"brief সম্পূর্ণ বোঝো" in s and "ব্যবহারকারী build শুরু করতে সম্মতি" in s,
+ "existing ZIP import preserved":"private fun openProjectZip()" in s,
+ "existing folder import preserved":"private fun openProjectFolder()" in s,
+ "existing project scan preserved":"private fun inspectProject(" in s,
+ "existing GitHub Pages publish preserved":"private fun publishImportedWebsite(" in s,
 }
 for name,ok in checks.items(): print(("PASS " if ok else "FAIL ")+name)
 failed=[k for k,v in checks.items() if not v]
