@@ -600,3 +600,5 @@ jobs:
 # Build59 intelligence and adaptive rendering pipeline.
 
 # Retry Build58 after correcting the A/N camera rotation anchor.
+
+# Build59 CI trigger after workflow registration on main.
