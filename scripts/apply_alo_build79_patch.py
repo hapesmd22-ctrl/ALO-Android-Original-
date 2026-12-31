@@ -64,4 +64,18 @@ s=once(s,'AloProjectDataClient.delete(cfg.projectUrl,cfg.anonKey,t,f)','AloProje
 s=once(s,'AlertDialog.Builder(this).setTitle("Supabase Project Console").setView(box)',
 '''AlertDialog.Builder(this).setTitle("Supabase Project Console · "+(AloProjectAuthStore.load(this,slug)?.email?: "Signed out")).setView(box)''',"backend session status")
 src.write_text(s,encoding="utf-8")
+backend=Path("app/src/main/java/com/alo/app/AloProjectBackend.kt")
+b=backend.read_text(encoding="utf-8")
+b=once(b,'require(!anonKey.contains("service_role",true)){',
+' require(!anonKey.contains("service_role",true)&&!anonKey.startsWith("sb_secret_",true)){',"secret key rejection")
+backend.write_text(b,encoding="utf-8")
+
+auth=Path("app/src/main/java/com/alo/app/AloProjectAuth.kt")
+au=auth.read_text(encoding="utf-8")
+au=once(au,'!key.contains("service_role",true)',
+'!key.contains("service_role",true)&&!key.startsWith("sb_secret_",true)',"Auth secret key rejection")
+au=once(au,'call(base,key,"/auth/v1/logout",null,accessToken)',
+'call(base,key,"/auth/v1/logout",JSONObject(),accessToken)',"logout POST method")
+auth.write_text(au,encoding="utf-8")
+
 print("Build79 unified Database + Storage + Auth session integration applied")
