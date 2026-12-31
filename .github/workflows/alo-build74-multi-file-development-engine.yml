@@ -1,4 +1,4 @@
-name: ALO Build 89 Premium Live Video and SFX APK
+name: ALO Build 90 3D Video Particle Bubble APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -23,6 +23,7 @@ on:
       - alo-build-87-full-capability-upgrade
       - alo-build-88-premium-3d-interface-redesign
       - alo-build-89-premium-live-video-sfx
+      - alo-build-90-3d-particle-video-bubble
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -85,6 +86,9 @@ on:
       - "scripts/verify_alo_build88.py"
       - "scripts/apply_alo_build89_patch.py"
       - "scripts/verify_alo_build89.py"
+      - "scripts/apply_alo_build90_patch.py"
+      - "scripts/verify_alo_build90.py"
+      - "docs/ALO-BUILD-90-3D-VIDEO-PARTICLE-BUBBLE.md"
       - "docs/ALO-BUILD-89-PREMIUM-LIVE-VIDEO-SFX.md"
       - "scripts/inspect_alo_build85_source.py"
       - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
@@ -830,6 +834,12 @@ jobs:
 
       - name: Verify Build 89 embedded media, audio and regression invariants
         run: python3 scripts/verify_alo_build89.py
+
+      - name: Apply Build 90 3D Video Particle Bubble
+        run: python3 scripts/apply_alo_build90_patch.py
+
+      - name: Verify Build 90 bubble animation and all preserved functionality
+        run: python3 scripts/verify_alo_build90.py
 
       - name: Upload Build89 embedded media assets for audit
         uses: actions/upload-artifact@v4
