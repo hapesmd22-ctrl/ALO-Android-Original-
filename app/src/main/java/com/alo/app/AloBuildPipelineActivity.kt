@@ -99,9 +99,10 @@ class AloBuildPipelineActivity:Activity(){
   val flags=if(Build.VERSION.SDK_INT>=28)PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
   val info=packageManager.getPackageArchiveInfo(file.absolutePath,flags)?:error("APK metadata পড়া যায়নি")
   require(info.packageName=="com.alo.app"){"APK package identity mismatch"}
-  require(info.longVersionCode==91L){"APK versionCode mismatch"}
+  val versionCode=if(Build.VERSION.SDK_INT>=28)info.longVersionCode else info.versionCode.toLong()
+  require(versionCode==91L){"APK versionCode mismatch"}
   require(info.versionName=="80.0-Voice-Controlled-Development-Studio"){"APK versionName mismatch"}
-  val signatures=if(Build.VERSION.SDK_INT>=28)info.signingInfo?.apkContentsSigners else @Suppress("DEPRECATION") info.signatures
+  val signatures=if(Build.VERSION.SDK_INT>=28)info.signingInfo?.apkContentsSigners else info.signatures
   val cert=signatures?.firstOrNull()?.toByteArray()?:error("APK signing certificate পাওয়া যায়নি")
   val digest=MessageDigest.getInstance("SHA-256").digest(cert).joinToString(""){"%02x".format(it)}
   require(digest=="0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac"){"APK signing identity mismatch"}
