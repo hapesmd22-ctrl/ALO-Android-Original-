@@ -1,0 +1,15 @@
+{
+  "title": "ALO Build81 Smoke Test",
+  "slug": "alo-build81-smoke-test",
+  "kind": "android_app",
+  "createdAt": 1798717279959,
+  "updatedAt": 1798717279959,
+  "files": [
+    "settings.gradle.kts",
+    "build.gradle.kts",
+    "app/build.gradle.kts",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/alo/smoketest/MainActivity.kt"
+  ],
+  "fileCount": 5
+}
