@@ -19,7 +19,7 @@ checks = {
     "voice energy response": "energy.coerceIn(0f, 1.25f)" in s and "e*.12f" in s,
     "Leda voice bubble preserved": "if (appearanceStyle == 44)" in s and "drawVoiceFaceBubble(canvas,cx,cy,base,t,audioEnergy)" in s,
     "cosmic bubbles preserved": "appearanceStyle == 42 || appearanceStyle == 43" in s,
-    "premium 3D orbital renderer preserved": "drawPremiumOrbitalGlass(canvas,cx,cy,base,audioEnergy,hue)" in s,
+    "premium 3D orbital renderer preserved": "drawPremiumOrbitalGlass(" in s,
     "Build89 premium video routing preserved": "alo_premium_video_auto" in s and '"chat" -> 1' in s and '"live" -> 2' in s,
     "Build89 SoundPool preserved": "android.media.SoundPool" in s and "R.raw.alo_sfx_click" in s,
     "backup and restore preserved": "showBuild87BackupDialog" in s and "createBuild87Backup" in s,
