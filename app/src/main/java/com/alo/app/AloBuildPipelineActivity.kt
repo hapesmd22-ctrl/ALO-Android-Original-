@@ -38,7 +38,7 @@ class AloBuildPipelineActivity:Activity(){
   root.addView(saveButton)
   status=label(if(AloBuildPipeline.hasToken(this))"GitHub Token সংরক্ষিত · Android Keystore" else "প্রথমে GitHub Token সংরক্ষণ করো")
   root.addView(status)
-  runButton=Button(this).apply{text="GitHub Actions Build চালাও";isEnabled=AloBuildPipeline.hasToken(this);setOnClickListener{startBuild()}}
+  runButton=Button(this).apply{text="GitHub Actions Build চালাও";isEnabled=AloBuildPipeline.hasToken(this@AloBuildPipelineActivity);setOnClickListener{startBuild()}}
   root.addView(runButton)
   downloadButton=Button(this).apply{text="Verified APK ডাউনলোড";isEnabled=false;setOnClickListener{downloadApk()}}
   root.addView(downloadButton)
