@@ -86,8 +86,13 @@ manifest.write_text(m,encoding="utf-8")
 
 src=Path("app/src/main/java/com/alo/app/AloV6.kt")
 s=src.read_text(encoding="utf-8")
-s=once(s,'.setNeutralButton("Config মুছুন"){_,_->try{AloProjectBackend.clear(this,slug);toast("Backend config মুছে ফেলা হয়েছে")}catch(_:Exception){toast("Config মুছতে ব্যর্থ")}}',
-'''.setPositiveButton("Storage Manager"){_,_->startActivity(android.content.Intent(this,AloProjectStorageActivity::class.java).putExtra("project_slug",slug))}
-            .setNeutralButton("Config মুছুন"){_,_->try{AloProjectBackend.clear(this,slug);toast("Backend config মুছে ফেলা হয়েছে")}catch(_:Exception){toast("Config মুছতে ব্যর্থ")}}''',"Storage Manager entry")
+marker='private fun showProjectBackendConsole'
+if marker not in s: raise SystemExit("Build77 console function missing")
+head,tail=s.split(marker,1)
+old='.setNeutralButton("Config মুছুন"){_,_->try{AloProjectBackend.clear(this,slug);toast("Backend config মুছে ফেলা হয়েছে")}catch(_:Exception){toast("Config মুছতে ব্যর্থ")}}'
+if tail.count(old)!=1: raise SystemExit("Build77 console-only button anchor mismatch")
+tail=tail.replace(old,'''.setPositiveButton("Storage Manager"){_,_->startActivity(android.content.Intent(this,AloProjectStorageActivity::class.java).putExtra("project_slug",slug))}
+            .setNeutralButton("Config মুছুন"){_,_->try{AloProjectBackend.clear(this,slug);toast("Backend config মুছে ফেলা হয়েছে")}catch(_:Exception){toast("Config মুছতে ব্যর্থ")}}''',1)
+s=head+marker+tail
 src.write_text(s,encoding="utf-8")
 print("Build77 Storage Manager implementation applied")
