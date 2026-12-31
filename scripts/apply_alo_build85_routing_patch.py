@@ -51,7 +51,7 @@ replace_once(activity,
  'require(info.versionName=="85.0-New-Year-Celebration-Edition"){"APK versionName mismatch"}',
  "APK versionName")
 replace_once(activity,
- 'alo-build83-verify.apk',
+ 'alo-build81-verify.apk',
  'alo-build85-verify.apk',
  "verification temp filename")
 gradle="app/build.gradle.kts"
