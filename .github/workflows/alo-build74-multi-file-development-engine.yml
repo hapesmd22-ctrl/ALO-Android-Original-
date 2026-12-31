@@ -56,6 +56,8 @@ on:
       - "scripts/verify_alo_build79.py"
       - "scripts/apply_alo_build80_patch.py"
       - "scripts/verify_alo_build80.py"
+      - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
