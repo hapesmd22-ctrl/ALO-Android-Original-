@@ -1,4 +1,4 @@
-name: ALO Build 87 Full Capability Upgrade APK
+name: ALO Build 88 Premium 3D Interface Redesign APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -21,6 +21,7 @@ on:
       - alo-build-85-new-year-celebration
       - alo-build-86-repeat-new-year-mode
       - alo-build-87-full-capability-upgrade
+      - alo-build-88-premium-3d-interface-redesign
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -79,6 +80,8 @@ on:
       - "scripts/verify_alo_build86.py"
       - "scripts/apply_alo_build87_patch.py"
       - "scripts/verify_alo_build87.py"
+      - "scripts/apply_alo_build88_patch.py"
+      - "scripts/verify_alo_build88.py"
       - "scripts/inspect_alo_build85_source.py"
       - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
       - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
@@ -777,6 +780,12 @@ jobs:
       - name: Verify Build 87 intelligence, backup, security and preserved identity
         run: python3 scripts/verify_alo_build87.py
 
+      - name: Apply Build 88 Premium 3D Interface Redesign
+        run: python3 scripts/apply_alo_build88_patch.py
+
+      - name: Verify Build 88 3D interface and all preserved functionality
+        run: python3 scripts/verify_alo_build88.py
+
       - name: Upload Build 86 offline video assets for audit
         uses: actions/upload-artifact@v4
         with:
@@ -971,7 +980,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='98' versionName='87.0-AI-Voice-Studio-Backup-Security'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='99' versionName='88.0-Premium-3D-Interface-Redesign'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -980,10 +989,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build87 APK
+      - name: Upload Build88 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build87-Full-Capability-Upgrade-APK
+          name: ALO-Build88-Premium-3D-Interface-Redesign-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
