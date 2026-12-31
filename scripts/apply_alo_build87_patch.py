@@ -178,7 +178,7 @@ pipeline = 'app/src/main/java/com/alo/app/AloBuildPipeline.kt'
 once(pipeline, 'BRANCH="alo-build-86-repeat-new-year-mode"', 'BRANCH="alo-build-87-full-capability-upgrade"', 'Build Studio branch')
 once(pipeline, 'ALO-Build86-Repeating-New-Year-Mode-APK', 'ALO-Build87-Full-Capability-Upgrade-APK', 'Build Studio artifact')
 activity = 'app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt'
-once(activity, 'ALO-Build86-Repeating-New-Year-Mode.apk', 'ALO-Build87-Full-Capability-Upgrade.apk', 'Build Studio download filename')
+once(activity, 'ALO-Build85-New-Year-Celebration-Edition.apk', 'ALO-Build87-Full-Capability-Upgrade.apk', 'Build Studio download filename')
 once(activity, 'Build86 APK Download সম্পন্ন', 'Build87 APK Download সম্পন্ন', 'Build Studio completion label')
 once(activity, 'require(versionCode==97L){"APK versionCode mismatch"}', 'require(versionCode==98L){"APK versionCode mismatch"}', 'Build Studio versionCode verifier')
 once(activity, 'require(info.versionName=="86.0-Repeating-New-Year-Mode"){"APK versionName mismatch"}', 'require(info.versionName=="87.0-AI-Voice-Studio-Backup-Security"){"APK versionName mismatch"}', 'Build Studio versionName verifier')
