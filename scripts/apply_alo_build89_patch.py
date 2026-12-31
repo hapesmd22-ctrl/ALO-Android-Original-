@@ -3,12 +3,11 @@ import re
 
 ROOT = Path(".")
 def once(path, old, new, label):
-    p = ROOT / path
-    s = p.read_text(encoding="utf-8")
+    global s
     count = s.count(old)
     if count != 1:
         raise SystemExit(f"Build89 {label}: expected exactly one anchor, found {count}")
-    p.write_text(s.replace(old, new, 1), encoding="utf-8")
+    s = s.replace(old, new, 1)
 
 gradle = ROOT / "app/build.gradle.kts"
 g = gradle.read_text(encoding="utf-8")
