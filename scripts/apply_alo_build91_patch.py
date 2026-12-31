@@ -40,7 +40,7 @@ renderer = r'''    private fun draw3DVideoParticleBubble(canvas: Canvas, cx: Flo
             cycle < .34 -> 0f
             cycle < .48 -> ((cycle - .34) / .14).toFloat()
             cycle < .76 -> 1f
-            else -> (1f - (cycle - .76f) / .24f).coerceIn(0f, 1f)
+            else -> (1.0 - (cycle - .76) / .24).toFloat().coerceIn(0f, 1f)
         }
         val assembly = (1f - burst).coerceIn(0f, 1f)
         val travelX = kotlin.math.sin(t * .43).toFloat() * base * .38f
@@ -128,7 +128,7 @@ renderer = r'''    private fun draw3DVideoParticleBubble(canvas: Canvas, cx: Flo
             val pz = rz2
             val seed = i*12.9898
             val jitter = .5 + .5*kotlin.math.sin(seed)
-            val drift = radius*(1.65 + jitter*1.15 + burst*.55)
+            val drift = radius*(1.65 + jitter*1.15 + burst.toDouble()*.55).toFloat()
             val dustX = px*drift + kotlin.math.sin(t*.8+i*1.7)*radius*.18
             val dustY = py*drift + kotlin.math.cos(t*.63+i*.9)*radius*.16
             val sphereX = px*radius*.98f
