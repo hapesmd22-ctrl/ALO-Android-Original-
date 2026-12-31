@@ -209,7 +209,7 @@ v=Path("app/src/main/java/com/alo/app/AloV6.kt")
 s=v.read_text(encoding="utf-8")
 s=once(s,
 '''else { h.post { startActivity(Intent(this,AloBuildPipelineActivity::class.java)) }; "ALO GitHub Build Studio খোলা হচ্ছে। Token status ও Build controls UI-তে যাচাই করো; কোনো Build শুরু হয়েছে বলে দাবি কোরো না।" }''',
-'''else { h.postDelayed({ try { if(!isFinishing && !isDestroyed) startActivity(Intent(this,AloBuildPipelineActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch(e:Exception) { android.util.Log.e("ALO-LiveStudio","Could not open Live Studio",e) } },500L); "ALO Live Studio খোলা হচ্ছে। Token status ও Build controls UI-তে যাচাই করো; কোনো Build শুরু হয়েছে বলে দাবি কোরো না।" }''',
+'''else { h.postDelayed({ try { startActivity(Intent(this,AloBuildPipelineActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch(e:Exception) { android.util.Log.e("ALO-LiveStudio","Could not open Live Studio",e) } },500L); "ALO Live Studio খোলা হচ্ছে। Token status ও Build controls UI-তে যাচাই করো; কোনো Build শুরু হয়েছে বলে দাবি কোরো না।" }''',
 "voice Live Studio lifecycle guard")
 v.write_text(s,encoding="utf-8")
 print("Build83 durable progress, bounded upload, streaming artifact, Live Studio UI and safe voice launch applied")
@@ -240,3 +240,40 @@ qs=qs.replace(".putLong(\"updated\",System.currentTimeMillis()).putString(LOG,bo
 qs=qs.replace(".putLong(\"updated\",System.currentTimeMillis()).apply()",
               ".putLong(\"updated\",System.currentTimeMillis()).commit()")
 q.write_text(qs,encoding="utf-8")
+
+
+# Open Live Studio after the user has explicitly approved project creation.
+v=Path("app/src/main/java/com/alo/app/AloV6.kt")
+vs=v.read_text(encoding="utf-8")
+vs=once(vs,
+'''val meta = AloProjectWorkspace.create(this, title, slug, kind)''',
+'''val meta = AloProjectWorkspace.create(this, title, slug, kind)
+                    h.postDelayed({ try { startActivity(Intent(this,AloBuildPipelineActivity::class.java).putExtra("alo_project_mode",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch(e:Exception) { android.util.Log.e("ALO-LiveStudio","Could not open after project approval",e) } },500L)''',
+"open Live Studio after approved project creation")
+vs=once(vs,"ALO GitHub Build Studio খোলার জন্য dedicated voice function।",
+         "ALO Live Studio খোলার জন্য dedicated voice function; 'লাইভ দেখাও' বা 'Live Studio খোলো' কমান্ডেও ব্যবহার করো।",
+         "Live Studio voice aliases")
+v.write_text(vs,encoding="utf-8")
+
+# Keep the initial start event when the publisher begins its validation.
+u=Path("app/src/main/java/com/alo/app/AloProjectGitHubPublisher.kt")
+us=u.read_text(encoding="utf-8")
+us=once(us,'        AloBuildProgress.reset(c,slug)\n        AloBuildProgress.record(c,"যাচাই","Project ও file list যাচাই হচ্ছে",2)',
+            '        AloBuildProgress.record(c,"যাচাই","Project ও file list যাচাই হচ্ছে",2)',
+            "preserve initial start event")
+u.write_text(us,encoding="utf-8")
+
+# Poll the persisted event log while Live Studio is visible.
+a=Path("app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt")
+asrc=a.read_text(encoding="utf-8")
+asrc=once(asrc,' private val main=Handler(Looper.getMainLooper())',
+''' private val main=Handler(Looper.getMainLooper())
+ private val liveRefresh=object:Runnable{override fun run(){if(!isFinishing){refreshLiveStudio();main.postDelayed(this,1000L)}}}''',
+"live event polling")
+asrc=once(asrc,' override fun onResume(){super.onResume();refreshLiveStudio()}',
+''' override fun onResume(){super.onResume();main.removeCallbacks(liveRefresh);main.post(liveRefresh)}
+ override fun onPause(){main.removeCallbacks(liveRefresh);super.onPause()}''',
+"live event lifecycle")
+asrc=asrc.replace("ALO-Build82-Final-Voice-Development-Studio.apk","ALO-Build83-Durable-Live-Project-Studio.apk")
+asrc=asrc.replace("Build82 APK Download সম্পন্ন","Build83 APK Download সম্পন্ন")
+a.write_text(asrc,encoding="utf-8")
