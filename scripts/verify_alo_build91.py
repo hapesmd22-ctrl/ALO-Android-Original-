@@ -30,6 +30,7 @@ checks={
  "New Year mode preserved":"showNewYearMode()" in s,
  "existing immersive renderer preserved":"AloImmersive3DView" in s,
 }
+print("BACKUP-RELATED RESIDUALS:", [line.strip() for line in s.splitlines() if any(term in line for term in ("createBuild87Backup", "pendingZipBytes", "requestCode == 90"))])
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 print(f"Build91 verifier: {sum(checks.values())}/{len(checks)} PASS")
 if not all(checks.values()): raise SystemExit("Build91 verification failed")
