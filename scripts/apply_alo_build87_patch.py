@@ -63,15 +63,15 @@ methods = r'''    private fun showBuild87BackupDialog() {
         ZipOutputStream(out).use { zip ->
             zip.putNextEntry(ZipEntry("manifest.json")); zip.write(manifest.toString().toByteArray(Charsets.UTF_8)); zip.closeEntry()
             var count = 0
-            roots.forEach { rootName ->
+            roots.forEach rootLoop@ { rootName ->
                 val root = File(filesDir, rootName)
-                if (!root.exists()) return@forEach
+                if (!root.exists()) return@rootLoop
                 val base = root.canonicalFile
-                root.walkTopDown().filter { it.isFile }.forEach { file ->
+                root.walkTopDown().filter { it.isFile }.forEach fileLoop@ { file ->
                     val canonical = file.canonicalFile
-                    if (!canonical.path.startsWith(base.path + File.separator)) return@forEach
+                    if (!canonical.path.startsWith(base.path + File.separator)) return@fileLoop
                     val relative = canonical.relativeTo(base).invariantSeparatorsPath
-                    if (relative.split('/').any { it == ".." || it.isBlank() }) return@forEach
+                    if (relative.split('/').any { it == ".." || it.isBlank() }) return@fileLoop
                     if (++count > 2000) throw IllegalStateException("Backup-এ ২০০০টির বেশি file; আগে Project files কমাও")
                     zip.putNextEntry(ZipEntry("files/$rootName/$relative"))
                     file.inputStream().use { input -> input.copyTo(zip) }
