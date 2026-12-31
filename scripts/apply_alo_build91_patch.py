@@ -198,16 +198,27 @@ GRADLE.write_text(g, encoding="utf-8")
 # Update the app's internal Build Studio dispatcher to target this exact branch/artifact.
 pipeline = ROOT / "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
 p = pipeline.read_text(encoding="utf-8")
-p = once(p, 'BRANCH="alo-build-87-full-capability-upgrade"', 'BRANCH="alo-build-91-secure-settings-living-3d-bubble"', "Build Studio branch")
-p = once(p, 'ALO-Build87-Full-Capability-Upgrade-APK', 'ALO-Build91-Living-3D-Particle-Bubble-APK', "Build Studio artifact")
+p, n = re.subn(r'internal const val BRANCH="[^"]+"',
+               'internal const val BRANCH="alo-build-91-secure-settings-living-3d-bubble"', p, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio branch declaration not found")
+p, n = re.subn(r'if\(o\.optString\("name"\)=="[^"]+"&&!o\.optBoolean\("expired"\)\)',
+               'if(o.optString("name")=="ALO-Build91-Living-3D-Particle-Bubble-APK"&&!o.optBoolean("expired"))', p, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio artifact selector not found")
 pipeline.write_text(p, encoding="utf-8")
 
 activity = ROOT / "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
 a = activity.read_text(encoding="utf-8")
-a = once(a, 'ALO-Build87-Full-Capability-Upgrade.apk', 'ALO-Build91-Living-3D-Particle-Bubble.apk', "Build Studio filename")
-a = once(a, 'Build87 APK Download সম্পন্ন', 'Build91 APK Download সম্পন্ন', "Build Studio completion")
-a = once(a, 'versionCode==98L', 'versionCode==102L', "Build Studio versionCode")
-a = once(a, '87.0-AI-Voice-Studio-Backup-Security', '91.0-Living-3D-Particle-Bubble', "Build Studio versionName")
-a = once(a, 'alo-build87-verify.apk', 'alo-build91-verify.apk', "Build Studio temp filename")
+a, n = re.subn(r'DISPLAY_NAME,"ALO-Build[^"]+\.apk"',
+               'DISPLAY_NAME,"ALO-Build91-Living-3D-Particle-Bubble.apk"', a, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio download filename not found")
+a, n = re.subn(r'Build\d+ APK Download সম্পন্ন',
+               'Build91 APK Download সম্পন্ন', a, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio completion label not found")
+a, n = re.subn(r'versionCode==\d+L', 'versionCode==102L', a, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio versionCode verifier not found")
+a, n = re.subn(r'info\.versionName=="[^"]+"', 'info.versionName=="91.0-Living-3D-Particle-Bubble"', a, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio versionName verifier not found")
+a, n = re.subn(r'alo-build\d+-verify\.apk', 'alo-build91-verify.apk', a, count=1)
+if n != 1: raise SystemExit("Build91 Build Studio temp filename not found")
 activity.write_text(a, encoding="utf-8")
 print("Build91: removed consumer backup/restore and added living 3D burst/reform renderer")
