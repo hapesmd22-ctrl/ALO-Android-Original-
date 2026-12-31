@@ -135,7 +135,7 @@ class AloBuildPipelineActivity:Activity(){
     ZipInputStream(zip.inputStream()).use{z->while(true){val e=z.nextEntry?:break;if(!e.isDirectory&&e.name.endsWith(".apk")){require(apk==null){"Artifact-এ একাধিক APK আছে"};apk=z.readBytes()}}}
     val bytes=apk?:error("Artifact ZIP-এ APK পাওয়া যায়নি")
     verifyApk(bytes)
-    val values=ContentValues().apply{put(MediaStore.Downloads.DISPLAY_NAME,"ALO-Build80-Voice-Controlled-Development-Studio.apk");put(MediaStore.Downloads.MIME_TYPE,"application/vnd.android.package-archive");put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/ALO")}
+    val values=ContentValues().apply{put(MediaStore.Downloads.DISPLAY_NAME,"ALO-Build81-Full-Voice-App-Game-Studio.apk");put(MediaStore.Downloads.MIME_TYPE,"application/vnd.android.package-archive");put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/ALO")}
     val uri=contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values)?:error("Download folder তৈরি করা যায়নি")
     contentResolver.openOutputStream(uri)?.use{it.write(bytes)}?:error("APK file লেখা যায়নি")
     downloaded=uri
@@ -144,13 +144,13 @@ class AloBuildPipelineActivity:Activity(){
   }.start()
  }
  private fun verifyApk(bytes:ByteArray){
-  val file=java.io.File(cacheDir,"alo-build80-verify.apk");file.writeBytes(bytes)
+  val file=java.io.File(cacheDir,"alo-build81-verify.apk");file.writeBytes(bytes)
   val flags=if(Build.VERSION.SDK_INT>=28)PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
   val info=packageManager.getPackageArchiveInfo(file.absolutePath,flags)?:error("APK metadata পড়া যায়নি")
   require(info.packageName=="com.alo.app"){"APK package identity mismatch"}
   val versionCode=if(Build.VERSION.SDK_INT>=28)info.longVersionCode else info.versionCode.toLong()
-  require(versionCode==91L){"APK versionCode mismatch"}
-  require(info.versionName=="80.0-Voice-Controlled-Development-Studio"){"APK versionName mismatch"}
+  require(versionCode==92L){"APK versionCode mismatch"}
+  require(info.versionName=="81.0-Full-Voice-App-Game-Studio"){"APK versionName mismatch"}
   val signatures=if(Build.VERSION.SDK_INT>=28)info.signingInfo?.apkContentsSigners else info.signatures
   val cert=signatures?.firstOrNull()?.toByteArray()?:error("APK signing certificate পাওয়া যায়নি")
   val digest=MessageDigest.getInstance("SHA-256").digest(cert).joinToString(""){"%02x".format(it)}
