@@ -17,3 +17,5 @@ Build90 is an additive upgrade on the user-validated Build89 baseline.
 - Version: 101 / 90.0-3D-Video-Particle-Bubble.
 
 The renderer is an animated, procedural Canvas bubble rather than a prerecorded video texture. This keeps the effect offline and lightweight while giving it continuous video-like motion.
+
+CI metadata and artifact verification are pinned to versionCode 101 and versionName 90.0-3D-Video-Particle-Bubble.
