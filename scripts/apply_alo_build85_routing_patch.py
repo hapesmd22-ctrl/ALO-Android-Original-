@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 def replace_once(path, old, new, label):
     p=Path(path)
@@ -8,10 +9,18 @@ def replace_once(path, old, new, label):
         raise SystemExit(f"Build85 {label}: expected one match, found {count}")
     p.write_text(s.replace(old,new,1),encoding="utf-8")
 
+def replace_regex_once(path, pattern, replacement, label):
+    p=Path(path)
+    s=p.read_text(encoding="utf-8")
+    updated,count=re.subn(pattern,replacement,s,count=1)
+    if count != 1:
+        raise SystemExit(f"Build85 {label}: expected one regex match, found {count}")
+    p.write_text(updated,encoding="utf-8")
+
 pipeline="app/src/main/java/com/alo/app/AloBuildPipeline.kt"
-replace_once(pipeline,
- ' internal const val BRANCH="alo-build-81-full-voice-app-game-studio"; private const val WORKFLOW="alo-build74-multi-file-development-engine.yml"',
- ' internal const val BRANCH="alo-build-85-new-year-celebration"; private const val WORKFLOW="alo-build74-multi-file-development-engine.yml"',
+replace_regex_once(pipeline,
+ r'(\binternal\s+const\s+val\s+BRANCH\s*=\s*)"alo-build-81-full-voice-app-game-studio"',
+ r'\1"alo-build-85-new-year-celebration"',
  "Build Studio dispatch branch")
 replace_once(pipeline,
  'if(o.optString("name")=="ALO-Build-81-Full-Voice-App-Game-Studio-APK"&&!o.optBoolean("expired"))',
