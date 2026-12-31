@@ -1045,7 +1045,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='100' versionName='89.0-Premium-Live-Video-SFX'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='101' versionName='90.0-3D-Video-Particle-Bubble'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1054,10 +1054,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build88 APK
+      - name: Upload Build90 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build89-Premium-Live-Video-SFX-APK
+          name: ALO-Build90-3D-Video-Particle-Bubble-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
