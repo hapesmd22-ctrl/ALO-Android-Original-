@@ -16,8 +16,8 @@ import javax.crypto.spec.GCMParameterSpec
 object AloBuildPipeline {
  private const val PREF="alo_build_pipeline_secure"; private const val TOKEN="github_pat"; private const val ALIAS="alo_build_pipeline_github_pat_v1"
  private const val OWNER="hapesmd22-ctrl"; private const val REPO="ALO-Android-Original-"
- private const val BRANCH="alo-build-80-voice-controlled-development-studio"; private const val WORKFLOW="alo-build74-multi-file-development-engine.yml"
- private const val API="https://api.github.com"
+ internal const val BRANCH="alo-build-81-full-voice-app-game-studio"; private const val WORKFLOW="alo-build74-multi-file-development-engine.yml"
+ internal const val API="https://api.github.com"
  data class Run(val id:Long,val status:String,val conclusion:String,val url:String)
  data class Artifact(val id:Long,val name:String,val expired:Boolean,val url:String)
  private fun key():javax.crypto.SecretKey {
@@ -40,7 +40,7 @@ object AloBuildPipeline {
   val cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,key(),GCMParameterSpec(128,Base64.decode(p[0],Base64.NO_WRAP)))
   return String(cipher.doFinal(Base64.decode(p[1],Base64.NO_WRAP)),Charsets.UTF_8)
  }
- private fun request(c:Context,path:String,method:String="GET",body:String?=null):String {
+ internal fun request(c:Context,path:String,method:String="GET",body:String?=null):String {
   val x=URL(API+path).openConnection() as HttpURLConnection;x.connectTimeout=15000;x.readTimeout=25000;x.requestMethod=method
   x.setRequestProperty("Authorization","Bearer "+token(c));x.setRequestProperty("Accept","application/vnd.github+json");x.setRequestProperty("X-GitHub-Api-Version","2022-11-28")
   if(body!=null){x.doOutput=true;x.setRequestProperty("Content-Type","application/json");x.outputStream.use{it.write(body.toByteArray(Charsets.UTF_8))}}
@@ -55,7 +55,7 @@ object AloBuildPipeline {
  fun latestApkArtifact(c:Context):Artifact? {
   val run=latestRun(c)?:return null;if(run.status!="completed"||run.conclusion!="success")return null
   val a=JSONObject(request(c,"/repos/$OWNER/$REPO/actions/runs/${run.id}/artifacts?per_page=50")).optJSONArray("artifacts")?:return null
-  for(i in 0 until a.length()){val o=a.optJSONObject(i)?:continue;if(o.optString("name")=="ALO-Build-80-Voice-Controlled-Development-Studio-APK"&&!o.optBoolean("expired"))return Artifact(o.optLong("id"),o.optString("name"),false,o.optString("archive_download_url"))}
+  for(i in 0 until a.length()){val o=a.optJSONObject(i)?:continue;if(o.optString("name")=="ALO-Build-81-Full-Voice-App-Game-Studio-APK"&&!o.optBoolean("expired"))return Artifact(o.optLong("id"),o.optString("name"),false,o.optString("archive_download_url"))}
   return null
  }
  fun downloadArtifact(c:Context,id:Long):ByteArray {

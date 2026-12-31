@@ -1,6 +1,7 @@
 package com.alo.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -40,6 +41,7 @@ class AloBuildPipelineActivity:Activity(){
   root.addView(status)
   runButton=Button(this).apply{text="GitHub Actions Build চালাও";isEnabled=AloBuildPipeline.hasToken(this@AloBuildPipelineActivity);setOnClickListener{startBuild()}}
   root.addView(runButton)
+  root.addView(Button(this).apply{text="Upload & Build Android Project";isEnabled=AloBuildPipeline.hasToken(this@AloBuildPipelineActivity);setOnClickListener{startProjectBuild()} })
   downloadButton=Button(this).apply{text="Verified APK ডাউনলোড";isEnabled=false;setOnClickListener{downloadApk()}}
   root.addView(downloadButton)
   root.addView(label("নিরাপত্তা: Token এই ফোনের Android Keystore-এ encrypt করে রাখা হয়। APK কেবল সফল workflow, package/version ও signing certificate যাচাইয়ের পর Download-এ রাখা হবে।",12f))
@@ -76,6 +78,53 @@ class AloBuildPipelineActivity:Activity(){
    finally{polling=false;main.post{runButton.isEnabled=true}}
   }.start()
  }
+
+ private fun startProjectBuild(){
+  if(polling)return
+  val projects=AloProjectWorkspace.projects(this).filter{it.optString("kind")=="android_app"}
+  if(projects.isEmpty()){toast("আগে Workspace-এ Android App Project তৈরি করো");return}
+  val labels=projects.map{it.optString("title")+" · "+it.optString("slug")}.toTypedArray()
+  AlertDialog.Builder(this).setTitle("Android Project বেছে নাও").setItems(labels){_,index->
+   val slug=projects[index].optString("slug")
+   polling=true;runButton.isEnabled=false;downloadButton.isEnabled=false
+   status.text="Project GitHub-এ পাঠানো হচ্ছে…"
+   Thread{
+    try{
+     val commit=AloProjectGitHubPublisher.publish(this,slug)
+     main.post{status.text="GitHub commit তৈরি: "+commit+" · Build অপেক্ষায়…"}
+     var run:AloProjectGitHubPublisher.Run?=null
+     var attempts=0
+     while(attempts<90){
+      Thread.sleep(7000);attempts++
+      run=AloProjectGitHubPublisher.latestRun(this,slug)
+      val current=run
+      if(current!=null&&current.status=="completed")break
+      main.post{status.text=if(current==null)"GitHub Actions workflow অপেক্ষায়…" else "Project Build: "+current.status}
+     }
+     val finalRun=run?:error("Project Build workflow পাওয়া যায়নি")
+     if(finalRun.status!="completed")error("Project Build নির্ধারিত সময়ে শেষ হয়নি: "+finalRun.url)
+     if(finalRun.conclusion!="success")error("Project Build ব্যর্থ: "+finalRun.conclusion+" · "+finalRun.url)
+     val artifact=AloProjectGitHubPublisher.artifact(this,finalRun.id,slug,"android_app")?:error("APK artifact পাওয়া যায়নি")
+     val zip=AloBuildPipeline.downloadArtifact(this,artifact.id)
+     var apk:ByteArray?=null
+     ZipInputStream(zip.inputStream()).use{z->while(true){val e=z.nextEntry?:break;if(!e.isDirectory&&e.name.endsWith(".apk")){require(apk==null){"Artifact-এ একাধিক APK আছে"};apk=z.readBytes()}}}
+     val bytes=apk?:error("Artifact ZIP-এ APK পাওয়া যায়নি")
+     val file=java.io.File(cacheDir,"alo-user-project-"+slug+".apk");file.writeBytes(bytes)
+     val flags=if(Build.VERSION.SDK_INT>=28)PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
+     val info=packageManager.getPackageArchiveInfo(file.absolutePath,flags)?:error("Project APK metadata পড়া যায়নি")
+     require(info.packageName.isNotBlank()&&info.packageName!="com.alo.app"){"Project APK package identity সঠিক নয়"}
+     require((if(Build.VERSION.SDK_INT>=28)info.longVersionCode else info.versionCode.toLong())>0L){"Project APK versionCode সঠিক নয়"}
+     val values=ContentValues().apply{put(MediaStore.Downloads.DISPLAY_NAME,slug+"-debug.apk");put(MediaStore.Downloads.MIME_TYPE,"application/vnd.android.package-archive");put(MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/ALO/Projects")}
+     val uri=contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values)?:error("Download folder তৈরি করা যায়নি")
+     contentResolver.openOutputStream(uri)?.use{it.write(bytes)}?:error("APK file লেখা যায়নি")
+     file.delete()
+     main.post{status.text="Project Build সফল · "+info.packageName+" · Downloads/ALO/Projects";toast("Project APK Download সম্পন্ন");downloadButton.text="Project APK খুলুন";downloadButton.tag=uri;downloadButton.isEnabled=true;downloadButton.setOnClickListener{openDownloaded(uri)}}
+    }catch(e:Exception){main.post{status.text="Project Build error: "+(e.message?:"unknown").take(500);toast("Project Build সম্পন্ন হয়নি")}}
+    finally{polling=false;main.post{runButton.isEnabled=true}}
+   }.start()
+  }.show()
+ }
+
  private fun downloadApk(){
   val id=(downloadButton.tag as? Long)?:return
   downloadButton.isEnabled=false;status.text="GitHub থেকে APK artifact ডাউনলোড হচ্ছে…"

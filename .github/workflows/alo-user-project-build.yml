@@ -1,0 +1,98 @@
+name: ALO User Project Build
+on:
+  push:
+    branches: [alo-build-81-full-voice-app-game-studio]
+    paths: ["user-projects/**"]
+  workflow_dispatch:
+    inputs:
+      project_slug:
+        description: "Project folder under user-projects"
+        required: true
+        type: string
+      project_type:
+        description: "Project type"
+        required: true
+        type: choice
+        options: [android_app, game_2d, web_app]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve project
+        id: project
+        shell: bash
+        env:
+          INPUT_SLUG: ${{ inputs.project_slug }}
+          INPUT_TYPE: ${{ inputs.project_type }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_SLUG:-}" ]; then SLUG="$INPUT_SLUG"; else SLUG="$(git log -1 --pretty=%B | sed -n 's/^ALO-PROJECT://p' | head -n1)"; fi
+          [[ "$SLUG" =~ ^[a-zA-Z0-9_-]{1,60}$ ]]
+          DIR="user-projects/$SLUG"
+          test -s "$DIR/project.json"
+          TYPE="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["kind"])' "$DIR/project.json")"
+          if [ -n "${INPUT_TYPE:-}" ]; then TYPE="$INPUT_TYPE"; fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "type=$TYPE" >> "$GITHUB_OUTPUT"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+      - name: Set up Java 17
+        if: steps.project.outputs.type == 'android_app'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK
+        if: steps.project.outputs.type == 'android_app'
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        if: steps.project.outputs.type == 'android_app'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Build Android project
+        if: steps.project.outputs.type == 'android_app'
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --stacktrace assembleDebug
+          test -n "$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+      - name: Package web app or 2D game
+        if: steps.project.outputs.type == 'web_app' || steps.project.outputs.type == 'game_2d'
+        env:
+          PROJECT_DIR: ${{ steps.project.outputs.dir }}
+          PROJECT_TYPE: ${{ steps.project.outputs.type }}
+          PROJECT_SLUG: ${{ steps.project.outputs.slug }}
+        run: |
+          set -euo pipefail
+          if [ "$PROJECT_TYPE" = "web_app" ]; then
+            cd "$PROJECT_DIR"
+            npm install --no-audit --no-fund
+            npm run build
+            cd -
+            mkdir -p release
+            cp -a "$PROJECT_DIR/dist" "release/$PROJECT_SLUG"
+          else
+            mkdir -p release
+            cp -a "$PROJECT_DIR" "release/$PROJECT_SLUG"
+          fi
+          cd release && zip -qr "$GITHUB_WORKSPACE/$PROJECT_SLUG-project.zip" "$PROJECT_SLUG"
+      - name: Upload Android APK artifact
+        if: steps.project.outputs.type == 'android_app'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-UserProject-${{ steps.project.outputs.slug }}-APK
+          path: ${{ steps.project.outputs.dir }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload web/game package artifact
+        if: steps.project.outputs.type == 'web_app' || steps.project.outputs.type == 'game_2d'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-UserProject-${{ steps.project.outputs.slug }}-Package
+          path: ${{ steps.project.outputs.slug }}-project.zip
+          if-no-files-found: error
+          retention-days: 30
