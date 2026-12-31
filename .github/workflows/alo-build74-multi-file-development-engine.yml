@@ -1,4 +1,4 @@
-name: ALO Build 76 Supabase Database and Storage APK
+name: ALO Build 79 Integrated Supabase Backend APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -12,6 +12,7 @@ on:
       - alo-build-74-development-engine-foundation
       - alo-build-75-ai-project-build-foundation
       - alo-build-76-supabase-database-storage
+      - alo-build-79-integrated-supabase-backend
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -46,6 +47,12 @@ on:
       - "scripts/verify_alo_build75.py"
       - "scripts/apply_alo_build76_patch.py"
       - "scripts/verify_alo_build76.py"
+      - "scripts/apply_alo_build77_patch.py"
+      - "scripts/verify_alo_build77.py"
+      - "scripts/apply_alo_build78_patch.py"
+      - "scripts/verify_alo_build78.py"
+      - "scripts/apply_alo_build79_patch.py"
+      - "scripts/verify_alo_build79.py"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
@@ -625,6 +632,24 @@ jobs:
       - name: Verify Build 76 database, storage and preserved features
         run: python3 scripts/verify_alo_build76.py
 
+      - name: Apply Build 77 Supabase Storage Management
+        run: python3 scripts/apply_alo_build77_patch.py
+
+      - name: Verify Build 77 Storage management and preserved features
+        run: python3 scripts/verify_alo_build77.py
+
+      - name: Apply Build 78 Supabase Auth and encrypted sessions
+        run: python3 scripts/apply_alo_build78_patch.py
+
+      - name: Verify Build 78 Auth sessions and preserved features
+        run: python3 scripts/verify_alo_build78.py
+
+      - name: Apply Build 79 integrated Database, Storage and Auth workflow
+        run: python3 scripts/apply_alo_build79_patch.py
+
+      - name: Verify Build 79 integrated backend and preserved features
+        run: python3 scripts/verify_alo_build79.py
+
       - name: Archive exact Build 76 source
         uses: actions/upload-artifact@v4
         with:
@@ -789,7 +814,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='87' versionName='76.0-Supabase-Database-Storage'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='90' versionName='79.0-Integrated-Supabase-Backend'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -801,7 +826,7 @@ jobs:
       - name: Upload Build 75 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-76-Supabase-Database-Storage-APK
+          name: ALO-Build-79-Integrated-Supabase-Backend-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
