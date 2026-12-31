@@ -213,3 +213,30 @@ s=once(s,
 "voice Live Studio lifecycle guard")
 v.write_text(s,encoding="utf-8")
 print("Build83 durable progress, bounded upload, streaming artifact, Live Studio UI and safe voice launch applied")
+
+
+# Complete Build83 APK identity checks and route project workflow to this branch.
+a=Path("app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt")
+s=a.read_text(encoding="utf-8")
+s=once(s,"require(versionCode==93L)","require(versionCode==94L)","APK versionCode verifier")
+s=once(s,'require(info.versionName=="82.0-Final-Voice-Development-Studio")',
+       'require(info.versionName=="83.0-Durable-Live-Project-Studio")',"APK versionName verifier")
+s=s.replace("ALO-Build81-Full-Voice-App-Game-Studio.apk","ALO-Build83-Durable-Live-Project-Studio.apk")
+s=s.replace("Build80 APK Download সম্পন্ন","Build83 APK Download সম্পন্ন")
+a.write_text(s,encoding="utf-8")
+
+w=Path(".github/workflows/alo-user-project-build.yml")
+ws=w.read_text(encoding="utf-8")
+ws=once(ws,"branches: [alo-build-82-final-voice-development-studio]",
+        "branches: [alo-build-83-durable-live-studio]","project workflow branch")
+w.write_text(ws,encoding="utf-8")
+
+# Persist each event synchronously so the last completed stage survives process death.
+q=Path("app/src/main/java/com/alo/app/AloBuildProgress.kt")
+qs=q.read_text(encoding="utf-8").replace(".putString(LOG,JSONArray().toString()).remove(\"error\").apply()",
+                                           ".putString(LOG,JSONArray().toString()).remove(\"error\").commit()")
+qs=qs.replace(".putLong(\"updated\",System.currentTimeMillis()).putString(LOG,bounded.toString()).apply()",
+              ".putLong(\"updated\",System.currentTimeMillis()).putString(LOG,bounded.toString()).commit()")
+qs=qs.replace(".putLong(\"updated\",System.currentTimeMillis()).apply()",
+              ".putLong(\"updated\",System.currentTimeMillis()).commit()")
+q.write_text(qs,encoding="utf-8")
