@@ -59,13 +59,13 @@ class AloBuildPipelineActivity:Activity(){
     AloBuildPipeline.dispatch(this)
     main.post{status.text="Build request পাঠানো হয়েছে · GitHub Actions run খোঁজা হচ্ছে…"}
     var run:AloBuildPipeline.Run?=null
-    repeat(90){
-     Thread.sleep(7000)
+    var attempts=0
+    while(attempts<90){
+     Thread.sleep(7000);attempts++
      run=AloBuildPipeline.latestRun(this)
-     val r=run
-     if(r!=null&&r.status=="completed")return@repeat
-     main.post{status.text=if(r==null)"GitHub run অপেক্ষায়…" else "GitHub Actions: ${r.status}"}
-     if(r!=null&&r.status=="completed")return@Thread
+     val current=run
+     if(current!=null&&current.status=="completed")break
+     main.post{status.text=if(current==null)"GitHub run অপেক্ষায়…" else "GitHub Actions: ${current.status}"}
     }
     val finalRun=run
     if(finalRun==null||finalRun.status!="completed")throw IllegalStateException("Build status নির্ধারিত সময়ের মধ্যে পাওয়া যায়নি। GitHub Actions থেকে পরে আবার পরীক্ষা করো।")
