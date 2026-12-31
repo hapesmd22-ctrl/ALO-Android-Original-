@@ -1,0 +1,34 @@
+name: ALO Build82 Source Recovery Inspection
+on:
+  push:
+    branches: [alo-build-82-final-voice-development-studio]
+    paths: [.github/workflows/alo-build82-source-inspection.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract original source archive
+        run: |
+          set -euo pipefail
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -d /tmp/alo-source/Alo-android-alo-unified-703
+          find /tmp/alo-source/Alo-android-alo-unified-703 -type f | sort > source-files.txt
+          cat source-files.txt
+          mkdir -p recovered-source
+          cp -a /tmp/alo-source/Alo-android-alo-unified-703/. recovered-source/
+          tar -czf recovered-source.tar.gz -C recovered-source .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build82-Recovered-Original-Source
+          path: |
+            recovered-source.tar.gz
+            source-files.txt
+          if-no-files-found: error
+          retention-days: 30
