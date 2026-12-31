@@ -1,4 +1,4 @@
-name: ALO Build 88 Premium 3D Interface Redesign APK
+name: ALO Build 89 Premium Live Video and SFX APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -22,6 +22,7 @@ on:
       - alo-build-86-repeat-new-year-mode
       - alo-build-87-full-capability-upgrade
       - alo-build-88-premium-3d-interface-redesign
+      - alo-build-89-premium-live-video-sfx
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -82,6 +83,9 @@ on:
       - "scripts/verify_alo_build87.py"
       - "scripts/apply_alo_build88_patch.py"
       - "scripts/verify_alo_build88.py"
+      - "scripts/apply_alo_build89_patch.py"
+      - "scripts/verify_alo_build89.py"
+      - "docs/ALO-BUILD-89-PREMIUM-LIVE-VIDEO-SFX.md"
       - "scripts/inspect_alo_build85_source.py"
       - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
       - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
@@ -786,6 +790,57 @@ jobs:
       - name: Verify Build 88 3D interface and all preserved functionality
         run: python3 scripts/verify_alo_build88.py
 
+      - name: Download and embed licensed Pexels motion backgrounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/res/raw /tmp/alo-build89-media
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/30064802/12896327_2560_1440_60fps.mp4" -o /tmp/alo-build89-media/neon-prism.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/30064799/12896243_2560_1440_60fps.mp4" -o /tmp/alo-build89-media/particle-wave.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/29298412/12634584_1920_1080_30fps.mp4" -o /tmp/alo-build89-media/cosmic-burst.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/36247481/15371954_1920_1080_30fps.mp4" -o /tmp/alo-build89-media/geometry-tunnel.mp4
+          encode_video() {
+            local input="$1"
+            local output="$2"
+            ffmpeg -y -hide_banner -loglevel error -i "$input" -t 8 \
+              -vf "split[bg][fg];[bg]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=24:2,eq=brightness=-0.12:saturation=1.20[bg];[fg]scale=720:1280:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=24,format=yuv420p" \
+              -an -c:v libx264 -profile:v baseline -level 3.1 -preset veryfast -crf 26 -g 48 -movflags +faststart -pix_fmt yuv420p "$output"
+            test -s "$output"
+          }
+          encode_video /tmp/alo-build89-media/neon-prism.mp4 app/src/main/res/raw/alo_video_00.mp4
+          encode_video /tmp/alo-build89-media/particle-wave.mp4 app/src/main/res/raw/alo_video_01.mp4
+          encode_video /tmp/alo-build89-media/cosmic-burst.mp4 app/src/main/res/raw/alo_video_02.mp4
+          encode_video /tmp/alo-build89-media/geometry-tunnel.mp4 app/src/main/res/raw/alo_video_03.mp4
+
+      - name: Generate original premium UI sound effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          RAW="app/src/main/res/raw"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "sine=frequency=820:sample_rate=48000:duration=0.10" -f lavfi -i "sine=frequency=1640:sample_rate=48000:duration=0.10" -filter_complex "[0:a]volume=0.50,afade=t=out:st=0.025:d=0.075[a];[1:a]volume=0.13,afade=t=out:st=0.012:d=0.088[b];[a][b]amix=inputs=2:normalize=0,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_click.wav"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "aevalsrc=0.18*sin(2*PI*(260*t+420*t*t))*exp(-8*t):s=48000:d=0.30" -af "highpass=f=100,lowpass=f=6000,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_transition.wav"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "sine=frequency=659:sample_rate=48000:duration=0.20" -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=0.22" -f lavfi -i "sine=frequency=1109:sample_rate=48000:duration=0.24" -filter_complex "[0:a]volume=0.38,afade=t=out:st=0.12:d=0.08[a];[1:a]volume=0.25,adelay=70|70,afade=t=out:st=0.12:d=0.10[b];[2:a]volume=0.20,adelay=140|140,afade=t=out:st=0.16:d=0.08[c];[a][b][c]amix=inputs=3:normalize=0,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_confirm.wav"
+          test -s "$RAW/alo_sfx_click.wav"
+          test -s "$RAW/alo_sfx_transition.wav"
+          test -s "$RAW/alo_sfx_confirm.wav"
+          sha256sum "$RAW"/alo_video_0[0-3].mp4 "$RAW"/alo_sfx_*.wav
+
+      - name: Apply Build 89 Premium Live Video and SFX
+        run: python3 scripts/apply_alo_build89_patch.py
+
+      - name: Verify Build 89 embedded media, audio and regression invariants
+        run: python3 scripts/verify_alo_build89.py
+
+      - name: Upload Build89 embedded media assets for audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build89-Embedded-Media-Assets
+          path: |
+            app/src/main/res/raw/alo_video_0[0-3].mp4
+            app/src/main/res/raw/alo_sfx_*.wav
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload Build 86 offline video assets for audit
         uses: actions/upload-artifact@v4
         with:
@@ -980,7 +1035,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='99' versionName='88.0-Premium-3D-Interface-Redesign'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='100' versionName='89.0-Premium-Live-Video-SFX'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -992,7 +1047,7 @@ jobs:
       - name: Upload Build88 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build88-Premium-3D-Interface-Redesign-APK
+          name: ALO-Build89-Premium-Live-Video-SFX-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
