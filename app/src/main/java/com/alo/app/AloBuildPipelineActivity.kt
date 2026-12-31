@@ -86,6 +86,10 @@ class AloBuildPipelineActivity:Activity(){
   val labels=projects.map{it.optString("title")+" · "+it.optString("slug")}.toTypedArray()
   AlertDialog.Builder(this).setTitle("Android Project বেছে নাও").setItems(labels){_,index->
    val slug=projects[index].optString("slug")
+   AlertDialog.Builder(this).setTitle("Public GitHub Upload")
+    .setMessage("Project-এর source code তোমার public GitHub repository-তে upload হবে। Password, API key, signing key বা private তথ্য রাখবে না। Upload করে Build চালাতে সম্মতি দাও।")
+    .setNegativeButton("বাতিল",null)
+    .setPositiveButton("Upload & Build"){_,_->
    polling=true;runButton.isEnabled=false;downloadButton.isEnabled=false
    status.text="Project GitHub-এ পাঠানো হচ্ছে…"
    Thread{
@@ -122,6 +126,7 @@ class AloBuildPipelineActivity:Activity(){
     }catch(e:Exception){main.post{status.text="Project Build error: "+(e.message?:"unknown").take(500);toast("Project Build সম্পন্ন হয়নি")}}
     finally{polling=false;main.post{runButton.isEnabled=true}}
    }.start()
+    }.show()
   }.show()
  }
 

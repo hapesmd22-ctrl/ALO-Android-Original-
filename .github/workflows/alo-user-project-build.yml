@@ -31,6 +31,12 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "${INPUT_SLUG:-}" ]; then SLUG="$INPUT_SLUG"; else SLUG="$(git log -1 --pretty=%B | sed -n 's/^ALO-PROJECT://p' | head -n1)"; fi
+          if [ -z "$SLUG" ]; then
+            echo "slug=" >> "$GITHUB_OUTPUT"
+            echo "type=none" >> "$GITHUB_OUTPUT"
+            echo "dir=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           [[ "$SLUG" =~ ^[a-zA-Z0-9_-]{1,60}$ ]]
           DIR="user-projects/$SLUG"
           test -s "$DIR/project.json"

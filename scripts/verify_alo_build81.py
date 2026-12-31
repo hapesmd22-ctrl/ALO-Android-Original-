@@ -17,6 +17,7 @@ checks={
  "workflow run monitor":"alo-user-project-build.yml/runs" in u,
  "artifact retrieval":"actions/runs/" in u and "artifacts" in u,
  "user project UI":"Upload & Build Android Project" in a,
+ "public repository upload confirmation":"Public GitHub Upload" in a and "public GitHub repository" in a,
  "debug APK package checked":"getPackageArchiveInfo" in a,
  "Build81 own APK verifier":"versionCode==92L" in a,
  "persistent signing identity":"0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac" in a,
