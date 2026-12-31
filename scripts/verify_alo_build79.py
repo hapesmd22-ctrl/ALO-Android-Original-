@@ -25,3 +25,5 @@ for k,v in checks.items():print(("PASS " if v else "FAIL ")+k)
 bad=[k for k,v in checks.items() if not v]
 print(f"Build79 verifier: {len(checks)-len(bad)}/{len(checks)} passed")
 if bad:raise SystemExit("Build79 failed: "+", ".join(bad))
+
+# Build79 CI trigger: staged Build77/78/79 checks and final signed APK.
