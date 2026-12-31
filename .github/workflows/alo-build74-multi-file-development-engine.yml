@@ -10,6 +10,7 @@ on:
       - alo-build-70-live-code-streaming-studio
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
+      - alo-build-79-integrated-supabase-backend
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -40,6 +41,12 @@ on:
       - "scripts/verify_alo_build73.py"
       - "scripts/apply_alo_build74_patch.py"
       - "scripts/verify_alo_build74.py"
+      - "scripts/apply_alo_build77_patch.py"
+      - "scripts/verify_alo_build77.py"
+      - "scripts/apply_alo_build78_patch.py"
+      - "scripts/verify_alo_build78.py"
+      - "scripts/apply_alo_build79_patch.py"
+      - "scripts/verify_alo_build79.py"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
