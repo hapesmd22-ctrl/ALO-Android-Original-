@@ -1,4 +1,4 @@
-name: ALO Build 81 Full Voice App and Game Studio APK
+name: ALO Build 82 Final Voice Development Studio APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -15,6 +15,7 @@ on:
       - alo-build-79-integrated-supabase-backend
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
+      - alo-build-82-final-voice-development-studio
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -59,6 +60,11 @@ on:
       - "scripts/verify_alo_build80.py"
       - "scripts/apply_alo_build81_patch.py"
       - "scripts/verify_alo_build81.py"
+      - "scripts/apply_alo_build82_patch.py"
+      - "scripts/verify_alo_build82.py"
+      - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
+      - ".github/workflows/alo-user-project-build.yml"
       - "app/src/main/java/com/alo/app/AloProjectGitHubPublisher.kt"
       - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
       - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
@@ -673,6 +679,12 @@ jobs:
       - name: Verify Build 81 project publishing, build monitoring and preserved features
         run: python3 scripts/verify_alo_build81.py
 
+      - name: Apply Build 82 Voice-First Multi-File Project Studio
+        run: python3 scripts/apply_alo_build82_patch.py
+
+      - name: Verify Build 82 voice project generation and regression invariants
+        run: python3 scripts/verify_alo_build82.py
+
       - name: Archive exact Build 76 source
         uses: actions/upload-artifact@v4
         with:
@@ -837,7 +849,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='92' versionName='81.0-Full-Voice-App-Game-Studio'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='93' versionName='82.0-Final-Voice-Development-Studio'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -849,7 +861,7 @@ jobs:
       - name: Upload Build 81 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-81-Full-Voice-App-Game-Studio-APK
+          name: ALO-Build-82-Final-Voice-Development-Studio-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
