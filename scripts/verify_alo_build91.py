@@ -7,7 +7,7 @@ checks={
  "versionCode 102":"versionCode = 102" in g,
  "Build91 versionName":'versionName = "91.0-Living-3D-Particle-Bubble"' in g,
  "backup Settings entry removed":"Full App Backup & Restore" not in s and "showBuild87BackupDialog" not in s,
- "backup export implementation removed":"createBuild87Backup" not in s and "pendingZipBytes" not in s,
+ "backup export implementation removed":"createBuild87Backup" not in s and "requestCode == 90" not in s,
  "backup restore implementation removed":"restoreBuild87Backup" not in s and "requestCode == 91" not in s,
  "3D particle renderer preserved":"private fun draw3DVideoParticleBubble(" in s,
  "continuous animation":"postInvalidateDelayed(33L)" in s,
@@ -30,7 +30,7 @@ checks={
  "New Year mode preserved":"showNewYearMode()" in s,
  "existing immersive renderer preserved":"AloImmersive3DView" in s,
 }
-print("BACKUP-RELATED RESIDUALS:", [line.strip() for line in s.splitlines() if any(term in line for term in ("createBuild87Backup", "pendingZipBytes", "requestCode == 90"))])
+print("Full-app backup method residuals:", [line.strip() for line in s.splitlines() if any(term in line for term in ("createBuild87Backup", "requestCode == 90", "requestCode == 91"))])
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 print(f"Build91 verifier: {sum(checks.values())}/{len(checks)} PASS")
 if not all(checks.values()): raise SystemExit("Build91 verification failed")
