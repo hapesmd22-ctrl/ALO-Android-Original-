@@ -26,7 +26,6 @@ end = s.find("    override fun onActivityResult(requestCode: Int, resultCode: In
 if start < 0 or end < 0 or end <= start:
     raise SystemExit("Build91 backup methods boundary not found; refusing partial removal")
 s = s[:start] + s[end:]
-s = re.sub(r"(?m)^\s*private var pendingZipBytes:\s*ByteArray\?\s*=\s*null\s*\n", "", s)
 s = re.sub(r"(?s)\s*if \(requestCode == 90\) \{.*?pendingZipBytes = null\s*\}\s*if \(requestCode == 91 && resultCode == RESULT_OK && data\?\.data != null\) \{.*?restoreBuild87Backup\(data\.data!!\)\s*\}\s*", "\n", s)
 if "showBuild87BackupDialog" in s or "createBuild87Backup" in s or "restoreBuild87Backup" in s:
     raise SystemExit("Build91 backup code still reachable after removal")
@@ -129,10 +128,10 @@ renderer = r'''    private fun draw3DVideoParticleBubble(canvas: Canvas, cx: Flo
             val seed = i*12.9898
             val jitter = .5 + .5*kotlin.math.sin(seed)
             val drift = radius*(1.65 + jitter*1.15 + burst.toDouble()*.55).toFloat()
-            val dustX = px*drift + kotlin.math.sin(t*.8+i*1.7)*radius*.18
-            val dustY = py*drift + kotlin.math.cos(t*.63+i*.9)*radius*.16
-            val sphereX = px*radius*.98f
-            val sphereY = py*radius*.98f
+            val dustX = px*drift + kotlin.math.sin(t*.8+i*1.7)*radius.toDouble()*.18
+            val dustY = py*drift + kotlin.math.cos(t*.63+i*.9)*radius.toDouble()*.16
+            val sphereX = (px*radius.toDouble()*.98).toFloat()
+            val sphereY = (py*radius.toDouble()*.98).toFloat()
             val bx = sphereX*(1f-burst) + dustX.toFloat()*burst
             val by = sphereY*(1f-burst) + dustY.toFloat()*burst
             val perspective = (1.15f/(1.55f-pz.toFloat()*.42f)).coerceIn(.55f,1.8f)
