@@ -45,9 +45,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Set up Android SDK
-        if: steps.project.outputs.type == 'android_app'
-        uses: android-actions/setup-android@v3
       - name: Set up Gradle
         if: steps.project.outputs.type == 'android_app'
         uses: gradle/actions/setup-gradle@v4
