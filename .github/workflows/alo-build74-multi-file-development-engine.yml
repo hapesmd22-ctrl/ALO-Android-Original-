@@ -11,6 +11,7 @@ on:
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
       - alo-build-75-ai-project-build-foundation
+      - alo-build-76-supabase-database-storage
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -43,6 +44,8 @@ on:
       - "scripts/verify_alo_build74.py"
       - "scripts/apply_alo_build75_patch.py"
       - "scripts/verify_alo_build75.py"
+      - "scripts/apply_alo_build76_patch.py"
+      - "scripts/verify_alo_build76.py"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
@@ -615,6 +618,25 @@ jobs:
 
       - name: Verify Build 75 backend security and all preserved features
         run: python3 scripts/verify_alo_build75.py
+
+      - name: Apply Build 76 Supabase Database and Storage Integration
+        run: python3 scripts/apply_alo_build76_patch.py
+
+      - name: Verify Build 76 database, storage and preserved features
+        run: python3 scripts/verify_alo_build76.py
+
+      - name: Archive exact Build 76 source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build76-Supabase-Database-Storage-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/src/main/java/com/alo/app/AloProjectWorkspace.kt
+            app/src/main/java/com/alo/app/AloProjectBackend.kt
+            app/src/main/java/com/alo/app/AloProjectDataClient.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
 
       - name: Archive exact Build 75 source
         uses: actions/upload-artifact@v4
