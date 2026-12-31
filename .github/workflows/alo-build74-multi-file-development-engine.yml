@@ -1,4 +1,4 @@
-name: ALO Build 75 Secure Backend Foundation APK
+name: ALO Build 76 Supabase Database and Storage APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -789,7 +789,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='86' versionName='75.0-Secure-Backend-Foundation'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='87' versionName='76.0-Supabase-Database-Storage'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -801,7 +801,7 @@ jobs:
       - name: Upload Build 75 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-75-Secure-Backend-Foundation-APK
+          name: ALO-Build-76-Supabase-Database-Storage-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
