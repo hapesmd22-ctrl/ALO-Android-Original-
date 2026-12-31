@@ -45,4 +45,13 @@ replace_once(activity,
  'alo-build81-verify.apk',
  'alo-build85-verify.apk',
  "verification temp filename")
-print("Build85 Build Studio routing patch applied")
+gradle="app/build.gradle.kts"
+replace_once(gradle,
+ 'versionCode = 95',
+ 'versionCode = 96',
+ "versionCode")
+replace_once(gradle,
+ 'versionName = "84.0-Shared-GitHub-Token-Integration"',
+ 'versionName = "85.0-New-Year-Celebration-Edition"',
+ "versionName")
+print("Build85 Build Studio routing and version patch applied")
