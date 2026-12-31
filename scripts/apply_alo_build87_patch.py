@@ -182,5 +182,5 @@ once(activity, 'ALO-Build85-New-Year-Celebration-Edition.apk', 'ALO-Build87-Full
 once(activity, 'Build86 APK Download সম্পন্ন', 'Build87 APK Download সম্পন্ন', 'Build Studio completion label')
 once(activity, 'require(versionCode==97L){"APK versionCode mismatch"}', 'require(versionCode==98L){"APK versionCode mismatch"}', 'Build Studio versionCode verifier')
 once(activity, 'require(info.versionName=="86.0-Repeating-New-Year-Mode"){"APK versionName mismatch"}', 'require(info.versionName=="87.0-AI-Voice-Studio-Backup-Security"){"APK versionName mismatch"}', 'Build Studio versionName verifier')
-once(activity, 'alo-build86-verify.apk', 'alo-build87-verify.apk', 'Build Studio temp filename')
+once(activity, 'alo-build85-verify.apk', 'alo-build87-verify.apk', 'Build Studio temp filename')
 print('Build87 additive intelligence, backup/restore and Build Studio patch applied')
