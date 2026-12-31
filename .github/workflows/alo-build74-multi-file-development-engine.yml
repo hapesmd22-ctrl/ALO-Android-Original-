@@ -19,6 +19,7 @@ on:
       - alo-build-83-durable-live-studio
       - alo-build-84-shared-github-token
       - alo-build-85-new-year-celebration
+      - alo-build-86-repeat-new-year-mode
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -71,6 +72,7 @@ on:
       - "scripts/verify_alo_build84.py"
       - "scripts/apply_alo_build85_routing_patch.py"
       - "scripts/verify_alo_build85_routing.py"
+      - "scripts/inspect_alo_build86_source.py"
       - "scripts/inspect_alo_build85_source.py"
       - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
       - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
@@ -742,6 +744,17 @@ jobs:
 
       - name: Verify Build 85 routing and preserved signing identity
         run: python3 scripts/verify_alo_build85_routing.py
+
+      - name: Capture exact Build86 application source for additive integration
+        run: python3 scripts/inspect_alo_build86_source.py
+
+      - name: Upload exact Build86 application source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build86-Exact-Application-Source
+          path: /tmp/alo-build86-source/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Inspect Build 85 app integration points
         run: python3 scripts/inspect_alo_build85_source.py
