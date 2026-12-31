@@ -30,3 +30,5 @@ bad=[k for k,v in checks.items() if not v]
 for k,v in checks.items(): print(("PASS " if v else "FAIL ")+k)
 print(f"Build76 verifier: {len(checks)-len(bad)}/{len(checks)} passed")
 if bad: raise SystemExit("Build76 verification failed: "+", ".join(bad))
+
+# CI retry after correcting Build76 workflow APK identity assertions.
