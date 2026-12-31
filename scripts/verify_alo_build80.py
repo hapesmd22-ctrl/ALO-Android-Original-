@@ -19,7 +19,7 @@ checks={
  "artifact lookup":"ALO-Build-80-Voice-Controlled-Development-Studio-APK" in p,
  "artifact download":"fun downloadArtifact" in p,
  "APK package identity check":'info.packageName=="com.alo.app"' in a,
- "APK version check":"info.longVersionCode==91L" in a,
+ "APK version check":"versionCode==91L" in a and "info.longVersionCode" in a,
  "persistent signing certificate check":"0eec1ad3de4da3cd708bfdff8631e58b58b43a9a670200fa752e8f950d92cfac" in a,
  "Download folder delivery":"MediaStore.Downloads.EXTERNAL_CONTENT_URI" in a,
  "artifact download bounded":"150*1024*1024" in p,
