@@ -1,0 +1,50 @@
+name: ALO Build95 source inspection
+on:
+  push:
+    branches:
+      - alo-build-95-performance-smart-experience
+    paths:
+      - ".github/workflows/alo-build95-source-inspection.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract Build94 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+          mkdir -p /tmp/alo-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-source
+          test -f /tmp/alo-source/Alo-android-alo-unified-703/app/src/main/java/com/alo/app/AloV6.kt
+      - name: Inspect mood, prompt and Live Voice integration points
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=/tmp/alo-source/Alo-android-alo-unified-703/app/src/main/java/com/alo/app/AloV6.kt
+          OUT=build95-source-inspection.txt
+          {
+            echo "Build94 source inspection"
+            echo "Source: app/src/main/java/com/alo/app/AloV6.kt"
+            echo "Lines: $(wc -l < "$SRC")"
+            echo
+            echo "=== Mood / romantic / companion symbols ==="
+            grep -nEi 'mood|romantic|girlfriend|companion|personality|flirt' "$SRC" | head -n 240 || true
+            echo
+            echo "=== Live / voice / prompt symbols ==="
+            grep -nEi 'live.?voice|gemini.?live|speechrecognizer|texttospeech|system.?instruction|system.?prompt|prompt' "$SRC" | head -n 300 || true
+          } | tee "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build95-Source-Inspection
+          path: build95-source-inspection.txt
+          if-no-files-found: error
+          retention-days: 7
