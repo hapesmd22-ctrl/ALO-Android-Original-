@@ -1128,7 +1128,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='107' versionName='96.0-Voice-Device-Control'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='108' versionName='97.0-Advanced-Voice-Device-Intelligence'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
