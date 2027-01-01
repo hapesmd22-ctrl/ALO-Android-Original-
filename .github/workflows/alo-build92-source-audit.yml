@@ -33,9 +33,22 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/audit_alo_build92_source.py /tmp/alo-build92-source/Alo-android-alo-unified-703 | tee ALO-BUILD92-SOURCE-AUDIT.txt
+      - name: Collect focused source files for manual review
+        run: |
+          set -euo pipefail
+          SRC=/tmp/alo-build92-source/Alo-android-alo-unified-703
+          mkdir -p build92-review-source
+          for file in app/src/main/java/com/alo/app/AloV6.kt app/src/main/java/com/alo/app/EntryActivity.kt app/src/main/java/com/alo/app/AloGameActivity.kt app/src/main/java/com/alo/app/LiveOfficeView.kt app/src/main/java/com/alo/app/LiveOffice3DView.kt app/build.gradle.kts app/src/main/AndroidManifest.xml database.rules.json; do
+            if [ -f "$SRC/$file" ]; then
+              mkdir -p "build92-review-source/$(dirname "$file")"
+              cp "$SRC/$file" "build92-review-source/$file"
+            fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: ALO-Build92-ReadOnly-Source-Audit
-          path: ALO-BUILD92-SOURCE-AUDIT.txt
+          path: |
+            ALO-BUILD92-SOURCE-AUDIT.txt
+            build92-review-source/
           if-no-files-found: error
           retention-days: 30
