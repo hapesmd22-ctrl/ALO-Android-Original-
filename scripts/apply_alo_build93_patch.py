@@ -17,6 +17,10 @@ if entry.count("c.connectTimeout = 12000; c.readTimeout = 15000") != 2:
 entry = entry.replace("c.connectTimeout = 12000; c.readTimeout = 15000",
                       "c.connectTimeout = 4000; c.readTimeout = 6000")
 
+# Match both the one permitted email and the permanent Auth UID.
+entry = once(entry, 'val isFixedAdmin = authEmail.equals("mdhapes60@gmail.com", ignoreCase = true)',
+             'val isFixedAdmin = authEmail.equals("mdhapes60@gmail.com", ignoreCase = true) &&\n            userId == "9073839e-db71-4c6f-8242-c7cfb96dde35"', "fixed Admin Auth UID")
+
 # A temporary network outage must not erase the user's saved session or trap the app on a spinner.
 old = '''            ui.post { if (refreshed) enterApp() else { clearSession(); showLogin() } }'''
 new = '''            ui.post {
