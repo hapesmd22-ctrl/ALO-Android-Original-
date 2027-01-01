@@ -23,3 +23,5 @@ for name, ok in checks.items():
 print(f"Build97 verifier: {sum(checks.values())}/{len(checks)} PASS")
 if not all(checks.values()):
     raise SystemExit("Build97 verification failed")
+
+# Build97 CI retrigger after APK metadata assertion update.
