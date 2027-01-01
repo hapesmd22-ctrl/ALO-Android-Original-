@@ -19,6 +19,19 @@ end = main.find("private fun send(text: String)", start)
 if start < 0 or end < 0:
     raise SystemExit("Build97 could not locate the Build96 local command router")
 router = main[start:end]
+multi_anchor = "        fun announce(message: String) { agentSay(message) }\n\n"
+multi_code = r"""        val commandParts = raw.split(
+            Regex("\\s+(?:এবং|তারপর|এরপর|and then|then)\\s+", RegexOption.IGNORE_CASE)
+        ).map { it.trim() }.filter { it.isNotEmpty() }
+        if (commandParts.size > 1) {
+            val outcomes = commandParts.map { handleLocalPhoneCommand(it) }
+            announce(if (outcomes.all { it }) "একাধিক কমান্ড সম্পন্ন করেছি।" else "কিছু নির্দেশ বুঝতে পারিনি; সেগুলো আলাদা করে বলো।")
+            return true
+        }
+
+"""
+if multi_anchor in router and "val commandParts = raw.split" not in router:
+    router = once(router, multi_anchor, multi_anchor + multi_code, "multi-command interpretation")
 if "captureScreenshot(applicationContext)" not in router:
     additions = r'''
         if (text in setOf("স্ক্রিনশট", "স্ক্রিনশট নাও", "স্ক্রিনশট তোলো", "screenshot", "take screenshot", "capture screen")) {
