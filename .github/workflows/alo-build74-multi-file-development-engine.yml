@@ -18,6 +18,7 @@ on:
       - alo-build-95-performance-smart-experience
       - alo-build-96-voice-device-control
       - alo-build-97-advanced-voice-device-intelligence
+      - alo-build-98-reliable-voice-quick-controls
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -67,6 +68,7 @@ on:
       - "scripts/verify_alo_build96.py"
       - "scripts/apply_alo_build97_patch.py"
       - "scripts/verify_alo_build97.py"
+      - "scripts/inspect_alo_build98_source.py"
       - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
       - "scripts/apply_alo_build75_patch.py"
       - "scripts/verify_alo_build75.py"
@@ -923,6 +925,17 @@ jobs:
 
       - name: Verify Build 97 features and preserved functionality
         run: python3 scripts/verify_alo_build97.py
+
+      - name: Audit exact Build98 source integration points
+        run: python3 scripts/inspect_alo_build98_source.py
+
+      - name: Upload Build98 source audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build98-Source-Audit
+          path: /tmp/alo-build98-source-audit.txt
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload Build89 embedded media assets for audit
         uses: actions/upload-artifact@v4
