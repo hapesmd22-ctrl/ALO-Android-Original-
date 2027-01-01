@@ -104,9 +104,22 @@ main = once(main, global_anchor, global_add, "notification shade state verifier"
 
 # 2. Strengthen existing Hey ALO service; preserve foreground-service opt-in and add Hey Hello.
 start = main.find("class WakeWordService : Service()")
-end = main.find("class LiveService : Service()", start)
-if start < 0 or end < 0:
-    raise SystemExit("Build98 could not locate WakeWordService / LiveService boundaries")
+brace_start = main.find("{", start)
+if start < 0 or brace_start < 0:
+    raise SystemExit("Build98 could not locate WakeWordService class body")
+depth = 0
+end = -1
+for pos in range(brace_start, len(main)):
+    if main[pos] == "{":
+        depth += 1
+    elif main[pos] == "}":
+        depth -= 1
+        if depth == 0:
+            end = pos + 1
+            break
+if end < 0:
+    raise SystemExit("Build98 could not find the end of WakeWordService")
+
 wake = r'''class WakeWordService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
@@ -330,7 +343,7 @@ class AloQuickSettingsTileService : TileService() {
                     }
                 }
             }
-            try { camera?.registerTorchCallback(callback, main) } catch (_: Exception) {}
+            try { camera?.registerTorchCallback(callback ?: return, main) } catch (_: Exception) {}
         }
         renderTile()
     }
