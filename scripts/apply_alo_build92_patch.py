@@ -49,7 +49,7 @@ s = once(s, "    override fun onCreate(b: Bundle?) {", helper + "    override fu
 s = once(s, "    private fun show(t: String) {",
         "    private fun show(t: String) {\n        if (t == \"auth\" || !hasSupabaseSession()) {\n            launchSecureEntry()\n            return\n        }",
         "fail-closed screen navigation guard")
-s, n = re.subn(r'"auth"\\s*->\\s*authView\\(\\)\\s*;?\\s*', "", s)
+s, n = re.subn(r'"auth"\s*->\s*authView\(\)\s*;?\s*', "", s)
 if n != 1:
     raise SystemExit(f"Build92 local auth screen route: expected one route, found {n}")
 
