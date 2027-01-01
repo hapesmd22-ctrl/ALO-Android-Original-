@@ -71,21 +71,48 @@ s, n = re.subn(r'(?m)^\s*row\([^\n]*adminCompanionDialog\(\)[^\n]*\n', "", s)
 if n != 1:
     raise SystemExit(f"Build92 private companion settings row: expected one row, found {n}")
 def remove_class_member(source, name):
-    # Remove only the named class member. Do not delete unrelated helpers between
-    # companion methods and moodDialog (the previous broad range removed Bubble UI helpers).
-    pattern = re.compile(r"(?m)^    private fun " + re.escape(name) + r"\\b")
+    # Remove exactly one Kotlin member by balanced braces; preserve adjacent helpers.
+    pattern = re.compile(r"(?m)^    private fun " + re.escape(name) + r"\s*\(")
     match = pattern.search(source)
     if not match:
-        print(f"Build92 diagnostic: private fun {name} not found")
-        raise SystemExit(f"Build92 companion member missing: {name}")
+        print(f"Build92 diagnostic: private fun {name} not found; already absent")
+        return source
     start = match.start()
-    next_member = re.search(
-        r"(?m)^    (?:(?:private|internal|public|protected|override)\\s+)?"
-        r"(?:fun|val|var|class|object|companion\\s+object|enum\\s+class|data\\s+class|interface)\\b",
-        source[match.end():],
-    )
-    end = match.end() + next_member.start() if next_member else len(source)
-    return source[:start] + source[end:]
+    brace = source.find("{", match.end())
+    equals = source.find("=", match.end())
+    newline = source.find("\n", match.end())
+    if equals >= 0 and (brace < 0 or equals < brace) and (newline < 0 or equals < newline):
+        end = newline if newline >= 0 else len(source)
+        return source[:start] + source[end:]
+    if brace < 0:
+        raise SystemExit(f"Build92 cannot find body for {name}")
+    depth = 0
+    in_string = False
+    escaped = False
+    for i in range(brace, len(source)):
+        ch = source[i]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                end = i + 1
+                while end < len(source) and source[end] in " \t":
+                    end += 1
+                if end < len(source) and source[end] == "\n":
+                    end += 1
+                return source[:start] + source[end:]
+    raise SystemExit(f"Build92 unmatched braces while removing {name}")
 
 for member in ("adminCompanionEnabled", "adminCompanionPrompt", "adminCompanionDialog"):
     s = remove_class_member(s, member)
