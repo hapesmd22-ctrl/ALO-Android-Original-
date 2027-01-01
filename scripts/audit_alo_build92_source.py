@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Read-only Build92 source inventory; reports authorization and renderer touchpoints."""
+"""Read-only Build92 source inventory; reports authorization and renderer touchpoints.
+
+The report is a discovery aid; it never treats keyword presence as proof of security.
+"""
 from pathlib import Path
 import re
 import sys
