@@ -8,6 +8,7 @@ on:
       - "Alo-android-alo-unified-703.zip"
       - "scripts/audit_alo_build92_source.py"
       - ".github/workflows/alo-build92-source-audit.yml"
+      - "docs/ALO-BUILD-93-STARTUP-ADMIN-FIX.md"
 
 permissions:
   contents: read
@@ -17,38 +18,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify source archive
+      - name: Verify and extract source archive
         run: |
           set -euo pipefail
           test -s Alo-android-alo-unified-703.zip
           echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
           unzip -t Alo-android-alo-unified-703.zip
-      - name: Extract source without modifying repository
-        run: |
-          set -euo pipefail
           mkdir -p /tmp/alo-build92-source
           unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-build92-source
           test -d /tmp/alo-build92-source/Alo-android-alo-unified-703
-      - name: Inventory Admin, Auth, Bubble and lifecycle touchpoints
-        run: |
-          set -euo pipefail
-          python3 scripts/audit_alo_build92_source.py /tmp/alo-build92-source/Alo-android-alo-unified-703 | tee ALO-BUILD92-SOURCE-AUDIT.txt
-      - name: Collect focused source files for manual review
+      - name: Collect focused startup and Admin source for manual review
         run: |
           set -euo pipefail
           SRC=/tmp/alo-build92-source/Alo-android-alo-unified-703
           mkdir -p build92-review-source
-          for file in app/src/main/java/com/alo/app/AloV6.kt app/src/main/java/com/alo/app/EntryActivity.kt app/src/main/java/com/alo/app/AloGameActivity.kt app/src/main/java/com/alo/app/LiveOfficeView.kt app/src/main/java/com/alo/app/LiveOffice3DView.kt app/build.gradle.kts app/src/main/AndroidManifest.xml database.rules.json; do
-            if [ -f "$SRC/$file" ]; then
-              mkdir -p "build92-review-source/$(dirname "$file")"
-              cp "$SRC/$file" "build92-review-source/$file"
-            fi
+          for file in app/src/main/java/com/alo/app/EntryActivity.kt app/src/main/java/com/alo/app/AloV6.kt app/src/main/AndroidManifest.xml app/build.gradle.kts; do
+            test -f "$SRC/$file"
+            mkdir -p "build92-review-source/$(dirname "$file")"
+            cp "$SRC/$file" "build92-review-source/$file"
           done
+          grep -n -E 'onCreate|showLogin|sync|refresh|role|profiles|loading|Progress|Thread|Handler|timeout|connectTimeout|readTimeout' "$SRC/app/src/main/java/com/alo/app/EntryActivity.kt" > ALO-BUILD93-ENTRY-AUDIT.txt || true
       - uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build92-ReadOnly-Source-Audit
+          name: ALO-Build93-Startup-Admin-Source-Review
           path: |
-            ALO-BUILD92-SOURCE-AUDIT.txt
+            ALO-BUILD93-ENTRY-AUDIT.txt
             build92-review-source/
           if-no-files-found: error
           retention-days: 30
