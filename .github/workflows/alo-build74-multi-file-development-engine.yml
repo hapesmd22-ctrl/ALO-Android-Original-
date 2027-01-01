@@ -1,6 +1,6 @@
 name: ALO Build 92 Admin Security and Auth Guard APK
 # Build 92 source-context diagnostics trigger.
-# Build92 patch now removes only companion members and preserves Bubble UI helper functions.
+# Build92 Kotlin member matcher corrected to use balanced-brace removal without deleting adjacent helpers.
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
