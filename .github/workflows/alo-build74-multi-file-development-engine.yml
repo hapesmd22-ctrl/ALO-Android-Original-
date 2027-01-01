@@ -17,6 +17,7 @@ on:
       - alo-build-79-integrated-supabase-backend
       - alo-build-95-performance-smart-experience
       - alo-build-96-voice-device-control
+      - alo-build-97-advanced-voice-device-intelligence
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -64,6 +65,8 @@ on:
       - "scripts/verify_alo_build95.py"
       - "scripts/apply_alo_build96_patch.py"
       - "scripts/verify_alo_build96.py"
+      - "scripts/apply_alo_build97_patch.py"
+      - "scripts/verify_alo_build97.py"
       - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
       - "scripts/apply_alo_build75_patch.py"
       - "scripts/verify_alo_build75.py"
@@ -915,6 +918,12 @@ jobs:
       - name: Verify Build 96 phone commands and preserved features
         run: python3 scripts/verify_alo_build96.py
 
+      - name: Apply Build 97 screenshot and notification controls
+        run: python3 scripts/apply_alo_build97_patch.py
+
+      - name: Verify Build 97 features and preserved functionality
+        run: python3 scripts/verify_alo_build97.py
+
       - name: Upload Build89 embedded media assets for audit
         uses: actions/upload-artifact@v4
         with:
@@ -1131,7 +1140,7 @@ jobs:
       - name: Upload Build96 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build96-Voice-Device-Control-APK
+          name: ALO-Build97-Advanced-Voice-Device-Intelligence-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
