@@ -1,0 +1,247 @@
+from pathlib import Path
+import re
+
+ROOT = Path(".")
+SRC = ROOT / "app/src/main/java/com/alo/app/AloV6.kt"
+ENTRY = ROOT / "app/src/main/java/com/alo/app/EntryActivity.kt"
+GRADLE = ROOT / "app/build.gradle.kts"
+
+def once(text, old, new, label):
+    n = text.count(old)
+    if n != 1:
+        raise SystemExit(f"Build92 {label}: expected exactly one anchor, found {n}")
+    return text.replace(old, new, 1)
+
+s = SRC.read_text(encoding="utf-8")
+e = ENTRY.read_text(encoding="utf-8")
+g = GRADLE.read_text(encoding="utf-8")
+
+# Build92 advances exactly one version from the user-validated Build91 baseline.
+g = once(g, "versionCode = 102", "versionCode = 103", "versionCode")
+g = once(g, 'versionName = "91.0-Living-3D-Particle-Bubble"',
+         'versionName = "92.0-Admin-Security-Auth-Guard"', "versionName")
+
+# Remove the obsolete on-device account store. It must never mint a local Admin role.
+start = s.find("    private fun localAccounts(): JSONArray = try {")
+end = s.find("    private fun settingsView(): View {", start)
+if start < 0 or end < 0 or end <= start:
+    raise SystemExit("Build92 local-auth block boundary not found; refusing partial removal")
+s = s[:start] + s[end:]
+
+# MainActivity can only be entered with the Supabase session established by EntryActivity.
+helper = '''    private fun hasSupabaseSession(): Boolean {
+        val auth = getSharedPreferences("alo_auth", MODE_PRIVATE)
+        val accessToken = auth.getString("access_token", "").orEmpty()
+        val authUid = auth.getString("user_id", "").orEmpty()
+        val appUid = p.getString("uid", "").orEmpty()
+        return p.getBoolean("localSession", false) && accessToken.isNotBlank() &&
+            authUid.isNotBlank() && appUid.isNotBlank() && authUid == appUid
+    }
+
+    private fun launchSecureEntry() {
+        startActivity(Intent(this, EntryActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))
+        finish()
+    }
+
+'''
+s = once(s, "    override fun onCreate(b: Bundle?) {", helper + "    override fun onCreate(b: Bundle?) {", "secure entry helper insertion")
+s = once(s,
+'''        if (!p.getBoolean("localSession", false) || (p.getString("uid", "") ?: "").isNotBlank().not()) show("auth") else { show("home"); showLaunchExperience() }''',
+'''        if (!hasSupabaseSession()) {
+            launchSecureEntry()
+            return
+        }
+        show("home")
+        showLaunchExperience()''',
+"entry-only startup gate")
+s = once(s,
+'''        val destination = if (t != "auth" && (!p.getBoolean("localSession", false) || (p.getString("uid", "") ?: "").isBlank())) "auth" else t''',
+'''        if (t == "auth" || !hasSupabaseSession()) {
+            launchSecureEntry()
+            return
+        }
+        val destination = t''',
+"entry-only navigation gate")
+s = once(s,
+'''        val screen = when (destination) { "auth" -> authView(); "chat" -> chatView();''',
+'''        val screen = when (destination) { "chat" -> chatView();''',
+"remove local auth screen route")
+
+# Remove the age-inappropriate private companion mode and its prompt injection.
+s = once(s,
+'''            *(if (p.getString("role", "user") == "admin") arrayOf(
+                row("🔒 Secret Admin Companion", if (adminCompanionEnabled()) "চালু · শুধু Admin" else "বন্ধ · ব্যক্তিগত companion mode") { adminCompanionDialog() },
+                
+            ) else emptyArray()),
+''',
+"",
+"remove private companion settings row")
+start = s.find("    private fun adminCompanionEnabled(): Boolean =")
+end = s.find("    private fun moodDialog() {", start)
+if start < 0 or end < 0 or end <= start:
+    raise SystemExit("Build92 companion method boundary not found; refusing partial removal")
+s = s[:start] + s[end:]
+if s.count("adminCompanionPrompt() + ") != 2:
+    raise SystemExit("Build92 expected two companion prompt injections")
+s = s.replace("adminCompanionPrompt() + ", "")
+
+# Keep mood choices age-appropriate and migrate existing saved selections to neutral friend mode.
+for mood, label in [("রোমান্টিক", "romantic mood"), ("গার্লফ্রেন্ড", "girlfriend mood")]:
+    s, n = re.subn(r'(?m)^\s*"' + mood + r'" to .*\n', "", s)
+    if n != 1:
+        raise SystemExit(f"Build92 {label}: expected one mood entry, found {n}")
+s = s.replace('p.getString("mood", "রোমান্টিক") ?: "রোমান্টিক"', 'p.getString("mood", "বন্ধু") ?: "বন্ধু"')
+s = s.replace('p.getString("mood", "রোমান্টিক")', 'p.getString("mood", "বন্ধু")')
+s = once(s,
+'''        p = getSharedPreferences("alo", MODE_PRIVATE)
+''',
+'''        p = getSharedPreferences("alo", MODE_PRIVATE)
+        if (p.getString("mood", "বন্ধু") in setOf("রোমান্টিক", "গার্লফ্রেন্ড")) {
+            p.edit().putString("mood", "বন্ধু").apply()
+        }
+''',
+"legacy mood migration")
+
+# Remove romantic/girlfriend-specific speech routing and Live Voice roleplay direction.
+s = once(s, '        val girlfriend = p.getString("mood", "") == "গার্লফ্রেন্ড"\n', "", "remove girlfriend TTS flag")
+s = once(s, "        else if (girlfriend) { tts.setSpeechRate(0.96f); tts.setPitch(1.18f) }\n", "", "remove girlfriend TTS pitch")
+s = once(s, "            else if (girlfriend) putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 0.92f)\n", "", "remove girlfriend TTS volume")
+s = once(s, '        val romantic = mood == "গার্লফ্রেন্ড" || listOf("রোমান্টিক", "ভালোবাসার", "আদর করে", "মিষ্টি করে").any { lower.contains(it) }\n', "", "remove romantic TTS classification")
+s = once(s, '            romantic || mood == "রোমান্টিক" -> "বাংলায় নরম, মিষ্টি, স্নেহপূর্ণ ও আন্তরিক স্বরে বলো। কোমল স্বরের ওঠানামা এবং স্বাভাবিক ছোট বিরতি রাখো; অতিরিক্ত নাটকীয় হবে না। "\n', "", "remove romantic TTS style")
+s = once(s, '            mood == "গার্লফ্রেন্ড" -> "বাংলাদেশি তরুণীর স্বাভাবিক, উষ্ণ, মিষ্টি ও কাছের মানুষের মতো কণ্ঠে বলো। কথার আবেগ অনুযায়ী যত্নশীল কোমলতা, playful teasing বা হালকা অভিমানের স্বর বদলাবে; একঘেয়ে পড়বে না, স্বাভাবিক ছোট বিরতি ও নরম হাসির আভাস রাখবে। "\n', "", "remove girlfriend TTS style")
+s = once(s, '                "গার্লফ্রেন্ড" -> at.setVolume(0.96f)\n', "", "remove girlfriend PCM volume")
+s = once(s, '                            if (chosen == "গার্লফ্রেন্ড" && gl) agentSay("বর্তমান Live session-এ পুরো নির্দেশনা নিতে Live বন্ধ করে আবার চালু করো।")\n', "", "remove girlfriend Live notification")
+s, n = re.subn(r'(?m)^\s*val girlfriendDirection = .*\n', "", s)
+if n != 1:
+    raise SystemExit(f"Build92 remove Live companion direction: expected one line, found {n}")
+s, n = re.subn(r'(?m)^\s*"রোমান্টিক", "গার্লফ্রেন্ড" -> .*\n', "", s)
+if n != 1:
+    raise SystemExit(f"Build92 remove Live romantic voice branch: expected one line, found {n}")
+s = once(s, "        val instruction = baseInstruction + ghostDirection + girlfriendDirection + moodVoiceDirection",
+        "        val instruction = baseInstruction + ghostDirection + moodVoiceDirection",
+        "remove Live companion direction assembly")
+s = once(s,
+'''            "মুড বদলাতে [[mood:গার্লফ্রেন্ড]] / [[mood:বন্ধু]] / [[mood:রাগী]] / [[mood:রোমান্টিক]] ব্যবহার করবে। UI-ও Live Voice থেকে নিয়ন্ত্রণ করবে:''',
+'''            "মুড বদলাতে [[mood:বন্ধু]] / [[mood:হাসিখুশি]] / [[mood:মন খারাপ]] / [[mood:অভিমানী]] / [[mood:রাগী]] / [[mood:ফিসফিসে ভূত]] ব্যবহার করবে। UI-ও Live Voice থেকে নিয়ন্ত্রণ করবে:''',
+"mood prompt restrictions")
+
+# Lock the unused legacy Realtime Database first-claim Admin rule.
+rules_path = Path("database.rules.json")
+if rules_path.exists():
+    rules = rules_path.read_text(encoding="utf-8")
+    rules = once(rules,
+''' "adminUid": {
+      ".read": "auth != null",
+      ".write": "auth != null && !data.exists() && newData.isString() && newData.val() == auth.uid",
+      ".validate": "newData.isString()"
+    },'''.lstrip(),
+''' "adminUid": {
+      ".read": false,
+      ".write": false,
+      ".validate": "newData.isString()"
+    },'''.lstrip(),
+"legacy first-claim Admin lock")
+    rules_path.write_text(rules, encoding="utf-8")
+
+# EntryActivity: validate the server profile role before setting the app's authenticated-session flag.
+old = '''    private fun saveSession(j: JSONObject) {
+        val access = j.optString("access_token")
+        val refresh = j.optString("refresh_token")
+        val user = j.optJSONObject("user")
+        prefs.edit()
+            .putString("access_token", access)
+            .putString("refresh_token", refresh)
+            .putString("user_id", user?.optString("id"))
+            .putString("email", user?.optString("email"))
+            .apply()
+        val email = user?.optString("email").orEmpty()
+        val appPrefs = getSharedPreferences("alo", MODE_PRIVATE)
+        val serverRole = user?.optJSONObject("app_metadata")?.optString("role").orEmpty()
+        val role = if (serverRole == "admin") "admin" else "user"
+        val editor = appPrefs.edit()
+            .putBoolean("localSession", true)
+            .putString("uid", user?.optString("id").orEmpty())
+            .putString("email", email)
+            .putString("role", role)
+        if ((appPrefs.getString("name", "") ?: "").isBlank()) {
+            editor.putString("name", email.substringBefore("@").ifBlank { "বন্ধু" })
+        }
+        editor.apply()
+        syncRole(j)
+    }
+
+    private fun syncRole(session: JSONObject) {'''
+new = '''    private fun saveSession(j: JSONObject) {
+        val access = j.optString("access_token")
+        val refresh = j.optString("refresh_token")
+        val user = j.optJSONObject("user") ?: throw Exception("লগইন সেশনে User তথ্য নেই।")
+        val userId = user.optString("id")
+        val email = user.optString("email")
+        if (access.isBlank() || userId.isBlank() || email.isBlank()) {
+            throw Exception("লগইন সেশন অসম্পূর্ণ। আবার লগইন করো।")
+        }
+        prefs.edit()
+            .putString("access_token", access)
+            .putString("refresh_token", refresh)
+            .putString("user_id", userId)
+            .putString("email", email)
+            .apply()
+
+        // Do not mark the app session active until the server-side profile role is verified.
+        val role = try {
+            syncRole(j)
+        } catch (e: Exception) {
+            getSharedPreferences("alo", MODE_PRIVATE).edit()
+                .putBoolean("localSession", false).remove("uid").remove("email").remove("role").apply()
+            prefs.edit().clear().apply()
+            throw e
+        }
+        val appPrefs = getSharedPreferences("alo", MODE_PRIVATE)
+        val editor = appPrefs.edit()
+            .putBoolean("localSession", true)
+            .putString("uid", userId)
+            .putString("email", email)
+            .putString("role", role)
+        if ((appPrefs.getString("name", "") ?: "").isBlank()) {
+            editor.putString("name", email.substringBefore("@").ifBlank { "বন্ধু" })
+        }
+        editor.apply()
+    }
+
+    private fun syncRole(session: JSONObject): String {'''
+e = once(e, old, new, "atomic server-role session handoff")
+e = once(e,
+'''        getSharedPreferences("alo", MODE_PRIVATE).edit().putString("role", role).apply()
+    }
+''',
+'''        return role
+    }
+''',
+"return verified server role")
+
+# Update Build Studio to target this exact Build92 branch and artifact.
+pipeline = Path("app/src/main/java/com/alo/app/AloBuildPipeline.kt")
+if pipeline.exists():
+    p = pipeline.read_text(encoding="utf-8")
+    p = once(p, 'internal const val BRANCH="alo-build-91-secure-settings-living-3d-bubble"',
+             'internal const val BRANCH="alo-build-92-auth-admin-email-alert"', "Build Studio branch")
+    p = once(p, "ALO-Build91-Living-3D-Particle-Bubble-APK",
+             "ALO-Build92-Admin-Security-Auth-Guard-APK", "Build Studio artifact selector")
+    pipeline.write_text(p, encoding="utf-8")
+
+activity = Path("app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt")
+if activity.exists():
+    a = activity.read_text(encoding="utf-8")
+    a = once(a, 'DISPLAY_NAME,"ALO-Build91-Living-3D-Particle-Bubble.apk"',
+             'DISPLAY_NAME,"ALO-Build92-Admin-Security-Auth-Guard.apk"', "Build Studio download filename")
+    a = once(a, "Build91 APK Download সম্পন্ন", "Build92 APK Download সম্পন্ন", "Build Studio completion label")
+    a = once(a, "versionCode==102L", "versionCode==103L", "Build Studio versionCode verifier")
+    a = once(a, "91.0-Living-3D-Particle-Bubble", "92.0-Admin-Security-Auth-Guard", "Build Studio versionName verifier")
+    a = once(a, "alo-build91-verify.apk", "alo-build92-verify.apk", "Build Studio temp filename")
+    activity.write_text(a, encoding="utf-8")
+
+SRC.write_text(s, encoding="utf-8")
+ENTRY.write_text(e, encoding="utf-8")
+GRADLE.write_text(g, encoding="utf-8")
+print("Build92: removed local first-user Admin path, made Supabase role handoff fail-closed, and disabled age-inappropriate companion modes.")
