@@ -55,7 +55,7 @@ if n != 1:
     raise SystemExit(f"Build92 local auth screen route: expected one route, found {n}")
 
 # Remove the age-inappropriate private companion mode and its prompt injection.
-s, n = re.subn(r'(?m)^\\s*row\\([^\\n]*adminCompanionDialog\\(\\)[^\\n]*\\n', "", s)
+s, n = re.subn(r'(?m)^\s*row\([^\n]*adminCompanionDialog\(\)[^\n]*\n', "", s)
 if n != 1:
     raise SystemExit(f"Build92 private companion settings row: expected one row, found {n}")
 start = s.find("    private fun adminCompanionEnabled(): Boolean =")
