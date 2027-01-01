@@ -270,6 +270,20 @@ wake = r'''class WakeWordService : Service() {
 '''
 main = main[:start] + wake + main[end:]
 
+# Surface the second wake phrase and explain the one-time Quick Settings tile add step.
+main = once(
+    main,
+    'row("Hey ALO Wake Word", if (p.getBoolean("wakeword", false)) "চালু · ‘Hey Alo’ বা ‘হেই আলো’ বললে Live Voice শুরু হবে" else "বন্ধ · চালু করলে নোটিফিকেশনসহ মাইক্রোফোন শুনবে") {',
+    'row("Hey ALO / Hey Hello Wake Word", if (p.getBoolean("wakeword", false)) "চালু · ‘Hey ALO’, ‘Hey Hello’ বা ‘হেই আলো’ বললে Live Voice শুরু হবে" else "বন্ধ · চালু করলে নোটিফিকেশনসহ মাইক্রোফোন শুনবে") {',
+    "wake-word settings label"
+)
+main = once(
+    main,
+    '            row("লাইভ স্ক্রিন শেয়ার", "Live Voice চলাকালে স্ক্রিন শেয়ারের অনুমতি")',
+    '            row("ALO Quick Settings Tile", "নোটিফিকেশন প্যানেলের Edit tiles থেকে ALO যোগ করে অ্যাপ না খুলেই Flashlight চালু/বন্ধ করো") { toast("নোটিফিকেশন প্যানেল নামিয়ে Edit tiles বা পেন্সিল চাপো, তারপর ALO টাইলটি যোগ করো।") },\n            row("লাইভ স্ক্রিন শেয়ার", "Live Voice চলাকালে স্ক্রিন শেয়ারের অনুমতি")',
+    "Quick Settings tile help row"
+)
+
 # 3. Build the user-addable Android Quick Settings ALO flashlight tile.
 tile = r'''package com.alo.app
 
