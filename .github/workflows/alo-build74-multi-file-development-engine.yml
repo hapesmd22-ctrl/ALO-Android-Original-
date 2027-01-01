@@ -1,4 +1,5 @@
 name: ALO Build 92 Admin Security and Auth Guard APK
+# Build92 refresh-token preservation verifier is included in the latest patch script.
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
