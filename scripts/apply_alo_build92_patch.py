@@ -147,7 +147,7 @@ if rules_path.exists():
 # EntryActivity: validate the server profile role before setting the app's authenticated-session flag.
 old = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token")
+        val refresh = j.optString("refresh_token").ifBlank { prefs.getString("refresh_token", "").orEmpty() }
         val user = j.optJSONObject("user")
         prefs.edit()
             .putString("access_token", access)
@@ -174,7 +174,7 @@ old = '''    private fun saveSession(j: JSONObject) {
     private fun syncRole(session: JSONObject) {'''
 new = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token")
+        val refresh = j.optString("refresh_token").ifBlank { prefs.getString("refresh_token", "").orEmpty() }
         val user = j.optJSONObject("user") ?: throw Exception("লগইন সেশনে User তথ্য নেই।")
         val userId = user.optString("id")
         val email = user.optString("email")
@@ -194,7 +194,6 @@ new = '''    private fun saveSession(j: JSONObject) {
         } catch (e: Exception) {
             getSharedPreferences("alo", MODE_PRIVATE).edit()
                 .putBoolean("localSession", false).remove("uid").remove("email").remove("role").apply()
-            prefs.edit().clear().apply()
             throw e
         }
         val appPrefs = getSharedPreferences("alo", MODE_PRIVATE)
