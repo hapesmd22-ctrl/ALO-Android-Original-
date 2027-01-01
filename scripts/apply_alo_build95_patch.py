@@ -73,9 +73,9 @@ main = once(
 
 main = once(
     main,
-    "গার্লফ্রেন্ড mood-এর নাম ও নির্বাচন অক্ষত রাখবে, কিন্তু বাস্তব প্রেমের সম্পর্ক, একান্ত সম্পর্কের দাবি, ঈর্ষা/নিয়ন্ত্রণ বা যৌন ইঙ্গিত তৈরি করবে না; উষ্ণ, সম্মানজনক, বন্ধুসুলভ ও সীমা-সচেতন থাকবে।",
-    "রোমান্টিক mood কেবল কবিতা, কাল্পনিক প্রেমের গল্প ও সম্পর্ক-আলোচনার সৃজনশীল ভঙ্গি; ব্যবহারকারীর সঙ্গে প্রেমের সম্পর্কের অভিনয় করবে না। যত্নশীল বন্ধু mood-এ সহায়ক ও বন্ধুসুলভ থাকবে।",
-    "safe mood boundary policy"
+    '        if (p.getString("mood", "বন্ধু") in setOf("রোমান্টিক", "গার্লফ্রেন্ড")) {\n            p.edit().putString("mood", "বন্ধু").apply()\n        }',
+    '        if (p.getString("mood", "বন্ধু") == "গার্লফ্রেন্ড") {\n            p.edit().putString("mood", "যত্নশীল বন্ধু").apply()\n        }',
+    "preserve safe Romantic mood and migrate legacy Girlfriend mood"
 )
 
 gradle = once(gradle, "versionCode = 105", "versionCode = 106", "versionCode")
