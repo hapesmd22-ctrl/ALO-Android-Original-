@@ -13,8 +13,11 @@ def once(text, old, new, label):
         needles = ("saveSession", "syncRole", "class EntryActivity", "private fun show(", "localAccounts")
         lines = text.splitlines()
         hits = [i for i, line in enumerate(lines) if any(k in line for k in needles)]
-        for i in hits[:12]:
-            lo, hi = max(0, i-3), min(len(lines), i+18)
+        if label == "atomic server-role session handoff":
+            ranges = [(225, 320)]
+        else:
+            ranges = [(max(0, i-3), min(len(lines), i+18)) for i in hits[:12]]
+        for lo, hi in ranges:
             print(f"--- source lines {lo+1}-{hi} ---")
             for j in range(lo, hi):
                 print(f"{j+1}: {lines[j]}")
