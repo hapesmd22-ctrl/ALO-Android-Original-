@@ -52,7 +52,7 @@ jobs:
             sed -n '4700,4775p' "$SRC"
             echo
             echo "=== Project build files ==="
-            find /tmp/alo-source/Alo-android-alo-unified-703 -maxdepth 3 -type f \\( -name 'gradlew' -o -name '*.gradle' -o -name '*.gradle.kts' -o -name 'gradle.properties' -o -name 'libs.versions.toml' \\) -print | sort
+            find /tmp/alo-source/Alo-android-alo-unified-703 -maxdepth 3 -type f -name '*.gradle.kts' -print | sort
             echo
             echo "=== Live / voice / prompt symbols ==="
             grep -nEi 'live.?voice|gemini.?live|speechrecognizer|texttospeech|system.?instruction|system.?prompt|prompt' "$SRC" | head -n 300 || true
