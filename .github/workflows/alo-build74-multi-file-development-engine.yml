@@ -11,6 +11,7 @@ on:
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
       - alo-build-79-integrated-supabase-backend
+      - alo-build-95-performance-smart-experience
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -159,6 +160,9 @@ on:
       - "scripts/verify_alo_build27.py"
       - "scripts/apply_alo_build27_patch.py"
       - "scripts/verify_alo_build27.py"
+      - "scripts/apply_alo_build95_patch.py"
+      - "scripts/verify_alo_build95.py"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
   pull_request:
     branches: [main]
     paths:
