@@ -60,7 +60,17 @@ old_voice = main[voice_start:voice_end].rstrip("\n")
 main = once(
     main,
     old_voice,
-    '        val moodVoiceDirection = resolveMoodProfile(mood).voiceInstruction',
+    '''        val moodVoiceDirection = when (mood) {
+            "রোমান্টিক" -> "VOICE MOOD: Use warm, expressive, poetic Bangladeshi Bengali delivery suited to reading a poem or narrating a fictional romance. Keep it clearly creative, non-sexual and non-partner-directed; preserve the selected voice identity."
+            "যত্নশীল বন্ধু" -> "VOICE MOOD: Use a caring, attentive, reassuring and friendly Bangladeshi Bengali tone. Keep the delivery natural, clear and supportive without implying an exclusive relationship."
+            "Bold" -> "VOICE MOOD: Use confident, crisp, lively and witty Bangladeshi Bengali delivery with light non-sexual playfulness. Stay respectful; do not shout, threaten or insult."
+            "রাগী" -> "VOICE MOOD: Sound assertive and dramatically irritated when context fits, with crisp consonants and measured emphasis. Never scream, threaten real harm or become abusive."
+            "হাসিখুশি" -> "VOICE MOOD: Sound cheerful and lively with natural rhythm; use laughter only when context fits."
+            "মন খারাপ" -> "VOICE MOOD: Use calm, gentle, empathetic delivery with a slightly slower pace and soft pauses."
+            "অভিমানী" -> "VOICE MOOD: Use restrained, mildly sulky delivery and deliberate pauses; remain respectful."
+            "ফিসফিসে ভূত" -> "VOICE MOOD: Use a low, eerie storyteller tone with slow pacing and suspenseful pauses while keeping every word intelligible; do not shout."
+            else -> "VOICE MOOD: Speak naturally in clear, warm conversational Bangladeshi Bengali."
+        }''',
     "Live Voice mood resolver"
 )
 
