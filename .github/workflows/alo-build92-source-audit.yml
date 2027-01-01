@@ -1,0 +1,41 @@
+name: ALO Build92 Read-only Source Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [alo-build-92-auth-admin-email-alert]
+    paths:
+      - "Alo-android-alo-unified-703.zip"
+      - "scripts/audit_alo_build92_source.py"
+      - ".github/workflows/alo-build92-source-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source archive
+        run: |
+          set -euo pipefail
+          test -s Alo-android-alo-unified-703.zip
+          echo '64019fc5b7e9529669a4a6cec3918c6768df956f281e7a7727b4e9732b0261a5  Alo-android-alo-unified-703.zip' | sha256sum -c -
+          unzip -t Alo-android-alo-unified-703.zip
+      - name: Extract source without modifying repository
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/alo-build92-source
+          unzip -q Alo-android-alo-unified-703.zip -d /tmp/alo-build92-source
+          test -d /tmp/alo-build92-source/Alo-android-alo-unified-703
+      - name: Inventory Admin, Auth, Bubble and lifecycle touchpoints
+        run: |
+          set -euo pipefail
+          python3 scripts/audit_alo_build92_source.py /tmp/alo-build92-source/Alo-android-alo-unified-703 | tee ALO-BUILD92-SOURCE-AUDIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build92-ReadOnly-Source-Audit
+          path: ALO-BUILD92-SOURCE-AUDIT.txt
+          if-no-files-found: error
+          retention-days: 30
