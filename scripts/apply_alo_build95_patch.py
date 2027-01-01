@@ -94,3 +94,5 @@ gradle = once(
 main_path.write_text(main, encoding="utf-8")
 gradle_path.write_text(gradle, encoding="utf-8")
 print("Build95 mood profiles and shared Chat/Live Voice resolver applied.")
+
+# Trigger the registered Build95 branch workflow after CI trigger registration.
