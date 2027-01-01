@@ -16,6 +16,7 @@ on:
       - alo-build-76-supabase-database-storage
       - alo-build-79-integrated-supabase-backend
       - alo-build-95-performance-smart-experience
+      - alo-build-96-voice-device-control
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
