@@ -30,3 +30,5 @@ for path in targets:
         last = i
 Path("/tmp/alo-build98-source-audit.txt").write_text("\n".join(out), encoding="utf-8")
 print("Build98 source audit created; matching source sections captured.")
+
+print('Build98 audit trigger refreshed.')
