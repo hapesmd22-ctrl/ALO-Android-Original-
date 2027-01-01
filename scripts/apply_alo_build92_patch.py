@@ -46,27 +46,12 @@ helper = '''    private fun hasSupabaseSession(): Boolean {
 
 '''
 s = once(s, "    override fun onCreate(b: Bundle?) {", helper + "    override fun onCreate(b: Bundle?) {", "secure entry helper insertion")
-s = once(s,
-'''        if (!p.getBoolean("localSession", false) || (p.getString("uid", "") ?: "").isNotBlank().not()) show("auth") else { show("home"); showLaunchExperience() }''',
-'''        if (!hasSupabaseSession()) {
-            launchSecureEntry()
-            return
-        }
-        show("home")
-        showLaunchExperience()''',
-"entry-only startup gate")
-s = once(s,
-'''        val destination = if (t != "auth" && (!p.getBoolean("localSession", false) || (p.getString("uid", "") ?: "").isBlank())) "auth" else t''',
-'''        if (t == "auth" || !hasSupabaseSession()) {
-            launchSecureEntry()
-            return
-        }
-        val destination = t''',
-"entry-only navigation gate")
-s = once(s,
-'''        val screen = when (destination) { "auth" -> authView(); "chat" -> chatView();''',
-'''        val screen = when (destination) { "chat" -> chatView();''',
-"remove local auth screen route")
+s = once(s, "    private fun show(t: String) {",
+        "    private fun show(t: String) {\n        if (t == \"auth\" || !hasSupabaseSession()) {\n            launchSecureEntry()\n            return\n        }",
+        "fail-closed screen navigation guard")
+s, n = re.subn(r'"auth"\\s*->\\s*authView\\(\\)\\s*;?\\s*', "", s)
+if n != 1:
+    raise SystemExit(f"Build92 local auth screen route: expected one route, found {n}")
 
 # Remove the age-inappropriate private companion mode and its prompt injection.
 s = once(s,
