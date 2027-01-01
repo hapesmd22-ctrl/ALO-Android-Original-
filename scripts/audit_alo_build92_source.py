@@ -11,12 +11,12 @@ if not files:
     raise SystemExit(f"FAIL: no Android source/config files found under {root}")
 
 patterns = {
-    "admin_identity_or_role": re.compile(r"(?i)\\b(admin|isAdmin|is_admin|admin_id|userRole|user_role)\\b"),
-    "auth_and_session": re.compile(r"(?i)\\b(auth|session|supabase|currentUser|userId|uid)\\b"),
+    "admin_identity_or_role": re.compile(r"(?i)\b(admin|isAdmin|is_admin|admin_id|userRole|user_role)\b"),
+    "auth_and_session": re.compile(r"(?i)\b(auth|session|supabase|currentUser|userId|uid)\b"),
     "sensitive_settings_or_actions": re.compile(r"(?i)(backup|restore|developer|debug|token|secret|credential|publish|delete.?account|admin.?panel)"),
     "bubble_and_renderer": re.compile(r"(?i)(draw3DVideoParticleBubble|AloWaterBubbleView|appearanceStyle|postInvalidateDelayed|onTouchEvent)"),
     "email_confirmation_or_notifications": re.compile(r"(?i)(email.?confirm|confirm.?email|email.?verified|verified.?at|smtp|send.?email|notification)"),
-    "lifecycle_or_performance": re.compile(r"(?i)(onPause|onResume|onDestroy|Choreographer|postInvalidate|removeCallbacks|recycle\\(\\))"),
+    "lifecycle_or_performance": re.compile(r"(?i)(onPause|onResume|onDestroy|Choreographer|postInvalidate|removeCallbacks|recycle\(\))"),
 }
 counts = {name: 0 for name in patterns}
 files_with = {name: set() for name in patterns}
