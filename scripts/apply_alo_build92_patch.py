@@ -140,14 +140,26 @@ if rules_path.exists():
 # EntryActivity: validate the server profile role before setting the app's authenticated-session flag.
 old = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token").ifBlank { prefs.getString("refresh_token", "").orEmpty() }
+        val refresh = j.optString("refresh_token")
         val user = j.optJSONObject("user")
-        prefs.edit()
-            .putString("access_token", access)
-            .putString("refresh_token", refresh)
-            .putString("user_id", user?.optString("id"))
-            .putString("email", user?.optString("email"))
-            .apply()
+        if (access.isBlank()) throw Exception("লগইন সেশন অসম্পূর্ণ: Access Token পাওয়া যায়নি।")
+        val userId = user?.optString("id").orEmpty()
+        val sessionEmail = user?.optString("email").orEmpty()
+        if (userId.isBlank() || sessionEmail.isBlank()) throw Exception("লগইন সেশনে ব্যবহারকারীর পরিচয় পাওয়া যায়নি।")
+        try {
+            AloAuthTokenStore.put(this, prefs, "access_token", access)
+            AloAuthTokenStore.put(this, prefs, "refresh_token", refresh)
+            if (!prefs.edit()
+                .putString("user_id", userId)
+                .putString("email", sessionEmail)
+                .commit()) {
+                throw IllegalStateException("Session metadata write failed")
+            }
+        } catch (e: Exception) {
+            AloAuthTokenStore.clear(this, prefs)
+            prefs.edit().remove("user_id").remove("email").commit()
+            throw Exception("সেশন নিরাপদে সংরক্ষণ করা যায়নি। আবার লগইন করো।", e)
+        }
         val email = user?.optString("email").orEmpty()
         val appPrefs = getSharedPreferences("alo", MODE_PRIVATE)
         val serverRole = user?.optJSONObject("app_metadata")?.optString("role").orEmpty()
@@ -167,21 +179,28 @@ old = '''    private fun saveSession(j: JSONObject) {
     private fun syncRole(session: JSONObject) {'''
 new = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token").ifBlank { prefs.getString("refresh_token", "").orEmpty() }
-        val user = j.optJSONObject("user") ?: throw Exception("লগইন সেশনে User তথ্য নেই।")
-        val userId = user.optString("id")
-        val email = user.optString("email")
-        if (access.isBlank() || userId.isBlank() || email.isBlank()) {
-            throw Exception("লগইন সেশন অসম্পূর্ণ। আবার লগইন করো।")
+        val refresh = j.optString("refresh_token")
+        val user = j.optJSONObject("user")
+        if (access.isBlank()) throw Exception("লগইন সেশন অসম্পূর্ণ: Access Token পাওয়া যায়নি।")
+        val userId = user?.optString("id").orEmpty()
+        val sessionEmail = user?.optString("email").orEmpty()
+        if (userId.isBlank() || sessionEmail.isBlank()) throw Exception("লগইন সেশনে ব্যবহারকারীর পরিচয় পাওয়া যায়নি।")
+        try {
+            AloAuthTokenStore.put(this, prefs, "access_token", access)
+            AloAuthTokenStore.put(this, prefs, "refresh_token", refresh)
+            if (!prefs.edit()
+                .putString("user_id", userId)
+                .putString("email", sessionEmail)
+                .commit()) {
+                throw IllegalStateException("Session metadata write failed")
+            }
+        } catch (e: Exception) {
+            AloAuthTokenStore.clear(this, prefs)
+            prefs.edit().remove("user_id").remove("email").commit()
+            throw Exception("সেশন নিরাপদে সংরক্ষণ করা যায়নি। আবার লগইন করো।", e)
         }
-        prefs.edit()
-            .putString("access_token", access)
-            .putString("refresh_token", refresh)
-            .putString("user_id", userId)
-            .putString("email", email)
-            .apply()
 
-        // Do not mark the app session active until the server-side profile role is verified.
+        // Server role verification must finish before MainActivity receives an active session.
         val role = try {
             syncRole(j)
         } catch (e: Exception) {
@@ -189,6 +208,7 @@ new = '''    private fun saveSession(j: JSONObject) {
                 .putBoolean("localSession", false).remove("uid").remove("email").remove("role").apply()
             throw e
         }
+        val email = user?.optString("email").orEmpty()
         val appPrefs = getSharedPreferences("alo", MODE_PRIVATE)
         val editor = appPrefs.edit()
             .putBoolean("localSession", true)
