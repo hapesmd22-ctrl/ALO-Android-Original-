@@ -884,6 +884,16 @@ jobs:
       - name: Verify Build 94 encrypted session guard and preserved functionality
         run: python3 scripts/verify_alo_build94.py
 
+      - name: Upload exact Build94 source before Build95 patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build94-Exact-PreBuild95-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Apply Build 95 shared mood and Live Voice profiles
         run: python3 scripts/apply_alo_build95_patch.py
 
