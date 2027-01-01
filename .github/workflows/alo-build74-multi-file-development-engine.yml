@@ -1,4 +1,4 @@
-name: ALO Build 91 Secure Settings and Living 3D Particle Bubble APK
+name: ALO Build 92 Admin Security and Auth Guard APK
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -25,6 +25,7 @@ on:
       - alo-build-89-premium-live-video-sfx
       - alo-build-90-3d-particle-video-bubble
       - alo-build-91-secure-settings-living-3d-bubble
+      - alo-build-92-auth-admin-email-alert
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -91,6 +92,10 @@ on:
       - "scripts/verify_alo_build90.py"
       - "scripts/apply_alo_build91_patch.py"
       - "scripts/verify_alo_build91.py"
+      - "scripts/apply_alo_build92_patch.py"
+      - "scripts/verify_alo_build92.py"
+      - "docs/ALO-BUILD-92-PLAN.md"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - "docs/ALO-BUILD-91-SECURE-SETTINGS-LIVING-3D-BUBBLE.md"
       - "docs/ALO-BUILD-90-3D-VIDEO-PARTICLE-BUBBLE.md"
       - "docs/ALO-BUILD-89-PREMIUM-LIVE-VIDEO-SFX.md"
@@ -851,6 +856,12 @@ jobs:
       - name: Verify Build 91 security, animation and preserved functionality
         run: python3 scripts/verify_alo_build91.py
 
+      - name: Apply Build 92 Admin security and auth session hardening
+        run: python3 scripts/apply_alo_build92_patch.py
+
+      - name: Verify Build 92 security and preserved functionality
+        run: python3 scripts/verify_alo_build92.py
+
       - name: Upload Build89 embedded media assets for audit
         uses: actions/upload-artifact@v4
         with:
@@ -1055,7 +1066,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='102' versionName='91.0-Living-3D-Particle-Bubble'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='103' versionName='92.0-Admin-Security-Auth-Guard'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1064,10 +1075,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build91 APK
+      - name: Upload Build92 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build91-Living-3D-Particle-Bubble-APK
+          name: ALO-Build92-Admin-Security-Auth-Guard-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
