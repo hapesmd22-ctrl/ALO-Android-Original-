@@ -54,14 +54,9 @@ main = once(
     "Chat prompt mood resolver"
 )
 
-old_voice = '''        val moodVoiceDirection = when (mood) {
-            "রাগী" -> "\\nVOICE MOOD: Sound genuinely irritated and assertive, with stronger chest-forward presence, crisp consonants, sharper emphasis, quicker bursts and deliberate dramatic pauses. Vary intensity with context; do not merely describe anger in words. Never scream, threaten real harm or become abusive."
-            "হাসিখুশি" -> "\\nVOICE MOOD: Sound genuinely cheerful and smiling, with lively rhythm, brighter resonance and natural laughter only when context fits; do not insert laughter into every reply."
-            "মন খারাপ" -> "\\nVOICE MOOD: Use softer, lower-energy, empathetic delivery with a slower pace and gentle pauses; remain clear and supportive."
-            "অভিমানী" -> "\\nVOICE MOOD: Use restrained, mildly sulky delivery, a slightly withdrawn tone and deliberate pauses; gradually soften when reassured."
-            "ফিসফিসে ভূত" -> "\\nVOICE MOOD: Keep a very low, eerie, intimate whisper with breathy phrase endings, slow pacing and suspenseful silence; preserve intelligibility and do not shout."
-            else -> "\\nVOICE MOOD: Speak naturally in clear conversational Bangladeshi Bengali."
-        }'''
+voice_start = main.index("        val moodVoiceDirection = when (mood) {")
+voice_end = main.index("        val instruction = baseInstruction", voice_start)
+old_voice = main[voice_start:voice_end].rstrip("\n")
 main = once(
     main,
     old_voice,
