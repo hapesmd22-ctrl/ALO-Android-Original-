@@ -7,6 +7,7 @@ xml = Path("app/src/main/res/xml/accessibility_config.xml").read_text(encoding="
 checks = {
     "Build97 versionCode 108": "versionCode = 108" in gradle,
     "Build97 versionName": 'versionName = "97.0-Advanced-Voice-Device-Intelligence"' in gradle,
+    "Multi-command interpretation is available": "val commandParts = raw.split" in main,
     "Direct screenshot command routes to Android Accessibility API": 'service.captureScreenshot(applicationContext)' in main and "takeScreenshot(android.view.Display.DEFAULT_DISPLAY" in main,
     "Screenshot saved to Pictures/ALO using MediaStore": 'put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/ALO")' in main and "MediaStore.Images.Media.IS_PENDING" in main,
     "Screenshot capability declared in Accessibility config": 'android:canTakeScreenshot="true"' in xml,
