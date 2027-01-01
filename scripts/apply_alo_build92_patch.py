@@ -70,11 +70,25 @@ if n != 1:
 s, n = re.subn(r'(?m)^\s*row\([^\n]*adminCompanionDialog\(\)[^\n]*\n', "", s)
 if n != 1:
     raise SystemExit(f"Build92 private companion settings row: expected one row, found {n}")
-start = s.find("    private fun adminCompanionEnabled(): Boolean =")
-end = s.find("    private fun moodDialog() {", start)
-if start < 0 or end < 0 or end <= start:
-    raise SystemExit("Build92 companion method boundary not found; refusing partial removal")
-s = s[:start] + s[end:]
+def remove_class_member(source, name):
+    # Remove only the named class member. Do not delete unrelated helpers between
+    # companion methods and moodDialog (the previous broad range removed Bubble UI helpers).
+    pattern = re.compile(r"(?m)^    private fun " + re.escape(name) + r"\\b")
+    match = pattern.search(source)
+    if not match:
+        print(f"Build92 diagnostic: private fun {name} not found")
+        raise SystemExit(f"Build92 companion member missing: {name}")
+    start = match.start()
+    next_member = re.search(
+        r"(?m)^    (?:(?:private|internal|public|protected|override)\\s+)?"
+        r"(?:fun|val|var|class|object|companion\\s+object|enum\\s+class|data\\s+class|interface)\\b",
+        source[match.end():],
+    )
+    end = match.end() + next_member.start() if next_member else len(source)
+    return source[:start] + source[end:]
+
+for member in ("adminCompanionEnabled", "adminCompanionPrompt", "adminCompanionDialog"):
+    s = remove_class_member(s, member)
 if s.count("adminCompanionPrompt() + ") != 2:
     raise SystemExit("Build92 expected two companion prompt injections")
 s = s.replace("adminCompanionPrompt() + ", "")
