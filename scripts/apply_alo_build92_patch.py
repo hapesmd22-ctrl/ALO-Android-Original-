@@ -140,9 +140,7 @@ if rules_path.exists():
 # EntryActivity: validate the server profile role before setting the app's authenticated-session flag.
 old = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token").ifBlank {
-            AloAuthTokenStore.get(this, prefs, "refresh_token").orEmpty()
-        }
+        val refresh = j.optString("refresh_token")
         val user = j.optJSONObject("user")
         if (access.isBlank()) throw Exception("লগইন সেশন অসম্পূর্ণ: Access Token পাওয়া যায়নি।")
         val userId = user?.optString("id").orEmpty()
@@ -181,7 +179,9 @@ old = '''    private fun saveSession(j: JSONObject) {
     private fun syncRole(session: JSONObject) {'''
 new = '''    private fun saveSession(j: JSONObject) {
         val access = j.optString("access_token")
-        val refresh = j.optString("refresh_token")
+        val refresh = j.optString("refresh_token").ifBlank {
+            AloAuthTokenStore.get(this, prefs, "refresh_token").orEmpty()
+        }
         val user = j.optJSONObject("user")
         if (access.isBlank()) throw Exception("লগইন সেশন অসম্পূর্ণ: Access Token পাওয়া যায়নি।")
         val userId = user?.optString("id").orEmpty()
