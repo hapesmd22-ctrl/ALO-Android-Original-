@@ -9,6 +9,15 @@ GRADLE = ROOT / "app/build.gradle.kts"
 def once(text, old, new, label):
     n = text.count(old)
     if n != 1:
+        print(f"Build92 diagnostic for {label}: expected exactly one anchor, found {n}")
+        needles = ("saveSession", "syncRole", "class EntryActivity", "private fun show(", "localAccounts")
+        lines = text.splitlines()
+        hits = [i for i, line in enumerate(lines) if any(k in line for k in needles)]
+        for i in hits[:12]:
+            lo, hi = max(0, i-3), min(len(lines), i+18)
+            print(f"--- source lines {lo+1}-{hi} ---")
+            for j in range(lo, hi):
+                print(f"{j+1}: {lines[j]}")
         raise SystemExit(f"Build92 {label}: expected exactly one anchor, found {n}")
     return text.replace(old, new, 1)
 
