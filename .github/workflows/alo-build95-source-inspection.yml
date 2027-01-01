@@ -48,3 +48,5 @@ jobs:
           path: build95-source-inspection.txt
           if-no-files-found: error
           retention-days: 7
+
+# Trigger source inspection for the recovered Build94 archive.
