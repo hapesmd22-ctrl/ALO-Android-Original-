@@ -72,6 +72,7 @@ on:
       - "scripts/inspect_alo_build98_source.py"
       - "scripts/apply_alo_build98_patch.py"
       - "scripts/verify_alo_build98.py"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - "scripts/apply_alo_build99_patch.py"
       - "scripts/verify_alo_build99.py"
       - "docs/ALO-BUILD-99-LIVE-VOICE-QUICK-PANEL.md"
