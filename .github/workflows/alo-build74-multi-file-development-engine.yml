@@ -59,6 +59,8 @@ on:
       - "scripts/verify_alo_build73.py"
       - "scripts/apply_alo_build74_patch.py"
       - "scripts/verify_alo_build74.py"
+      - "scripts/apply_alo_build95_patch.py"
+      - "scripts/verify_alo_build95.py"
       - "scripts/apply_alo_build75_patch.py"
       - "scripts/verify_alo_build75.py"
       - "scripts/apply_alo_build76_patch.py"
