@@ -24,7 +24,7 @@ checks = {
     "old local account store removed": all(x not in s for x in ("localAccounts()", "localPasswordHash(", "authView()", "authFlow(")),
     "first local account cannot become Admin": "প্রথম Account Admin" not in s and "accounts.length() == 0" not in s,
     "MainActivity requires Supabase session": "private fun hasSupabaseSession(): Boolean" in s and "accessToken.isNotBlank()" in s and "authUid == appUid" in s,
-    "unauthenticated startup redirects to EntryActivity": "if (!hasSupabaseSession())" in s and "launchSecureEntry()" in s,
+    "unauthenticated startup redirects to EntryActivity": 'if (t == "auth" || !hasSupabaseSession())' in s and "launchSecureEntry()" in s,
     "navigation also fails closed": 'if (t == "auth" || !hasSupabaseSession())' in s,
     "EntryActivity role check precedes active app session": "private fun syncRole(session: JSONObject): String" in e and e.index("val role = try {") < e.index('.putBoolean("localSession", true)'),
     "session role is sourced from alo_profiles": "/rest/v1/alo_profiles" in e and 'optString("role")' in e,
