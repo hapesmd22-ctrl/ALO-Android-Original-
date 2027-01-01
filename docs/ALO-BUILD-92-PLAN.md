@@ -42,3 +42,8 @@
 - No unverified email sender or client-side secret is introduced.
 - Existing Bubble gallery, drag interaction, Live Voice, chat, video/SFX, settings and all established flows remain intact.
 - Build92 APK only after CI passes all applicable checks and persistent signing verification.
+
+
+## Build93 retry note
+- Corrected final APK metadata verification to expect versionCode 104 and versionName 93.0-Startup-Admin-Guard-Fix after the Build93 patch.
+- Re-run the full Build93 pipeline and require persistent signing-certificate verification before artifact publication.
