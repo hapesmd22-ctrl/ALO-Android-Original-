@@ -66,9 +66,9 @@ main = once(
 
 main = once(
     main,
-    '            else -> "বাংলায় স্বাভাবিক, উষ্ণ ও বন্ধুসুলভ কথোপকথনের ভঙ্গিতে বলো; পরিষ্কার উচ্চারণ ও স্বাভাবিক ছন্দ রাখো。 "',
-    '            else -> resolveMoodProfile(mood).voiceInstruction + " "',
-    "speech synthesis mood fallback"
+    '        else if (angry) { tts.setSpeechRate(1.12f); tts.setPitch(1.08f) }\n        else { tts.setSpeechRate(p.getFloat("rate", 1.0f)); tts.setPitch(p.getFloat("pitch", 1.25f)) }',
+    '        else if (angry) { tts.setSpeechRate(1.12f); tts.setPitch(1.08f) }\n        else if (p.getString("mood", "") == "রোমান্টিক") { tts.setSpeechRate(0.94f); tts.setPitch(1.12f) }\n        else if (p.getString("mood", "") == "যত্নশীল বন্ধু") { tts.setSpeechRate(0.98f); tts.setPitch(1.08f) }\n        else if (p.getString("mood", "") == "Bold") { tts.setSpeechRate(1.08f); tts.setPitch(1.05f) }\n        else { tts.setSpeechRate(p.getFloat("rate", 1.0f)); tts.setPitch(p.getFloat("pitch", 1.25f)) }',
+    "Android TTS mood fallback"
 )
 
 main = once(
