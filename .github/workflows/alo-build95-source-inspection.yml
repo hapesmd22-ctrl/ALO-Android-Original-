@@ -63,5 +63,11 @@ jobs:
           path: build95-source-inspection.txt
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build95-Verified-Source-Archive
+          path: Alo-android-alo-unified-703.zip
+          if-no-files-found: error
+          retention-days: 7
 
 # Trigger source inspection for the recovered Build94 archive.
