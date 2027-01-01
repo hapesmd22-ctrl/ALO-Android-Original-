@@ -35,9 +35,11 @@ g = once(g, 'versionName = "91.0-Living-3D-Particle-Bubble"',
 
 # Remove the obsolete on-device account store. It must never mint a local Admin role.
 start = s.find("    private fun localAccounts(): JSONArray = try {")
-end = s.find("    private fun settingsView(): View {", start)
+end = s.find("    private val bubbleAppearanceNames = arrayOf(", start)
 if start < 0 or end < 0 or end <= start:
     raise SystemExit("Build92 local-auth block boundary not found; refusing partial removal")
+# Remove only the obsolete local-auth methods. Preserve the Build91 Bubble Appearance
+# catalog and chooser, which are located immediately after the local-auth block.
 s = s[:start] + s[end:]
 
 # MainActivity can only be entered with the Supabase session established by EntryActivity.
@@ -114,7 +116,14 @@ def remove_class_member(source, name):
                 return source[:start] + source[end:]
     raise SystemExit(f"Build92 unmatched braces while removing {name}")
 
-for member in ("adminCompanionEnabled", "adminCompanionPrompt", "adminCompanionDialog"):
+# adminCompanionEnabled uses a two-line expression body; remove both lines explicitly.
+s, n = re.subn(
+    r'(?m)^    private fun adminCompanionEnabled\(\): Boolean =\n        isAdminAccount\(\) && p\.getBoolean\("admin_companion_enabled_" \+ \(p\.getString\("uid", ""\) \?: ""\), false\)\n',
+    "", s
+)
+if n != 1:
+    raise SystemExit(f"Build92 admin companion expression member: expected one method, found {n}")
+for member in ("adminCompanionPrompt", "adminCompanionDialog"):
     s = remove_class_member(s, member)
 if s.count("adminCompanionPrompt() + ") != 2:
     raise SystemExit("Build92 expected two companion prompt injections")
