@@ -43,4 +43,4 @@ if counts["admin_identity_or_role"] == 0:
     raise SystemExit("FAIL: no Admin identity/role markers found; source audit is incomplete")
 if counts["bubble_and_renderer"] == 0:
     raise SystemExit("FAIL: no known Bubble renderer markers found; source baseline may be incomplete")
-print("PASS: source inventory completed; authorization conclusions are intentionally not inferred from keyword matches.")
+print("PASS: source inventory completed; missing app-side role markers are a backend-review item, not a client-side authorization failure.")
