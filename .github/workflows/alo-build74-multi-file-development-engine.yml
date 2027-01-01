@@ -1085,10 +1085,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build92 APK
+      - name: Upload Build93 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build92-Admin-Security-Auth-Guard-APK
+          name: ALO-Build93-Startup-Admin-Guard-Fix-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
