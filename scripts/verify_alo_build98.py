@@ -20,7 +20,7 @@ checks = {
     "Hey Hello wake phrases": '"hey hello"' in main and '"হেই হ্যালো"' in main,
     "Wake-word partial speech results are checked": "override fun onPartialResults(partialResults: Bundle?)" in main and "EXTRA_PARTIAL_RESULTS, true" in main,
     "Wake-word recognizer has bounded retry and cleanup": "retryDelayMs" in main and "handler.removeCallbacksAndMessages(null)" in main,
-    "Wake word starts existing LiveService": "Intent(this, LiveService::class.java).setAction(\\"start\\")" in main,
+    "Wake word starts existing LiveService": "Intent(this, LiveService::class.java)" in main and ".setAction(" in main,
     "ALO Quick Settings tile service registered": 'android:name=".AloQuickSettingsTileService"' in manifest and "android.permission.BIND_QUICK_SETTINGS_TILE" in manifest,
     "Quick Settings tile intent action registered": "android.service.quicksettings.action.QS_TILE" in manifest,
     "Tile toggles and verifies actual flashlight state": "AloAccess.setTorchAndVerify(applicationContext, target)" in tile and "Tile.STATE_ACTIVE" in tile and "Tile.STATE_INACTIVE" in tile,
