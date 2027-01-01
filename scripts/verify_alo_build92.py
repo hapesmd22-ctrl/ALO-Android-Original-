@@ -29,7 +29,7 @@ checks = {
     "EntryActivity role check precedes active app session": "private fun syncRole(session: JSONObject): String" in e and e.index("val role = try {") < e.index('.putBoolean("localSession", true)'),
     "session role is sourced from alo_profiles": "/rest/v1/alo_profiles" in e and 'optString("role")' in e,
     "failed role verification clears app session": '.putBoolean("localSession", false).remove("uid").remove("email").remove("role")' in e,
-    "refresh token survives user-info refresh": 'j.optString("refresh_token").ifBlank { prefs.getString("refresh_token", "").orEmpty() }' in e,
+    "refresh token survives user-info refresh": 'j.optString("refresh_token").ifBlank {\n            AloAuthTokenStore.get(this, prefs, "refresh_token").orEmpty()\n        }' in e and 'AloAuthTokenStore.put(this, prefs, "refresh_token", refresh)' in e,
     "Admin role still requires role plus fixed Admin email": 'p.getString("role", "user") == "admin"' in s and 'p.getString("email", "").equals(' in s,
     "private companion feature not shipped": "adminCompanion" not in s and "Secret Admin Companion" not in s,
     "age-inappropriate roleplay mood modes removed": '"রোমান্টিক" to' not in s and '"গার্লফ্রেন্ড" to' not in s and '[[mood:গার্লফ্রেন্ড]]' not in s and '[[mood:রোমান্টিক]]' not in s,
