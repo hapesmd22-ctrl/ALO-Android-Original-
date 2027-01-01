@@ -39,6 +39,21 @@ jobs:
             echo "=== Mood / romantic / companion symbols ==="
             grep -nEi 'mood|romantic|girlfriend|companion|personality|flirt' "$SRC" | head -n 240 || true
             echo
+            echo "=== Mood map and UI selector ==="
+            sed -n '285,325p;825,875p;2518,2545p' "$SRC"
+            echo
+            echo "=== Chat prompt builders ==="
+            sed -n '2590,2640p;2745,2790p' "$SRC"
+            echo
+            echo "=== Voice speech style ==="
+            sed -n '2985,3120p' "$SRC"
+            echo
+            echo "=== Live Voice system instruction ==="
+            sed -n '4700,4775p' "$SRC"
+            echo
+            echo "=== Project build files ==="
+            find /tmp/alo-source/Alo-android-alo-unified-703 -maxdepth 3 -type f \\( -name 'gradlew' -o -name '*.gradle' -o -name '*.gradle.kts' -o -name 'gradle.properties' -o -name 'libs.versions.toml' \\) -print | sort
+            echo
             echo "=== Live / voice / prompt symbols ==="
             grep -nEi 'live.?voice|gemini.?live|speechrecognizer|texttospeech|system.?instruction|system.?prompt|prompt' "$SRC" | head -n 300 || true
           } | tee "$OUT"
