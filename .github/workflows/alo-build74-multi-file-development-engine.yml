@@ -1,4 +1,6 @@
-name: ALO Build 74 Multi-File Development Engine APK
+name: ALO Build 92 Admin Security and Auth Guard APK
+# Build 92 source-context diagnostics trigger.
+# Build92 Kotlin member matcher corrected to use balanced-brace removal without deleting adjacent helpers.
 # Build72 verifier assertion corrected
 # Re-run Build73 after correcting the publish-label verifier match.
 # Build 28: real APK build, persistent signing, identity verification and artifact upload. Custom N Avatar is deferred.
@@ -10,8 +12,26 @@ on:
       - alo-build-70-live-code-streaming-studio
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
+      - alo-build-75-ai-project-build-foundation
+      - alo-build-76-supabase-database-storage
       - alo-build-79-integrated-supabase-backend
       - alo-build-95-performance-smart-experience
+      - alo-build-96-voice-device-control
+      - alo-build-97-advanced-voice-device-intelligence
+      - alo-build-98-reliable-voice-quick-controls
+      - alo-build-80-voice-controlled-development-studio
+      - alo-build-81-full-voice-app-game-studio
+      - alo-build-82-final-voice-development-studio
+      - alo-build-83-durable-live-studio
+      - alo-build-84-shared-github-token
+      - alo-build-85-new-year-celebration
+      - alo-build-86-repeat-new-year-mode
+      - alo-build-87-full-capability-upgrade
+      - alo-build-88-premium-3d-interface-redesign
+      - alo-build-89-premium-live-video-sfx
+      - alo-build-90-3d-particle-video-bubble
+      - alo-build-91-secure-settings-living-3d-bubble
+      - alo-build-92-auth-admin-email-alert
     paths:
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
@@ -42,12 +62,76 @@ on:
       - "scripts/verify_alo_build73.py"
       - "scripts/apply_alo_build74_patch.py"
       - "scripts/verify_alo_build74.py"
+      - "scripts/apply_alo_build95_patch.py"
+      - "scripts/verify_alo_build95.py"
+      - "scripts/apply_alo_build96_patch.py"
+      - "scripts/verify_alo_build96.py"
+      - "scripts/apply_alo_build97_patch.py"
+      - "scripts/verify_alo_build97.py"
+      - "scripts/inspect_alo_build98_source.py"
+      - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
+      - "scripts/apply_alo_build75_patch.py"
+      - "scripts/verify_alo_build75.py"
+      - "scripts/apply_alo_build76_patch.py"
+      - "scripts/verify_alo_build76.py"
       - "scripts/apply_alo_build77_patch.py"
       - "scripts/verify_alo_build77.py"
       - "scripts/apply_alo_build78_patch.py"
       - "scripts/verify_alo_build78.py"
       - "scripts/apply_alo_build79_patch.py"
       - "scripts/verify_alo_build79.py"
+      - "scripts/apply_alo_build80_patch.py"
+      - "scripts/verify_alo_build80.py"
+      - "scripts/apply_alo_build81_patch.py"
+      - "scripts/verify_alo_build81.py"
+      - "scripts/apply_alo_build82_patch.py"
+      - "scripts/verify_alo_build82.py"
+      - "scripts/apply_alo_build83_patch.py"
+      - "scripts/verify_alo_build83.py"
+      - "scripts/apply_alo_build84_patch.py"
+      - "scripts/verify_alo_build84.py"
+      - "scripts/apply_alo_build85_routing_patch.py"
+      - "scripts/verify_alo_build85_routing.py"
+      - "scripts/inspect_alo_build86_source.py"
+      - "scripts/generate_alo_build86_videos.py"
+      - "scripts/apply_alo_build86_patch.py"
+      - "scripts/verify_alo_build86.py"
+      - "scripts/apply_alo_build87_patch.py"
+      - "scripts/verify_alo_build87.py"
+      - "scripts/apply_alo_build88_patch.py"
+      - "scripts/verify_alo_build88.py"
+      - "scripts/apply_alo_build89_patch.py"
+      - "scripts/verify_alo_build89.py"
+      - "scripts/apply_alo_build90_patch.py"
+      - "scripts/verify_alo_build90.py"
+      - "scripts/apply_alo_build91_patch.py"
+      - "scripts/verify_alo_build91.py"
+      - "scripts/apply_alo_build92_patch.py"
+      - "scripts/verify_alo_build92.py"
+      - "scripts/apply_alo_build93_patch.py"
+      - "scripts/verify_alo_build93.py"
+      - "scripts/apply_alo_build94_patch.py"
+      - "scripts/verify_alo_build94.py"
+      - "scripts/apply_alo_build95_patch.py"
+      - "scripts/verify_alo_build95.py"
+      - "scripts/apply_alo_build96_patch.py"
+      - "scripts/verify_alo_build96.py"
+      - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
+      - "docs/ALO-BUILD-92-PLAN.md"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
+      - "docs/ALO-BUILD-91-SECURE-SETTINGS-LIVING-3D-BUBBLE.md"
+      - "docs/ALO-BUILD-90-3D-VIDEO-PARTICLE-BUBBLE.md"
+      - "docs/ALO-BUILD-89-PREMIUM-LIVE-VIDEO-SFX.md"
+      - "scripts/inspect_alo_build85_source.py"
+      - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
+      - ".github/workflows/alo-user-project-build.yml"
+      - "app/src/main/java/com/alo/app/AloProjectGitHubPublisher.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+      - "app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
       - "scripts/verify_alo_build70.py"
       - ".github/workflows/alo-build69-user-directed-live-builder.yml"
       - ".github/workflows/alo-build70-live-code-streaming-studio.yml"
@@ -160,9 +244,6 @@ on:
       - "scripts/verify_alo_build27.py"
       - "scripts/apply_alo_build27_patch.py"
       - "scripts/verify_alo_build27.py"
-      - "scripts/apply_alo_build95_patch.py"
-      - "scripts/verify_alo_build95.py"
-      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
   pull_request:
     branches: [main]
     paths:
@@ -618,6 +699,309 @@ jobs:
       - name: Verify Build 74 multi-file workspace and all preserved features
         run: python3 scripts/verify_alo_build74.py
 
+      - name: Apply Build 75 Secure Backend Foundation
+        run: python3 scripts/apply_alo_build75_patch.py
+
+      - name: Verify Build 75 backend security and all preserved features
+        run: python3 scripts/verify_alo_build75.py
+
+      - name: Apply Build 76 Supabase Database and Storage Integration
+        run: python3 scripts/apply_alo_build76_patch.py
+
+      - name: Verify Build 76 database, storage and preserved features
+        run: python3 scripts/verify_alo_build76.py
+
+      - name: Apply Build 77 Supabase Storage Management
+        run: python3 scripts/apply_alo_build77_patch.py
+
+      - name: Verify Build 77 Storage management and preserved features
+        run: python3 scripts/verify_alo_build77.py
+
+      - name: Apply Build 78 Supabase Auth and encrypted sessions
+        run: python3 scripts/apply_alo_build78_patch.py
+
+      - name: Verify Build 78 Auth sessions and preserved features
+        run: python3 scripts/verify_alo_build78.py
+
+      - name: Apply Build 79 integrated Database, Storage and Auth workflow
+        run: python3 scripts/apply_alo_build79_patch.py
+
+      - name: Verify Build 79 integrated backend and preserved features
+        run: python3 scripts/verify_alo_build79.py
+
+      - name: Apply Build 80 Voice-Controlled Development Studio
+        run: python3 scripts/apply_alo_build80_patch.py
+
+      - name: Verify Build 80 secure GitHub Actions pipeline and preserved features
+        run: python3 scripts/verify_alo_build80.py
+
+      - name: Apply Build 81 Full Voice App and Game Studio
+        run: python3 scripts/apply_alo_build81_patch.py
+
+      - name: Verify Build 81 project publishing, build monitoring and preserved features
+        run: python3 scripts/verify_alo_build81.py
+
+      - name: Apply Build 82 Voice-First Multi-File Project Studio
+        run: python3 scripts/apply_alo_build82_patch.py
+
+      - name: Verify Build 82 voice project generation and regression invariants
+        run: python3 scripts/verify_alo_build82.py
+
+      - name: Apply Build 83 Durable Live Project Studio and memory-safe publishing
+        run: python3 scripts/apply_alo_build83_patch.py
+
+      - name: Verify Build 83 durable progress, safe upload and preserved identity
+        run: python3 scripts/verify_alo_build83.py
+
+      - name: Apply Build 84 shared GitHub Settings token integration
+        run: python3 scripts/apply_alo_build84_patch.py
+
+      - name: Verify Build 84 shared token and regression invariants
+        run: python3 scripts/verify_alo_build84.py
+
+      - name: Diagnose actual Build Studio source declarations before routing patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/alo-build85-diagnostics
+          PIPELINE="app/src/main/java/com/alo/app/AloBuildPipeline.kt"
+          ACTIVITY="app/src/main/java/com/alo/app/AloBuildPipelineActivity.kt"
+          test -s "$PIPELINE"
+          test -s "$ACTIVITY"
+          {
+            echo "# Actual Build Studio source declarations"
+            echo "## AloBuildPipeline.kt"
+            grep -n -E -C 3 'BRANCH|WORKFLOW|artifact|Artifact|alo-build-' "$PIPELINE" || true
+            echo "## AloBuildPipelineActivity.kt"
+            grep -n -E -C 2 'DISPLAY_NAME|Build Studio|versionCode|versionName|alo-build[0-9]+-verify' "$ACTIVITY" || true
+            echo "## Gradle version"
+            grep -n -E 'versionCode|versionName' app/build.gradle.kts || true
+          } > /tmp/alo-build85-diagnostics/source-declarations.txt
+          cp "$PIPELINE" /tmp/alo-build85-diagnostics/AloBuildPipeline.kt
+          cp "$ACTIVITY" /tmp/alo-build85-diagnostics/AloBuildPipelineActivity.kt
+
+      - name: Upload pre-patch Build Studio source diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build85-PrePatch-Source-Diagnostics
+          path: /tmp/alo-build85-diagnostics/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Apply Build 85 Build Studio routing and version integration
+        run: python3 scripts/apply_alo_build85_routing_patch.py
+
+      - name: Verify Build 85 routing and preserved signing identity
+        run: python3 scripts/verify_alo_build85_routing.py
+
+      - name: Install FFmpeg for offline New Year video assets
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate two lightweight offline New Year MP4 clips
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          python3 scripts/generate_alo_build86_videos.py
+          test -s assets/alo_newyear_1.mp4
+          test -s assets/alo_newyear_2.mp4
+
+      - name: Apply Build 86 repeating Bangladesh New Year mode
+        run: python3 scripts/apply_alo_build86_patch.py
+
+      - name: Verify Build 86 New Year mode, offline videos and preserved identity
+        run: python3 scripts/verify_alo_build86.py
+
+      - name: Apply Build 87 full capability upgrade
+        run: python3 scripts/apply_alo_build87_patch.py
+
+      - name: Verify Build 87 intelligence, backup, security and preserved identity
+        run: python3 scripts/verify_alo_build87.py
+
+      - name: Apply Build 88 Premium 3D Interface Redesign
+        run: python3 scripts/apply_alo_build88_patch.py
+
+      - name: Verify Build 88 3D interface and all preserved functionality
+        run: python3 scripts/verify_alo_build88.py
+
+      - name: Download and embed licensed Pexels motion backgrounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/res/raw /tmp/alo-build89-media
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/30064802/12896327_2560_1440_60fps.mp4" -o /tmp/alo-build89-media/neon-prism.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/30064799/12896243_2560_1440_60fps.mp4" -o /tmp/alo-build89-media/particle-wave.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/29298412/12634584_1920_1080_30fps.mp4" -o /tmp/alo-build89-media/cosmic-burst.mp4
+          curl --fail --location --retry 3 --retry-all-errors "https://videos.pexels.com/video-files/36247481/15371954_1920_1080_30fps.mp4" -o /tmp/alo-build89-media/geometry-tunnel.mp4
+          encode_video() {
+            local input="$1"
+            local output="$2"
+            ffmpeg -y -hide_banner -loglevel error -i "$input" -t 8 \
+              -vf "split[bg][fg];[bg]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=24:2,eq=brightness=-0.12:saturation=1.20[bg];[fg]scale=720:1280:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=24,format=yuv420p" \
+              -an -c:v libx264 -profile:v baseline -level 3.1 -preset veryfast -crf 26 -g 48 -movflags +faststart -pix_fmt yuv420p "$output"
+            test -s "$output"
+          }
+          encode_video /tmp/alo-build89-media/neon-prism.mp4 app/src/main/res/raw/alo_video_00.mp4
+          encode_video /tmp/alo-build89-media/particle-wave.mp4 app/src/main/res/raw/alo_video_01.mp4
+          encode_video /tmp/alo-build89-media/cosmic-burst.mp4 app/src/main/res/raw/alo_video_02.mp4
+          encode_video /tmp/alo-build89-media/geometry-tunnel.mp4 app/src/main/res/raw/alo_video_03.mp4
+
+      - name: Generate original premium UI sound effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          RAW="app/src/main/res/raw"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "sine=frequency=820:sample_rate=48000:duration=0.10" -f lavfi -i "sine=frequency=1640:sample_rate=48000:duration=0.10" -filter_complex "[0:a]volume=0.50,afade=t=out:st=0.025:d=0.075[a];[1:a]volume=0.13,afade=t=out:st=0.012:d=0.088[b];[a][b]amix=inputs=2:normalize=0,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_click.wav"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "aevalsrc=0.18*sin(2*PI*(260*t+420*t*t))*exp(-8*t):s=48000:d=0.30" -af "highpass=f=100,lowpass=f=6000,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_transition.wav"
+          ffmpeg -y -hide_banner -loglevel error -f lavfi -i "sine=frequency=659:sample_rate=48000:duration=0.20" -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=0.22" -f lavfi -i "sine=frequency=1109:sample_rate=48000:duration=0.24" -filter_complex "[0:a]volume=0.38,afade=t=out:st=0.12:d=0.08[a];[1:a]volume=0.25,adelay=70|70,afade=t=out:st=0.12:d=0.10[b];[2:a]volume=0.20,adelay=140|140,afade=t=out:st=0.16:d=0.08[c];[a][b][c]amix=inputs=3:normalize=0,alimiter=limit=0.90" -ac 2 -ar 48000 -c:a pcm_s16le "$RAW/alo_sfx_confirm.wav"
+          test -s "$RAW/alo_sfx_click.wav"
+          test -s "$RAW/alo_sfx_transition.wav"
+          test -s "$RAW/alo_sfx_confirm.wav"
+          sha256sum "$RAW"/alo_video_0[0-3].mp4 "$RAW"/alo_sfx_*.wav
+
+      - name: Apply Build 89 Premium Live Video and SFX
+        run: python3 scripts/apply_alo_build89_patch.py
+
+      - name: Verify Build 89 embedded media, audio and regression invariants
+        run: python3 scripts/verify_alo_build89.py
+
+      - name: Apply Build 90 3D Video Particle Bubble
+        run: python3 scripts/apply_alo_build90_patch.py
+
+      - name: Verify Build 90 bubble animation and all preserved functionality
+        run: python3 scripts/verify_alo_build90.py
+
+      - name: Apply Build 91 secure settings and living 3D particle bubble
+        run: python3 scripts/apply_alo_build91_patch.py
+
+      - name: Verify Build 91 security, animation and preserved functionality
+        run: python3 scripts/verify_alo_build91.py
+
+      - name: Apply Build 92 Admin security and auth session hardening
+        run: python3 scripts/apply_alo_build92_patch.py
+
+      - name: Verify Build 92 security and preserved functionality
+        run: python3 scripts/verify_alo_build92.py
+
+      - name: Apply Build 93 bounded startup and session-preservation fix
+        run: python3 scripts/apply_alo_build93_patch.py
+
+      - name: Verify Build 93 startup, Admin identity and preserved functionality
+        run: python3 scripts/verify_alo_build93.py
+
+      - name: Apply Build 94 encrypted session guard fix
+        run: python3 scripts/apply_alo_build94_patch.py
+
+      - name: Verify Build 94 encrypted session guard and preserved functionality
+        run: python3 scripts/verify_alo_build94.py
+
+      - name: Upload exact Build94 source before Build95 patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build94-Exact-PreBuild95-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Apply Build 95 shared mood and Live Voice profiles
+        run: python3 scripts/apply_alo_build95_patch.py
+
+      - name: Verify Build 95 mood integration and Build94 regressions
+        run: python3 scripts/verify_alo_build95.py
+
+      - name: Apply Build 96 voice-controlled phone commands
+        run: python3 scripts/apply_alo_build96_patch.py
+
+      - name: Verify Build 96 phone commands and preserved features
+        run: python3 scripts/verify_alo_build96.py
+
+      - name: Apply Build 97 screenshot and notification controls
+        run: python3 scripts/apply_alo_build97_patch.py
+
+      - name: Verify Build 97 features and preserved functionality
+        run: python3 scripts/verify_alo_build97.py
+
+      - name: Audit exact Build98 source integration points
+        run: python3 scripts/inspect_alo_build98_source.py
+
+      - name: Upload Build98 source audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build98-Source-Audit
+          path: /tmp/alo-build98-source-audit.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Build89 embedded media assets for audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build89-Embedded-Media-Assets
+          path: |
+            app/src/main/res/raw/alo_video_0[0-3].mp4
+            app/src/main/res/raw/alo_sfx_*.wav
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Build 86 offline video assets for audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build86-Offline-New-Year-Videos
+          path: app/src/main/res/raw/alo_newyear_*.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Capture exact Build86 application source for additive integration
+        run: python3 scripts/inspect_alo_build86_source.py
+
+      - name: Upload exact Build86 application source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build86-Exact-Application-Source
+          path: /tmp/alo-build86-source/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Inspect Build 85 app integration points
+        run: python3 scripts/inspect_alo_build85_source.py
+
+      - name: Upload Build 85 integration map
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build85-Source-Integration-Map
+          path: /tmp/alo-build85-integration-map.md
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Archive exact Build 76 source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build76-Supabase-Database-Storage-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/src/main/java/com/alo/app/AloProjectWorkspace.kt
+            app/src/main/java/com/alo/app/AloProjectBackend.kt
+            app/src/main/java/com/alo/app/AloProjectDataClient.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Archive exact Build 75 source
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build75-Secure-Backend-Source
+          path: |
+            app/src/main/java/com/alo/app/AloV6.kt
+            app/src/main/java/com/alo/app/AloProjectWorkspace.kt
+            app/src/main/java/com/alo/app/AloProjectBackend.kt
+            app/build.gradle.kts
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Archive exact Build 74 multi-file source
         uses: actions/upload-artifact@v4
         with:
@@ -757,7 +1141,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='85' versionName='74.0-Multi-File-Development-Engine'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='108' versionName='97.0-Advanced-Voice-Device-Intelligence'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -766,10 +1150,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build 74 APK
+      - name: Upload Build96 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build-74-Multi-File-Development-Engine-APK
+          name: ALO-Build97-Advanced-Voice-Device-Intelligence-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
@@ -821,3 +1205,5 @@ jobs:
 # Build67 face, hair, eye, orbital and voice-energy animation pipeline.
 
 # Build68 natural articulation, expression and performance-aware avatar pipeline.
+
+# Build87: rerun after aligning the inherited Build Studio verification filename.
