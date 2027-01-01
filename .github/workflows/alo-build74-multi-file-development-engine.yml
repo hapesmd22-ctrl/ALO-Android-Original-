@@ -96,6 +96,8 @@ on:
       - "scripts/verify_alo_build91.py"
       - "scripts/apply_alo_build92_patch.py"
       - "scripts/verify_alo_build92.py"
+      - "scripts/apply_alo_build93_patch.py"
+      - "scripts/verify_alo_build93.py"
       - "docs/ALO-BUILD-92-PLAN.md"
       - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - "docs/ALO-BUILD-91-SECURE-SETTINGS-LIVING-3D-BUBBLE.md"
@@ -863,6 +865,12 @@ jobs:
 
       - name: Verify Build 92 security and preserved functionality
         run: python3 scripts/verify_alo_build92.py
+
+      - name: Apply Build 93 bounded startup and session-preservation fix
+        run: python3 scripts/apply_alo_build93_patch.py
+
+      - name: Verify Build 93 startup, Admin identity and preserved functionality
+        run: python3 scripts/verify_alo_build93.py
 
       - name: Upload Build89 embedded media assets for audit
         uses: actions/upload-artifact@v4
