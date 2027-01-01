@@ -7,9 +7,12 @@
 - This document records the additive Mood/Voice scope; it does not claim implementation or device validation.
 
 ## Mood profiles
-1. **Romantic Mood** — warm, expressive, poetic and theatrical conversation; romantic fiction and relationship discussion, without sexual content.
-2. **Girlfriend Mood** — friendly, caring, playful companion-style dialogue while remaining transparent that the assistant is AI and avoiding immersive romantic-partner simulation.
-3. **Bold Mood** — confident, lively, dramatic and witty conversation with light, non-sexual teasing. No erotic or sexually arousing dialogue.
+The recovered Build94 source contains Friend, Cheerful, Sad, Sulky, Angry and Ghost modes; it does not contain an active Girlfriend mode. Build95 adds three safe, distinct profiles:
+1. **Romantic** — poetic, warm and expressive for poems, fictional romance and healthy relationship discussion only; no romantic-partner simulation or sexual content.
+2. **Caring Friend** — attentive, supportive, friendly and lightly playful; no exclusive relationship or dependency claims.
+3. **Bold** — confident, lively, witty and lightly teasing, strictly non-sexual and respectful.
+
+Existing Build94 moods remain intact. The former Girlfriend-style partner simulation is not reintroduced; the safe Caring Friend profile is used instead.
 
 ## Shared text and voice behavior
 - Chat and Live Voice must consume the same selected mood profile.
