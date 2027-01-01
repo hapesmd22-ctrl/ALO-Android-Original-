@@ -1,5 +1,7 @@
 from pathlib import Path
 
+# CI regression check for the actual Gemini and Android TTS mood branches.
+
 main = Path("app/src/main/java/com/alo/app/AloV6.kt").read_text(encoding="utf-8")
 gradle = Path("app/build.gradle.kts").read_text(encoding="utf-8")
 
