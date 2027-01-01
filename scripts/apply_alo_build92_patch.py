@@ -29,6 +29,7 @@ if start < 0 or end < 0 or end <= start:
 s = s[:start] + s[end:]
 
 # MainActivity can only be entered with the Supabase session established by EntryActivity.
+# The central show() guard covers every initial and subsequent screen route.
 helper = '''    private fun hasSupabaseSession(): Boolean {
         val auth = getSharedPreferences("alo_auth", MODE_PRIVATE)
         val accessToken = auth.getString("access_token", "").orEmpty()
