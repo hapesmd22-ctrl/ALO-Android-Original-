@@ -12,7 +12,7 @@ checks = {
     "Shared mood resolver exists": "private fun resolveMoodProfile(" in main,
     "Chat uses shared mood resolver": "resolveMoodProfile().chatInstruction" in main,
     "Live Voice uses shared mood resolver": "resolveMoodProfile(mood).voiceInstruction" in main,
-    "Speech synthesis uses shared mood resolver": "else -> resolveMoodProfile(mood).voiceInstruction" in main,
+    "Speech synthesis applies all three safe mood profiles": all(x in main for x in ['mood == "রোমান্টিক" ->', 'mood == "যত্নশীল বন্ধু" ->', 'mood == "Bold" ->']) and all(x in main for x in ['p.getString("mood", "") == "রোমান্টিক"', 'p.getString("mood", "") == "যত্নশীল বন্ধু"', 'p.getString("mood", "") == "Bold"']),
     "No girlfriend partner-roleplay prompt remains": "ALO GIRLFRIEND CHARACTER MODE" not in main,
     "Build94 encrypted session guard preserved": 'AloAuthTokenStore.get(this, auth, "access_token").orEmpty()' in main,
     "Build91 3D particle bubble preserved": "private fun draw3DVideoParticleBubble(" in main,
