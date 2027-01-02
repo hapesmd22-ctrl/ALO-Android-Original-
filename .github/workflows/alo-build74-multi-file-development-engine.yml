@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - alo-build-103-memory-personality
       - alo-build-70-live-code-streaming-studio
       - alo-build-73-project-management
       - alo-build-74-development-engine-foundation
@@ -33,6 +34,9 @@ on:
       - alo-build-91-secure-settings-living-3d-bubble
       - alo-build-92-auth-admin-email-alert
     paths:
+      - "scripts/apply_alo_build103_patch.py"
+      - "scripts/verify_alo_build103.py"
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
       - ".github/workflows/alo-build60-natural-leda-voice.yml"
