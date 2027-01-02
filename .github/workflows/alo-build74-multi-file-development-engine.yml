@@ -1403,3 +1403,4 @@ jobs:
 # Build106 scoped call-safety verifier retry.
 
 # Build106 Kotlin regex escape validation retry.
+# Build106 Kotlin regex parser compile retry
