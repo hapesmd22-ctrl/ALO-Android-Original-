@@ -131,7 +131,7 @@ tile = once(tile, tile_anchor, tile_new, "Quick Settings screen-share consent la
 
 # Register the short-lived, translucent system-consent activity.
 activity = '''    <activity android:name=".AloScreenShareConsentActivity" android:exported="false"
-        android:excludeFromRecents="true" android:noHistory="true"
+        android:excludeFromRecents="true"
         android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
 '''
 manifest = once(manifest, '    <service android:name=".LiveService"', activity + '    <service android:name=".LiveService"', "screen-share consent activity registration")
