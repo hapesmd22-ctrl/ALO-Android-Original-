@@ -1401,3 +1401,5 @@ jobs:
 
 # Build87: rerun after aligning the inherited Build Studio verification filename.
 # Build106 scoped call-safety verifier retry.
+
+# Build106 Kotlin regex escape validation retry.
