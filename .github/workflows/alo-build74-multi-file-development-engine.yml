@@ -23,6 +23,7 @@ on:
       - alo-build-100-live-voice-screen-share
       - alo-build-101-live-greeting-barge-in
       - alo-build-102-shilpi-companion-mode
+      - alo-build-103-memory-personality
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -87,6 +88,8 @@ on:
       - "docs/ALO-BUILD-101-CONCISE-LIVE-GREETING-BARGE-IN.md"
       - "scripts/apply_alo_build102_patch.py"
       - "scripts/verify_alo_build102.py"
+      - "scripts/apply_alo_build103_patch.py"
+      - "scripts/verify_alo_build103.py"
       - "docs/ALO-BUILD-102-SHILPI-COMPANION-MODE.md"
       - "docs/ALO-BUILD-98-PLAN.md"
       - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
@@ -976,29 +979,35 @@ jobs:
       - name: Verify Build102 Shilpi mode and preserved ALO capabilities
         run: python3 scripts/verify_alo_build102.py
 
-      - name: Package complete Build102 source project
+      - name: Apply Build103 Long-Term Memory and Shilpi Personality Continuity
+        run: python3 scripts/apply_alo_build103_patch.py
+
+      - name: Verify Build103 memory, personality and preserved ALO capabilities
+        run: python3 scripts/verify_alo_build103.py
+
+      - name: Package complete Build103 source project
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p backup-package
-          zip -qr backup-package/ALO-Build102-Full-Source.zip . \
+          zip -qr backup-package/ALO-Build103-Full-Source.zip . \
             -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
-          unzip -t backup-package/ALO-Build102-Full-Source.zip
+          unzip -t backup-package/ALO-Build103-Full-Source.zip
           sha256sum backup-package/ALO-Build102-Full-Source.zip | tee backup-package/SHA256SUMS.txt
           cat > backup-package/README-RESTORE-BUILD102.txt <<'EOF'
           ALO Build102 source backup
           Package: com.alo.app
-          Version: 102.0-Shilpi-Companion-Mode
-          VersionCode: 113
+          Version: 103.0-Long-Term-Memory-Personality
+          VersionCode: 114
           Validated source baseline commit: c771aea2e481b2bcb28dc767fecdd55c6cfe7e26
           Complete Android source, resources, build scripts and GitHub Actions workflows are included.
           The signing keystore and passwords are held separately as repository Actions secrets.
           EOF
 
-      - name: Upload complete Build102 source backup
+      - name: Upload complete Build103 source backup
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build102-Full-Source-Backup
+          name: ALO-Build103-Full-Source-Backup
           path: backup-package/*
           if-no-files-found: error
           retention-days: 90
@@ -1218,7 +1227,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='113' versionName='102.0-Shilpi-Companion-Mode'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='114' versionName='103.0-Long-Term-Memory-Personality'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1227,10 +1236,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build102 APK
+      - name: Upload Build103 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build102-Shilpi-Companion-Mode-APK
+          name: ALO-Build103-Long-Term-Memory-Personality-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
