@@ -13,7 +13,7 @@ checks = {
     "Location controls open Android settings": "Settings.ACTION_LOCATION_SOURCE_SETTINGS" in main,
     "App permission controls open Android App Info": "Settings.ACTION_APPLICATION_DETAILS_SETTINGS" in main,
     "Existing volume and flashlight controls remain": "ADJUST_RAISE" in main and "AloAccess.setTorchAndVerify(applicationContext, enabled)" in main,
-    "Call actions remain user-confirmed": "Intent.ACTION_DIAL" in main and "startActivity(Intent(Intent.ACTION_DIAL" in main and "Intent.ACTION_CALL" not in main[main.find("private fun handleLocalPhoneCommand"):main.find("\\n    private fun ", main.find("private fun handleLocalPhoneCommand") + 1) if main.find("\\n    private fun ", main.find("private fun handleLocalPhoneCommand") + 1) != -1 else len(main)],
+    "Call actions remain user-confirmed": (lambda start: start >= 0 and "Intent.ACTION_DIAL" in main[start:(end if (end := main.find("\n    private fun ", start + 1)) != -1 else len(main))] and "startActivity(Intent(Intent.ACTION_DIAL" in main[start:(end if end != -1 else len(main))] and "Intent.ACTION_CALL" not in main[start:(end if end != -1 else len(main))])(main.find("private fun handleLocalPhoneCommand(command: String): Boolean")),
     "Build105 3D avatar remains": "android.graphics.Camera()" in main and "canvas.concat(avatarMatrix)" in main,
     "Build104 cancellable Bengali voice retry remains": "private var speechRetryTask: Runnable? = null" in main and "private fun cancelSpeechRetry()" in main,
     "Build103 long-term memory ranker remains": "private fun rankMemories(query: String, limit: Int = 12)" in main,
