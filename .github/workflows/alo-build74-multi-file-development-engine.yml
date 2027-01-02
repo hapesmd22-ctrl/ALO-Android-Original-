@@ -21,6 +21,7 @@ on:
       - alo-build-98-reliable-voice-quick-controls
       - alo-build-99-live-voice-quick-panel
       - alo-build-100-live-voice-screen-share
+      - alo-build-101-live-greeting-barge-in
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
