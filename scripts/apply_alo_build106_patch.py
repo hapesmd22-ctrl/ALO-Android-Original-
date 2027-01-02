@@ -15,7 +15,7 @@ def once(source, old, new, label):
 # device diagnostics and user-mediated Android settings. It does not bypass OS consent.
 main = once(
     main,
-    '        val dialMatch = Regex(', 
+    '        val dialMatch = Regex("^(?:নম্বর )?([+0-9০-৯][+0-9০-৯ -]{5,}) (?:ডায়াল করো|কলের জন্য খোলো|ডায়ালার খোলো)$").find(raw)', 
     '''        if (text in setOf("ব্যাটারি", "ব্যাটারির অবস্থা", "চার্জ কত", "battery", "battery status")) {
             val battery = getSystemService(Context.BATTERY_SERVICE) as android.os.BatteryManager
             val level = battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)
@@ -46,7 +46,7 @@ main = once(
             return true
         }
 
-        val dialMatch = Regex("^(?:নম্বর )?([+0-9০-৯][+0-9০-৯ -]{5,}) (?:ডায়াল করো|কলের জন্য খোলো|ডায়ালার খোলো)").find(raw)''',
+        val dialMatch = Regex("^(?:নম্বর )?([+0-9০-৯][+0-9০-৯ -]{5,}) (?:ডায়াল করো|কলের জন্য খোলো|ডায়ালার খোলো)$").find(raw)''',
     "insert battery/network/location/app-permission commands"
 )
 
