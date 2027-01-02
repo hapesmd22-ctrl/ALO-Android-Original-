@@ -1299,7 +1299,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='115' versionName='104.0-Voice-Reliability-Upgrade'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='116' versionName='105.0-3D-Avatar-Depth-Upgrade'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1308,10 +1308,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build103 APK
+      - name: Upload Build105 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build104-Voice-Reliability-Upgrade-APK
+          name: ALO-Build105-3D-Avatar-Depth-Upgrade-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
