@@ -994,9 +994,9 @@ jobs:
           zip -qr backup-package/ALO-Build103-Full-Source.zip . \
             -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
           unzip -t backup-package/ALO-Build103-Full-Source.zip
-          sha256sum backup-package/ALO-Build102-Full-Source.zip | tee backup-package/SHA256SUMS.txt
-          cat > backup-package/README-RESTORE-BUILD102.txt <<'EOF'
-          ALO Build102 source backup
+          sha256sum backup-package/ALO-Build103-Full-Source.zip | tee backup-package/SHA256SUMS.txt
+          cat > backup-package/README-RESTORE-BUILD103.txt <<'EOF'
+          ALO Build103 source backup
           Package: com.alo.app
           Version: 103.0-Long-Term-Memory-Personality
           VersionCode: 114
