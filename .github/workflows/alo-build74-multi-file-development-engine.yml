@@ -28,6 +28,7 @@ on:
       - alo-build-103-memory-personality
       - alo-build-104-voice-reliability
       - alo-build-105-3d-avatar-depth
+      - alo-build-106-phone-capabilities
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -98,7 +99,10 @@ on:
       - "scripts/verify_alo_build104.py"
       - "scripts/apply_alo_build105_patch.py"
       - "scripts/verify_alo_build105.py"
+      - "scripts/apply_alo_build106_patch.py"
+      - "scripts/verify_alo_build106.py"
       - "docs/ALO-BUILD-105-3D-AVATAR-DEPTH-UPGRADE.md"
+      - "docs/ALO-BUILD-106-PHONE-CAPABILITIES-UPGRADE.md"
       - "docs/ALO-BUILD-104-VOICE-RELIABILITY-UPGRADE.md"
       - "docs/ALO-BUILD-102-SHILPI-COMPANION-MODE.md"
       - "docs/ALO-BUILD-98-PLAN.md"
@@ -1032,6 +1036,37 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Apply Build106 permission-aware phone capabilities
+        run: python3 scripts/apply_alo_build106_patch.py
+
+      - name: Verify Build106 phone capabilities and preserved features
+        run: python3 scripts/verify_alo_build106.py
+
+      - name: Package complete Build106 source project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup-package
+          zip -qr backup-package/ALO-Build106-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
+          unzip -t backup-package/ALO-Build106-Full-Source.zip
+          sha256sum backup-package/ALO-Build106-Full-Source.zip | tee backup-package/SHA256SUMS-Build106.txt
+          cat > backup-package/README-RESTORE-BUILD106.txt <<'EOF'
+          ALO Build106 source backup
+          Package: com.alo.app
+          Version: 106.0-Phone-Capabilities-Upgrade
+          VersionCode: 117
+          Base: Build105 3D Avatar Depth, Build104 Voice Reliability and Build103 Long-Term Memory
+          Signing keystore and passwords remain in repository Actions secrets.
+          EOF
+
+      - name: Upload complete Build106 source backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build106-Full-Source-Backup
+          path: backup-package/ALO-Build106-Full-Source.zip
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Package complete Build104 source project
         shell: bash
         run: |
@@ -1299,7 +1334,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='116' versionName='105.0-3D-Avatar-Depth-Upgrade'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='117' versionName='106.0-Phone-Capabilities-Upgrade'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1308,10 +1343,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build105 APK
+      - name: Upload Build106 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build105-3D-Avatar-Depth-Upgrade-APK
+          name: ALO-Build106-Phone-Capabilities-Upgrade-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
