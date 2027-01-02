@@ -36,6 +36,7 @@ on:
       - alo-build-91-secure-settings-living-3d-bubble
       - alo-build-92-auth-admin-email-alert
     paths:
+      - ".github/workflows/alo-build74-multi-file-development-engine.yml"
       - ".github/workflows/alo-build54-premium-live-companion.yml"
       - ".github/workflows/alo-build59-intelligence-performance.yml"
       - ".github/workflows/alo-build60-natural-leda-voice.yml"
