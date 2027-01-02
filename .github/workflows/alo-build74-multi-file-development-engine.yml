@@ -30,6 +30,7 @@ on:
       - alo-build-105-3d-avatar-depth
       - alo-build-106-phone-capabilities
       - alo-build-107-premium-finish
+      - alo-build108-memory-backup-policy
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -104,6 +105,8 @@ on:
       - "scripts/verify_alo_build106.py"
       - "scripts/apply_alo_build107_patch.py"
       - "scripts/verify_alo_build107.py"
+      - "scripts/apply_alo_build108_memory_backup.py"
+      - "scripts/verify_alo_build108_memory_backup.py"
       - "docs/ALO-BUILD-105-3D-AVATAR-DEPTH-UPGRADE.md"
       - "docs/ALO-BUILD-106-PHONE-CAPABILITIES-UPGRADE.md"
       - "docs/ALO-BUILD-104-VOICE-RELIABILITY-UPGRADE.md"
@@ -1075,29 +1078,35 @@ jobs:
       - name: Verify Build107 and all Build103-106 capabilities
         run: python3 scripts/verify_alo_build107.py
 
+      - name: Apply Build108 encrypted-memory backup exclusions
+        run: python3 scripts/apply_alo_build108_memory_backup.py
+
+      - name: Verify Build108 backup policy and Build107 package continuity
+        run: python3 scripts/verify_alo_build108_memory_backup.py
+
       - name: Package complete Build107 source project
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p backup-package
-          zip -qr backup-package/ALO-Build107-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
+          zip -qr backup-package/ALO-Build108-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
           unzip -t backup-package/ALO-Build107-Full-Source.zip
-          sha256sum backup-package/ALO-Build107-Full-Source.zip | tee backup-package/SHA256SUMS-Build107.txt
-          cat > backup-package/README-RESTORE-BUILD107.txt <<'EOF'
-          ALO Build107 final premium experience
+          sha256sum backup-package/ALO-Build107-Full-Source.zip | tee backup-package/SHA256SUMS-Build108.txt
+          cat > backup-package/README-RESTORE-BUILD108.txt <<'EOF'
+          ALO Build108 memory backup policy update
           Package: com.alo.app
-          Version: 107.0-Premium-Experience-Final
-          VersionCode: 118
+          Version: 108.0-Memory-Backup-Policy
+          VersionCode: 119
           Includes Build103 long-term memory and Shilpi personality, Build104 Bengali voice reliability,
           Build105 3D avatar depth, Build106 permission-aware phone capabilities, and Build107
           voice-reactive premium avatar polish with adaptive rendering.
           Signing keystore and passwords remain in repository Actions secrets.
           EOF
 
-      - name: Upload complete Build107 source backup
+      - name: Upload complete Build108 source backup
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build107-Full-Source-Backup
+          name: ALO-Build108-Full-Source-Backup
           path: backup-package/ALO-Build107-Full-Source.zip
           if-no-files-found: error
           retention-days: 90
@@ -1370,7 +1379,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='118' versionName='107.0-Premium-Experience-Final'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='119' versionName='108.0-Memory-Backup-Policy'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1379,10 +1388,10 @@ jobs:
           echo "Verified persistent signing certificate: $CERT_SHA256"
           sha256sum "$APK"
 
-      - name: Upload Build106 APK
+      - name: Upload Build108 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build107-Premium-Experience-Final-APK
+          name: ALO-Build108-Memory-Backup-Policy-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
