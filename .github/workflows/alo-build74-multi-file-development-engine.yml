@@ -1090,8 +1090,8 @@ jobs:
           set -euo pipefail
           mkdir -p backup-package
           zip -qr backup-package/ALO-Build108-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
-          unzip -t backup-package/ALO-Build107-Full-Source.zip
-          sha256sum backup-package/ALO-Build107-Full-Source.zip | tee backup-package/SHA256SUMS-Build108.txt
+          unzip -t backup-package/ALO-Build108-Full-Source.zip
+          sha256sum backup-package/ALO-Build108-Full-Source.zip | tee backup-package/SHA256SUMS-Build108.txt
           cat > backup-package/README-RESTORE-BUILD108.txt <<'EOF'
           ALO Build108 memory backup policy update
           Package: com.alo.app
@@ -1107,7 +1107,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ALO-Build108-Full-Source-Backup
-          path: backup-package/ALO-Build107-Full-Source.zip
+          path: backup-package/ALO-Build108-Full-Source.zip
           if-no-files-found: error
           retention-days: 90
 
