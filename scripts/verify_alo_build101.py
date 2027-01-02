@@ -14,7 +14,7 @@ checks = {
     "Existing input transcription handling retained": "inputTranscription" in main,
     "Screen-share announcement remains concise": "স্ক্রিন শেয়ার চালু হলে কেবল একবার সংক্ষেপে নিশ্চিত করবে" in main,
     "Existing mood, voice and settings preserved": "resolveMoodProfile()" in main and "gv" in main,
-    "Existing Live startup and stop methods retained": "private fun startLive()" in main and "private fun stopLive()" in main,
+    "Existing Live startup and shutdown lifecycle retained": "private fun startLive()" in main and "AloLiveGreeting.stop()" in main,
 }
 for name, ok in checks.items():
     print(("PASS " if ok else "FAIL ") + name)
