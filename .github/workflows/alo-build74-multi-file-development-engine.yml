@@ -965,6 +965,33 @@ jobs:
       - name: Verify Build101 greeting and interruption invariants
         run: python3 scripts/verify_alo_build101.py
 
+      - name: Package complete Build101 source project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup-package
+          zip -qr backup-package/ALO-Build101-Full-Source.zip . \
+            -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
+          unzip -t backup-package/ALO-Build101-Full-Source.zip
+          sha256sum backup-package/ALO-Build101-Full-Source.zip | tee backup-package/SHA256SUMS.txt
+          cat > backup-package/README-RESTORE-BUILD101.txt <<'EOF'
+          ALO Build101 source backup
+          Package: com.alo.app
+          Version: 101.0-Concise-Live-Greeting-Barge-In
+          VersionCode: 112
+          Validated source baseline commit: c771aea2e481b2bcb28dc767fecdd55c6cfe7e26
+          Complete Android source, resources, build scripts and GitHub Actions workflows are included.
+          The signing keystore and passwords are held separately as repository Actions secrets.
+          EOF
+
+      - name: Upload complete Build101 source backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build101-Full-Source-Backup
+          path: backup-package/*
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Audit exact Build98 source integration points
         run: python3 scripts/inspect_alo_build98_source.py
 
