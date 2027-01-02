@@ -27,6 +27,7 @@ on:
       - alo-build-102-shilpi-companion-mode
       - alo-build-103-memory-personality
       - alo-build-104-voice-reliability
+      - alo-build-105-3d-avatar-depth
       - alo-build-80-voice-controlled-development-studio
       - alo-build-81-full-voice-app-game-studio
       - alo-build-82-final-voice-development-studio
@@ -95,6 +96,9 @@ on:
       - "scripts/verify_alo_build103.py"
       - "scripts/apply_alo_build104_patch.py"
       - "scripts/verify_alo_build104.py"
+      - "scripts/apply_alo_build105_patch.py"
+      - "scripts/verify_alo_build105.py"
+      - "docs/ALO-BUILD-105-3D-AVATAR-DEPTH-UPGRADE.md"
       - "docs/ALO-BUILD-104-VOICE-RELIABILITY-UPGRADE.md"
       - "docs/ALO-BUILD-102-SHILPI-COMPANION-MODE.md"
       - "docs/ALO-BUILD-98-PLAN.md"
@@ -996,6 +1000,37 @@ jobs:
 
       - name: Verify Build104 voice reliability and preserved capabilities
         run: python3 scripts/verify_alo_build104.py
+
+      - name: Apply Build105 perspective 3D avatar depth upgrade
+        run: python3 scripts/apply_alo_build105_patch.py
+
+      - name: Verify Build105 3D avatar and preserved capabilities
+        run: python3 scripts/verify_alo_build105.py
+
+      - name: Package complete Build105 source project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p backup-package
+          zip -qr backup-package/ALO-Build105-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
+          unzip -t backup-package/ALO-Build105-Full-Source.zip
+          sha256sum backup-package/ALO-Build105-Full-Source.zip | tee backup-package/SHA256SUMS-Build105.txt
+          cat > backup-package/README-RESTORE-BUILD105.txt <<'EOF'
+          ALO Build105 source backup
+          Package: com.alo.app
+          Version: 105.0-3D-Avatar-Depth-Upgrade
+          VersionCode: 116
+          Base: Build104 Voice Reliability and Build103 Long-Term Memory
+          Signing keystore and passwords remain in repository Actions secrets.
+          EOF
+
+      - name: Upload complete Build105 source backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALO-Build105-Full-Source-Backup
+          path: backup-package/ALO-Build105-Full-Source.zip
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Package complete Build104 source project
         shell: bash
