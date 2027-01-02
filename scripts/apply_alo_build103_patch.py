@@ -56,7 +56,7 @@ new_ranker = """    private fun rankMemories(query: String, limit: Int = 12): Li
             .take(cap).map { it.first }
         return ranked.ifEmpty { all.takeLast(minOf(5, cap)) }
     }"""
-main = main.substring(0, start) + new_ranker + main.substring(end)
+main = main[:start] + new_ranker + main[end:]
 
 # Match the exact punctuation in Build102's actual Shilpi persona instruction.
 main = replace_once(
