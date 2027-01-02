@@ -23,6 +23,37 @@ welcome = r'''    private fun liveWelcomePrompt(p: SharedPreferences): String {
 '''
 main = main[:start] + welcome + main[end:]
 
+# Stop the separate Gemini greeting AudioTrack as soon as Live detects user speech.
+interrupt_anchor = '''            if (sc.optBoolean("interrupted")) {
+                resetLiveIdleTimer()
+                assistantAudioActive = false
+                onBubbleState?.invoke("user")
+'''
+interrupt_replacement = '''            if (sc.optBoolean("interrupted")) {
+                resetLiveIdleTimer()
+                AloLiveGreeting.stop()
+                assistantAudioActive = false
+                onBubbleState?.invoke("user")
+'''
+if main.count(interrupt_anchor) != 1:
+    raise SystemExit("Build101 could not safely locate the Live interrupted event")
+main = main.replace(interrupt_anchor, interrupt_replacement, 1)
+
+transcription_anchor = '''                if (it.isNotBlank()) {
+                    resetLiveIdleTimer()
+                    onBubbleState?.invoke("user")
+                }
+'''
+transcription_replacement = '''                if (it.isNotBlank()) {
+                    resetLiveIdleTimer()
+                    AloLiveGreeting.stop()
+                    onBubbleState?.invoke("user")
+                }
+'''
+if main.count(transcription_anchor) != 1:
+    raise SystemExit("Build101 could not safely locate the input transcription event")
+main = main.replace(transcription_anchor, transcription_replacement, 1)
+
 if gradle.count("versionCode = 111") != 1:
     raise SystemExit("Build101 expected exactly one Build100 versionCode anchor")
 if gradle.count('versionName = "100.0-Live-Voice-Natural-Greeting-Screen-Share"') != 1:
