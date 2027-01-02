@@ -1,3 +1,4 @@
+# Build103 CI activation: long-term memory and Shilpi continuity regression checks.
 from pathlib import Path
 
 main = Path("app/src/main/java/com/alo/app/AloV6.kt").read_text(encoding="utf-8")
