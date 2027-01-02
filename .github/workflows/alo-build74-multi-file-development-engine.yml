@@ -1404,3 +1404,4 @@ jobs:
 
 # Build106 Kotlin regex escape validation retry.
 # Build106 Kotlin regex parser compile retry
+# Build106 simplified dial parser compile retry
