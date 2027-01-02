@@ -79,6 +79,9 @@ on:
       - "scripts/apply_alo_build100_patch.py"
       - "scripts/verify_alo_build100.py"
       - "docs/ALO-BUILD-100-NATURAL-GREETING-SCREEN-SHARE.md"
+      - "scripts/apply_alo_build101_patch.py"
+      - "scripts/verify_alo_build101.py"
+      - "docs/ALO-BUILD-101-CONCISE-LIVE-GREETING-BARGE-IN.md"
       - "docs/ALO-BUILD-98-PLAN.md"
       - "docs/ALO-BUILD-96-VOICE-DEVICE-CONTROL.md"
       - "scripts/apply_alo_build75_patch.py"
@@ -955,6 +958,12 @@ jobs:
       - name: Verify Build100 and preserved functionality
         run: python3 scripts/verify_alo_build100.py
 
+      - name: Apply Build101 concise Live greeting and user-first interruption
+        run: python3 scripts/apply_alo_build101_patch.py
+
+      - name: Verify Build101 greeting and interruption invariants
+        run: python3 scripts/verify_alo_build101.py
+
       - name: Audit exact Build98 source integration points
         run: python3 scripts/inspect_alo_build98_source.py
 
@@ -1170,7 +1179,7 @@ jobs:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='111' versionName='100.0-Live-Voice-Natural-Greeting-Screen-Share'"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.alo.app' versionCode='112' versionName='101.0-Concise-Live-Greeting-Barge-In'"
           SIGNATURE="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           CERT_LINE="$(printf '%s\n' "$SIGNATURE" | grep -i 'certificate SHA-256 digest:' | head -n 1 || true)"
           test -n "$CERT_LINE"
@@ -1182,7 +1191,7 @@ jobs:
       - name: Upload Build100 APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALO-Build100-Natural-Greeting-Screen-Share-APK
+          name: ALO-Build101-Concise-Live-Greeting-Barge-In-APK
           path: release-package/*
           if-no-files-found: error
           retention-days: 30
