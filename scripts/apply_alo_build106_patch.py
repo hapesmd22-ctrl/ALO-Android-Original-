@@ -46,7 +46,7 @@ main = once(
             return true
         }
 
-        val dialMatch = Regex("^(?:নম্বর )?([+0-9০-৯][+0-9০-৯ -]{5,}) (?:ডায়াল করো|কলের জন্য খোলো|ডায়ালার খোলো)\\$").find(raw)''',
+        val dialMatch = Regex("^(?:নম্বর )?([+0-9০-৯][+0-9০-৯ -]{5,}) (?:ডায়াল করো|কলের জন্য খোলো|ডায়ালার খোলো)").find(raw)?.takeIf { it.range.last == raw.lastIndex }''',
     "insert battery/network/location/app-permission commands"
 )
 
