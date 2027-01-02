@@ -13,3 +13,5 @@
 
 ## Validation
 The source verifier checks wake-word removal, retained Quick Settings behavior, Gemini TTS use, Android consent handling, existing MediaProjection path, package/version metadata and preserved manifest declarations. CI must additionally compile, sign and verify the APK with the existing certificate.
+
+CI trigger: Build100 source patch and verifier are registered in the preserved APK pipeline.
