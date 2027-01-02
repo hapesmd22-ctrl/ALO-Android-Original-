@@ -1002,8 +1002,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p backup-package
-          zip -qr backup-package/ALO-Build104-Full-Source.zip . \\
-            -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
+          zip -qr backup-package/ALO-Build104-Full-Source.zip . -x './.git/*' './.git' './app/build/*' './.gradle/*' './backup-package/*' './release-package/*'
           unzip -t backup-package/ALO-Build104-Full-Source.zip
           sha256sum backup-package/ALO-Build104-Full-Source.zip | tee backup-package/SHA256SUMS-Build104.txt
           cat > backup-package/README-RESTORE-BUILD104.txt <<'EOF'
